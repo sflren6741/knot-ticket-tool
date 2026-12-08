@@ -1,8 +1,14 @@
 # knot
 
-A local-first ticket planner with a visual task tree and a calendar-based Gantt chart. The interface is in Japanese. The application is a single HTML file and makes no external network requests.
+A local-first ticket planner with a visual task tree and a calendar-based Gantt chart. The standalone editor at the repository root runs from a single HTML file in Japanese and makes no external network requests.
 
-## Start
+## Hosted dashboard
+
+[Open Knot with Today and Momentum](https://knot-persistent.sflren6741-knot.workers.dev/). The hosted app uses Google Drive for workspace sync. Today shows planned work, achievements and suggested actions. Momentum shows completion history and project activity.
+
+The December 8 dashboard release source is in [`hosted/`](hosted/). It includes the Cloudflare Worker, the app and its install assets. The Worker and app run on the same origin with environment-specific binding and sign-in configuration. The [GitHub Pages browser edition](https://sflren6741.github.io/knot-ticket-tool/) also links to the hosted app.
+
+## Start the standalone editor
 
 1. Download `index.html` and open it in desktop Microsoft Edge or Chrome.
 2. Use the folder menu in the top-right corner to open a workspace folder.
