@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com; style-src 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob:; manifest-src 'self'; frame-src https://accounts.google.com; font-src 'none'; base-uri 'none'; form-action 'none'">
+<link id="knot-app-icon" rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABkklEQVR4AeyUvUoDQRSFLwGbNFEwTSxEsdE26gtErFP4AFrYrL0IWiqCvTYWvoCFtqIv4F+nlSgWpkkhadJYmPkmTNjMTphZCISECdzszrnMPeeembuFlYP3/1FGQUb8iwKiA9GB6MB4OjA3M5X5ftarJbnanZe7/SXZ2yhn8oOAXA5AfLJV0SRvp8v6CQZxUivL81dbbl9bktRmg0UEC4DoWJFXVPebZx9CPH22pV6dFnKsz++bQmxffmsRa4vFQY338CABEEDOrh1V/Of3T4jD64Ym7AopkdbB+lGJ0wvPn1eATW7Xw346vXlp9aXWVfcNJbQPdCy8AtKd2/shRyD2p3PgOIBLadz17hVAJxcPzcxeiAkXOThHldnkALwCHHv0paM7m4TOIbdFuWoYzCsAKxM1YmYDBBwLs87MM5bmnVwecmp6BRypm05hyOiQJ/POuBmy1YWinn+zpnBoeAUYq7kHEEMCOQTkGEWOwmDgecIrgGIQMWaQ8A42rAgSMCwyV50oIDoQHZh8B1yzn8Y6AAAA///Hz5QCAAAABklEQVQDAFuZ6yGpT1rLAAAAAElFTkSuQmCC">
 <title>knot — チケット管理ツール</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--paper:#fff;--ink:#202938;--muted:#5e697a;--line:#dfe4eb;--subtle:#edf0f4;--accent:#2a78d6;--accent-ink:#18549b;--wash:#edf4fe;--warn:#825600;--warn-bg:#fff3d6;--good:#296246;--good-bg:#eaf3ee;--branch:#7b8798;--shadow:0 3px 12px #20293809;--radius:10px;--sidebar:196px;--details:312px}
@@ -253,9 +254,6 @@ button{border:1px solid var(--line);background:var(--paper);border-radius:7px;mi
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Knot">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/knot-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="./icons/knot-180.png" sizes="180x180">
 <style>
 
 .work-row.kd-active{grid-template-columns:minmax(0,1fr)}
@@ -352,6 +350,12 @@ button{border:1px solid var(--line);background:var(--paper);border-radius:7px;mi
 html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 .kd .kd-chart-range{font-size:12px;color:var(--muted);margin:0 0 8px}
 
+.storage-choice{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;color:var(--accent-ink);font-weight:600}
+.tool-popup .storage-choice,.drive-fields .storage-choice{display:flex}
+:root[data-storage="local"]{--state-active-ink:var(--accent-ink);--state-active-bg:var(--wash);--state-done-ink:var(--good);--state-done-bg:var(--good-bg);--state-paused-ink:var(--warn)}
+[data-storage="local"] .state-badge[data-card-state="進行中"]{color:var(--state-active-ink);background:var(--state-active-bg)}
+[data-storage="local"] .state-badge[data-card-state="完了"]{color:var(--state-done-ink);background:var(--state-done-bg)}
+[data-storage="local"] .state-badge[data-card-state="保留"]{color:var(--state-paused-ink)}
 </style>
 </head>
 <body>
@@ -401,7 +405,7 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 </div></details>
 </div>
 <div class="top-actions">
-<details id="workspace-menu" class="tool-menu"><summary title="ワークスペースの操作"><svg class="icon"><use href="#i-folder"/></svg><span id="workspace-name">ワークスペース</span> ▾</summary><div class="tool-popup"><button id="open-workspace">フォルダーを開く</button><button id="reopen-workspace" hidden>開き直す</button><button id="save-workspace" disabled>保存 / 再試行</button></div></details>
+<details id="workspace-menu" class="tool-menu"><summary title="ワークスペースの操作"><svg class="icon"><use href="#i-folder"/></svg><span id="workspace-name">ワークスペース</span> ▾</summary><div class="tool-popup"><button id="open-workspace">フォルダーを開く</button><button id="reopen-workspace" hidden>開き直す</button><button id="save-workspace" disabled>保存 / 再試行</button><button id="local-export" type="button">ワークスペースの JSON を保存</button><button id="local-import" type="button">Knot の JSON からコピー</button><input id="local-import-file" type="file" accept=".json,application/json" hidden><a id="local-drive" class="storage-choice" target="_blank" rel="noopener">Google Drive を使う</a></div></details>
 <span id="workspace-state" class="workspace-state" role="status">フォルダー未選択</span>
 </div></header>
 <div class="work-row"><section class="workspace" aria-label="チケット作業領域">
@@ -418,13 +422,13 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 </main></div>
 <dialog id="projects-dialog" class="mobile-sheet" aria-label="プロジェクトを選択"><button id="close-projects" aria-label="プロジェクト一覧を閉じる">×</button></dialog>
 <dialog id="details-dialog" class="mobile-sheet" aria-labelledby="details-title"></dialog>
-<div id="folder-gate" class="folder-gate"><section class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title"><h2 id="gate-title">フォルダーを開いてから始めます</h2><p>チケットは選んだフォルダーに保存されます。フォルダーを開くまでは編集できません。</p><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p><div class="gate-actions"><button id="gate-open" class="primary" type="button">フォルダーを開く</button><button id="gate-reconnect" type="button" hidden>前回のフォルダー「<span id="gate-recent-name"></span>」に接続</button><button id="gate-help" type="button">操作ガイド</button></div></section></div>
+<div id="folder-gate" class="folder-gate"><section class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title"><h2 id="gate-title">フォルダーを開いてから始めます</h2><p>チケットは選んだフォルダーに保存されます。フォルダーを開くまでは編集できません。</p><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p><div class="gate-actions"><button id="gate-open" class="primary" type="button">フォルダーを開く</button><button id="gate-reconnect" type="button" hidden>前回のフォルダー「<span id="gate-recent-name"></span>」に接続</button><button id="gate-help" type="button">操作ガイド</button><a id="gate-drive" class="storage-choice" target="_blank" rel="noopener">Google Drive を使う</a></div></section></div>
 <div id="status-notice" class="status-notice" hidden><span id="status-message" role="status" aria-live="polite"></span><button id="status-undo" class="undo-action" hidden>元に戻す</button><button id="dismiss-notice" aria-label="通知を閉じる" title="閉じる">×</button></div>
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
 <div id="context-menu" class="context-menu" role="menu" aria-label="チケット操作" hidden></div>
 <dialog id="edit-dialog" aria-labelledby="edit-title"><form id="edit-form"><h2 id="edit-title"></h2><div id="edit-fields" style="margin-top:20px"></div><p id="edit-error" class="edit-error" role="alert"></p><div class="dialog-actions"><button id="edit-cancel" type="button">キャンセル</button><button id="edit-apply" type="submit" class="primary">適用</button></div></form></dialog>
 <dialog id="help-dialog" aria-labelledby="help-title"><p>焦点：未完了（未着手・進行中・保留。完了・非実施・メモを除く）/ 今取り組める / 納期まで1週間（今日〜7日後）/ 期限切れ。該当しないカードを薄く表示します。配置・倍率・選択は変えず、カードを非表示にしません。日付は端末の今日を使用し、メモ・非実施・完了は今取り組める・納期・期限切れの対象外です。保留、開始予定前、未完了の前工程（親の前工程も含む）があるカードは着手可能に含めません。子の作業が残る親も、自身の前工程が完了していれば着手可能です。完了扱いの前工程でも未完了の子が残るものは前工程待ちになります。非実施の前工程とメモは作業を妨げません。折りたたみは焦点の切り替えでも維持します。着手可否はアイコンで示し、カーソルを合わせると理由を確認できます。IDと状態は右の詳細欄で確認できます。</p><p>メモは内容をカードに直接表示し、全文は詳細欄で編集できます。参考リンクは着手判定に影響しません。プロジェクトは左の名前を右クリック（またはShift+F10）して変更・削除できます。削除してもカードは移動先に残ります。自動整列は前後関係の段ごとに並べ、同じ段の並列カードは左右に並べます。親の右に子を置きます。親のプロジェクトを変えると子孫も同じプロジェクトに変わります。すべてのプロジェクト表示では、別プロジェクトの子も親の右にまとめます。倍率と画面位置は変えません。全体に収めるときは全体表示を押します。1枚のカードを別のカードに重ねて放すと、子・後工程・間に挿入・並列を選べます。キャンセル時は配置も関係も変わりません。複数選択や一緒に動く子孫へのドロップは通常の移動です。</p><div class="dialog-head"><h2 id="help-title">操作ガイド</h2><button id="close-help">閉じる</button></div>
-<p>単体HTMLで動くチケット管理ツールです。初期データは架空のサンプルです。SHUKIへの接続や外部通信はありません。</p>
+<p>単体HTMLで動くチケット管理ツールです。初期データは架空のサンプルです。ローカルフォルダーを選んだ場合、Knot はクラウド同期を行いません。</p>
 <h3>スマートフォン</h3><p>左上のプロジェクト名から一覧を開きます。カードはドラッグで移動、タップで選択、ダブルタップで詳細を開きます。ガントチャートは1本指で移動、2本指のピンチで拡大縮小できます。＋／−でも倍率を変えられ、全体表示で期間全体、今日で今日の位置に戻ります。鉛筆でタイトルをその場で編集、長押しで状態変更や詳細などのメニューを開きます。背景のドラッグで画面を移動、2本指で拡大・縮小します。全体表示で配置を見渡せます。その横の自動整列でカードを整理します。「⋯」には新規カード・メモ・元に戻す・倍率・ガイド、タブの右には焦点の切り替えがあります。プロジェクトの名前変更・削除は一覧内の「⋯」から開けます。</p>
 <table><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody>
 <tr><td>背景を左ドラッグ / ホイール</td><td>画面移動</td></tr><tr><td>Ctrl＋ホイール</td><td>カーソル位置を中心に拡大・縮小</td></tr><tr><td>背景をダブルクリック</td><td>その位置に新規カード</td></tr><tr><td>カードをドラッグ</td><td>選択カードと子孫を一緒に移動（グループは動かさない）</td></tr><tr><td>Shift＋ドラッグ</td><td>範囲に重なるカードを複数選択</td></tr><tr><td>Shift / Ctrl＋クリック</td><td>選択の追加・解除</td></tr><tr><td>Ctrl＋Shift＋ドラッグ</td><td>現在の選択に範囲選択を追加</td></tr><tr><td>カードを右クリック</td><td>単体 / 複数選択に応じた操作メニュー（複製を含む）</td></tr><tr><td>Ctrl＋ドラッグ（カード上）</td><td>カードと子孫を複製し、ドラッグ先に置く（元のカードは残る）</td></tr><tr><td>複数選択中に右クリック → 複製</td><td>選択したカードと子孫を一括で複製（右下へずらして作成）</td></tr><tr><td>背景を右クリック</td><td>その位置に新規チケット / メモ、全て選択、自動整列、全体表示、元に戻す / やり直す</td></tr><tr><td>カード選択中 Tab</td><td>子チケットを追加</td></tr><tr><td>Ctrl＋Enter</td><td>後工程を追加して接続</td></tr><tr><td>Ctrl＋G</td><td>複数選択をグループ化</td></tr><tr><td>Ctrl＋A（キャンバス内）</td><td>表示対象のカードをすべて選択</td></tr><tr><td>Delete（キャンバス内）</td><td>選択したカードを削除（Ctrl＋Zで復元）</td></tr><tr><td>Ctrl＋Z / Ctrl＋Y</td><td>元に戻す / やり直す（タイトル編集中も有効、直近60操作）</td></tr><tr><td>Esc</td><td>ドラッグ / 接続操作を中止</td></tr></tbody></table>
@@ -1082,11 +1086,11 @@ function restore(data){
 }
 function normalizeSelection(){collapsed=new Set([...collapsed].filter(id=>getTicket(id)));const available=new Set(selectionTickets().map(t=>t.id));selected=new Set([...selected].filter(id=>available.has(id)));if(!selected.has(selectedId))selectedId=[...selected][0]||null;}
 function updateUndoButtons(){$('undo-button').disabled=!undoStack.length&&!inlineTitle?.draft;$('redo-button').disabled=!redoStack.length;}
-function commit(before,message,redraw=true){
+function commit(before,message,redraw=true,{preserveImportedCompletions=false}={}){
  let mirrored;
  try{mirrored=propagateSync(before);}
  catch(error){restore(readSnapshot(before));renderAll();updateStatus(error.message);return;}
- const completed=KnotCompletion.capture(JSON.parse(before.metadata).tickets,tickets,Date.now());
+ const completed=KnotCompletion.capture(JSON.parse(before.metadata).tickets,tickets,Date.now(),preserveImportedCompletions);
  const after=boardSnapshot();
  if(!sameSnapshot(before,after)){
   undoStack.push(before);if(undoStack.length>60)undoStack.shift();redoStack=[];
@@ -1097,6 +1101,12 @@ function commit(before,message,redraw=true){
  updateUndoButtons();
 }
 function mutate(message,fn){if(folderNeeded())return;const before=committedSnapshot();fn();normalizeSelection();commit(before,message);}
+function applyWorkspaceCopy(plan,message){
+ const before=committedSnapshot();
+ restore(plan.document);selected.clear();selectedId=null;
+ commit(before,message,true,{preserveImportedCompletions:true});
+ setProject(plan.firstProject);frameBoard();
+}
 function undo(){
  if(inlineTitle?.draft){finishInlineTitle(true);return;}
  finishInlineTitle();
@@ -1925,6 +1935,10 @@ async function attachFiles(id,files){
   mutate('Attached files',()=>{target.attachments=(target.attachments||[]).concat(attachments);target.thumbnail=true;});
  }catch(error){updateStatus(error.message);}
 }
+function downloadWorkspaceJSON(document,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(document)],{type:'application/json'}));
+ download(url,name);setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
 function download(data,name){const a=document.createElement('a');a.href=data;a.download=name;document.body.append(a);a.click();a.remove();}
 
 function hideTooltip(){$('tooltip').hidden=true;}
@@ -2160,7 +2174,7 @@ const Workspace={
    let mobileStatus=$('workspace-menu-status');if(!mobileStatus){mobileStatus=document.createElement('span');mobileStatus.id='workspace-menu-status';mobileStatus.className='mobile-only workspace-menu-status';$('workspace-menu').querySelector('.tool-popup').prepend(mobileStatus);}mobileStatus.textContent=$('workspace-state').textContent;
   $('workspace-state').title=this.error||'JSON・Markdown・添付を選択フォルダーで管理します';
   const connected=Boolean(this.handle);
-  $('app').inert=!connected;$('folder-gate').hidden=connected;
+  $('app').inert=!connected||this.phase==='opening';$('folder-gate').hidden=connected;
   $('workspace-name').textContent=this.handle?.name||'ワークスペース未選択';
   $('workspace-name').title=this.handle?.name||'フォルダーを開いてください';
   $('save-workspace').disabled=!this.handle||this.phase==='saving'||this.phase==='opening'||this.phase==='saved';
@@ -2168,7 +2182,7 @@ const Workspace={
   $('open-workspace').disabled=this.phase==='opening';
   const reconnect=!connected&&Boolean(this.recent);
   $('gate-reconnect').hidden=!reconnect;$('gate-recent-name').textContent=reconnect?this.recent.name:'';
-  $('gate-open').disabled=this.phase==='opening';$('gate-reconnect').disabled=this.phase==='opening';
+  $('gate-open').disabled=this.phase==='opening'||!localFoldersSupported();$('gate-reconnect').disabled=this.phase==='opening';
  },
  local(data){
   if(!this.id)return;
@@ -2201,6 +2215,9 @@ const Workspace={
  async open(handle){
   clearTimeout(this.timer);if(this.job)await this.job;
   if(this.handle&&this.phase==='dirty')await this.flush();
+  if(this.handle&&this.phase!=='saved'&&!await this.handle.isSameEntry(handle)){
+   throw Error('フォルダーを変更する前に、現在のフォルダーを開き直して未保存の編集を確認してください。');
+  }
   const previous=this.phase;this.phase='opening';this.render();
   try{
    let file;try{file=await handle.getFileHandle('workspace.json');}catch(error){if(error.name!=='NotFoundError')throw error;}
@@ -2209,7 +2226,7 @@ const Workspace={
     this.phase=previous;this.render();
     openDialog('ワークスペースを作成',`<p>「${escapeHTML(handle.name)}」に、現在の${tickets.length}件を保存します。</p><p>workspace.json、tickets内のMarkdown、attachments内の添付ファイルを作成します。元のブラウザーデータは保持します。</p>`,async()=>this.create(handle),'現在のチケットで作成');return;
    }
-   const loaded=await readWorkspace(handle);this.phase=previous;this.render();
+   const loaded=await withLocalFolderLock(()=>readWorkspace(handle));
    let recovery;try{recovery=JSON.parse(localStorage.getItem(this.recoveryKey(loaded.id))||'null');}catch(error){throw Error('ブラウザー内の復旧データを確認できません。現在の内容を保持しています。');}
    if(recovery){
     try{validateDocument(recovery.document);}catch(error){throw Error('ブラウザー内の復旧データが不正です（'+error.message+'）。フォルダーの内容は変更していません。');}
@@ -2217,8 +2234,10 @@ const Workspace={
     if(matching)for(const entry of recovery.hashes){if(!Array.isArray(entry)||entry.length!==2){matching=false;break;}const [path,hash]=entry;safeFilePath(path);if((loaded.hashes.get(path)??await hashOnDisk(handle,path))!==hash){matching=false;break;}}
     if(stableDocument(recovery.document)===stableDocument(loaded.document))recovery=null;
     else{
-     openDialog('未保存の編集があります',`<p>このフォルダーの未保存データがブラウザーに残っています。</p><p>${matching?'復旧すると、その編集をフォルダーへ保存します。':'フォルダーにも変更があるため、未保存データを自動で上書きできません。キャンセルするとこのフォルダーは開かず、ブラウザー内の未保存データは残します。'}</p><button id="use-disk-version" type="button">フォルダーの内容を開く</button>`,async()=>{if(!matching)throw Error('外部変更があります。「フォルダーの内容を開く」かキャンセルを選んでください。');await this.adopt(handle,loaded);restore(recovery.document);renderAll();fitBoard();save();await this.flush();if(this.phase!=='saved')throw Error(this.error);},'未保存の編集を復旧');
+     this.phase=previous;this.render();
+     openDialog('未保存の編集があります',`<p>このフォルダーの未保存データがブラウザーに残っています。</p><p>${matching?'復旧すると、その編集をフォルダーへ保存します。':'フォルダーにも変更があります。未保存の編集は JSON に書き出すか、キャンセルしてブラウザーに残せます。'}</p><button id="use-disk-version" type="button">未保存の編集を破棄してフォルダーを開く</button><button id="export-local-draft" type="button">未保存の編集を JSON に書き出す</button>`,async()=>{if(!matching)return;await this.adopt(handle,loaded,false);restore(recovery.document);renderAll();fitBoard();save();await this.flush();if(this.phase!=='saved')throw Error(this.error);},'未保存の編集を復旧');
      $('edit-apply').disabled=!matching;
+     $('export-local-draft').onclick=()=>downloadWorkspaceJSON(recovery.document,'knot-local-draft.json');
      $('use-disk-version').onclick=async()=>{try{await this.adopt(handle,loaded);$('edit-dialog').close();}catch(error){$('edit-error').textContent=error.message;}};
      return;
     }
@@ -2226,19 +2245,25 @@ const Workspace={
    await this.adopt(handle,loaded);
   }catch(error){this.phase=previous;this.render();throw error;}
  },
- async adopt(handle,loaded){
+ async adopt(handle,loaded,clearRecovery=true){
   this.handle=handle;this.recent=handle;this.id=loaded.id;this.revision=loaded.revision;this.hashes=loaded.hashes;this.phase='saved';this.error='';
   restore(loaded.document);selected.clear();selectedId=null;undoStack=[];redoStack=[];pendingLink=null;this.saved=boardSnapshot();
-  try{localStorage.removeItem(this.recoveryKey(this.id));}catch(error){/* A stale copy is ignored on the next open. */}
+  if(clearRecovery)try{localStorage.removeItem(this.recoveryKey(this.id));}catch(error){/* A stale copy is ignored on the next open. */}
   try{await handleStore('put',handle);}catch(error){/* Folder can be selected explicitly next time. */}
   renderAll();frameBoard();this.render();updateStatus('ワークスペースを開きました：'+handle.name);
  },
  async create(handle){
   const data=normalizeWorkspaceDocument(readSnapshot(boardSnapshot()));validateDocument(data);
-  // Recheck after confirmation: never replace files added while the dialog was open.
-  for await(const entry of handle.values())throw Error('フォルダーにファイルが追加されています。空のフォルダーを選び直してください。');
   const state={id:uid('WS'),revision:0,hashes:new Map()};
-  try{await persistWorkspace(handle,state,data);const loaded=await readWorkspace(handle);await this.adopt(handle,loaded);}
+  try{
+   const loaded=await withLocalFolderLock(async()=>{
+    // Recheck after confirmation and after preceding Knot writes.
+    for await(const entry of handle.values())throw Error('フォルダーにファイルが追加されています。空のフォルダーを選び直してください。');
+    await persistWorkspace(handle,state,data);
+    return readWorkspace(handle);
+   });
+   await this.adopt(handle,loaded);
+  }
   catch(error){updateStatus('作成を完了できませんでした。現在のチケットはブラウザーに保持しています。');throw error;}
  },
  async flush(){
@@ -2250,7 +2275,7 @@ const Workspace={
   const data=readSnapshot(captured),handle=this.handle;this.phase='saving';this.render();
   this.job=(async()=>{
    try{
-    await persistWorkspace(handle,this,data);this.saved=captured;this.error='';
+    await withLocalFolderLock(()=>persistWorkspace(handle,this,data));this.saved=captured;this.error='';
     const current=boardSnapshot();
     if(sameSnapshot(current,captured)){this.phase='saved';try{localStorage.removeItem(this.recoveryKey(this.id));}catch(error){/* disk save is already confirmed */}}
     else{this.phase='dirty';try{this.local(readSnapshot(current));}catch(error){/* The folder save continues; only the browser copy is missing. */}}
@@ -2266,6 +2291,10 @@ const Workspace={
   catch(error){this.phase='error';this.error=error.message;this.render();updateStatus('保存できません：'+error.message);}
  }
 };
+// All local folders share this origin-level lock because native handles expose no stable path.
+function withLocalFolderLock(action){
+ return navigator.locks?navigator.locks.request('knot-local-folder',action):action();
+}
 function handleStore(action,handle){return new Promise((resolve,reject)=>{
  const request=indexedDB.open('knot-workspace-handles',1);
  request.onupgradeneeded=()=>request.result.createObjectStore('handles');request.onerror=()=>reject(request.error);
@@ -2337,7 +2366,7 @@ async function persistWorkspace(root,state,source){
  for(const change of changes){if(await hashOnDisk(root,change.path)!==change.expected)throw conflict(change.path);const handle=await fileHandle(root,change.path,true);const writable=await handle.createWritable();try{await writable.write(change.bytes);await writable.close();}catch(error){try{await writable.abort();}catch(ignored){}throw error;}state.hashes.set(change.path,change.nextHash);}
  state.revision=revision;
 }
-window.addEventListener('beforeunload',e=>{if(typeof KnotIntegration==='undefined'&&Workspace.handle&&['dirty','saving','error','conflict'].includes(Workspace.phase)){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(document.documentElement.dataset.storage==='local'&&Workspace.handle&&['dirty','saving','error','conflict'].includes(Workspace.phase)){e.preventDefault();e.returnValue='';}});
 $('open-workspace').onclick=()=>{$('workspace-menu').open=false;Workspace.pick();};$('reopen-workspace').onclick=()=>{$('workspace-menu').open=false;Workspace.reopen();};$('save-workspace').onclick=()=>{$('workspace-menu').open=false;Workspace.retry();};
 $('gate-open').onclick=()=>Workspace.pick();$('gate-reconnect').onclick=()=>Workspace.reopen();$('gate-help').onclick=()=>$('help-dialog').showModal();
 // Browser-only drafts from before folder-first mode become that folder's recovery copy; folder-less drafts stay unloaded.
@@ -3118,119 +3147,19 @@ const KnotShuki = (() => {
    if(!location.hash.startsWith(prefix)&&!location.hash.startsWith(itemPrefix))return;
    receive();button.textContent=pending?'SHUKI候補を確認':'SHUKI連携';refresh();
   });
+  return {show,refresh,showReceipt};
+ }
+ function installMarkdownPreview(){
   const native=renderDetails;renderDetails=function(){native();const t=getTicket(selectedId);if(selected.size!==1||!t)return;
    for(const a of t.attachments||[])if(/\.md$/i.test(a.name)){
     const row=[...$('details-body').querySelectorAll('[data-download]')].find(e=>e.dataset.download===a.id)?.parentNode;if(!row)continue;
     const view=node('button','読む');view.type='button';view.setAttribute('aria-label',a.name+'を読む');view.onclick=async()=>{try{const bytes=dataBytes((await KnotIntegration.attachment(a)).data);if(bytes.length>3*1024*1024)throw Error('表示できるサイズを超えています。');previewMarkdown(a.name,new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{updateStatus('UTF-8のMDファイルを表示できませんでした。');}};row.insertBefore(view,row.querySelector('[data-download]'));
    }
   };
-  return {show,refresh,showReceipt};
  }
- return {clean,prepare,install,previewMarkdown};
+ return {clean,prepare,install,installMarkdownPreview,previewMarkdown};
 })();
-function installKnotDrive(){
- let token=null,expires=0,store=null,ready=false,saved=null,current=null,base=null,job=null,poll=null,failed=false,account=null,authRequired=false,connecting=false;
- let conflictStore=null,reviewing=false,pickerJob=null,unfinished=false,importProgress=null,switching=false;
- let interruptedSave=null,reviewQueuedBase=false,integration=null,openedHeads=[];
- let refreshing=false,refreshEpoch=0,pollFailures=0,recoverRead=false;
- const persistent=globalThis.KNOT_AUTH_SESSION===true;let sessionJob=null,cancelSignIn=null;
- const canEdit=()=>ready&&!switching&&KnotIntegration.canWrite();
- const loadingImage='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
- const thumbnailRequests=new Map(), thumbnails=new WeakMap();
- let observingStore=null, viewerRequest=0;
- function clearThumbnails(){
-  for(const [img,url] of thumbnailRequests){if(url)URL.revokeObjectURL(url);thumbnailObserver.unobserve(img);}
-  thumbnailRequests.clear();observingStore=store;viewerRequest++;
- }
- const thumbnailObserver=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-   thumbnailObserver.unobserve(entry.target);
-   void loadThumbnail(entry.target);
-  }
- });
- async function loadThumbnail(img){
-  const info=thumbnails.get(img);
-  if(!info||!img.isConnected||info.store!==store)return;
-  try{
-   const bytes=await info.store.attachmentBytes(info.attachment);
-   if(img.isConnected&&thumbnails.get(img)===info&&info.store===store){
-    const url=URL.createObjectURL(new Blob([bytes],{type:info.attachment.type}));
-    thumbnailRequests.set(img,url);img.src=url;
-   }
-  }catch(error){
-   if(img.isConnected&&thumbnails.get(img)===info&&info.store===store){
-    img.title='Image unavailable: '+error.message;
-   }
-  }
- }
- function observeThumbnails(){
-  if(observingStore!==store)clearThumbnails();
-  for(const [img,url] of thumbnailRequests)if(!img.isConnected){
-   thumbnailObserver.unobserve(img);if(url)URL.revokeObjectURL(url);thumbnailRequests.delete(img);
-  }
-  if(!ready||!store)return;
-  for(const img of document.querySelectorAll('#board img[data-knot-drive-asset],#details-body img[data-knot-drive-asset]')){
-   const id=img.closest('.ticket')?.dataset.ticket??selectedId;
-   const asset=getTicket(id)?.attachments?.find(a=>a.id===img.dataset.knotDriveAsset);
-   const current=thumbnails.get(img);
-   if(!driveAttachmentReference(asset??{}))continue;
-   if(thumbnailRequests.has(img)&&current?.key===asset.drive+':'+asset.sha256&&current.store===store)continue;
-   const url=thumbnailRequests.get(img);if(url)URL.revokeObjectURL(url);
-   img.src=loadingImage;img.decoding='async';thumbnailRequests.set(img,null);
-   thumbnails.set(img,{key:asset.drive+':'+asset.sha256,attachment:asset,store});thumbnailObserver.observe(img);
-  }
- }
- KnotIntegration.attachment=materializeAttachment;
- const nativeAttachmentImage=attachmentImageUrl;
- attachmentImageUrl=(ticket,asset)=>driveAttachmentReference(asset)?loadingImage:nativeAttachmentImage(ticket,asset);
- const boardWithCovers=renderBoard, detailsWithCovers=renderDetails;
- renderBoard=function(){boardWithCovers();observeThumbnails();};
- renderDetails=function(){detailsWithCovers();observeThumbnails();};
- const nativeViewer=openAttachmentViewer;
- openAttachmentViewer=async function(asset,trigger){
-  const request=++viewerRequest, source=store;
-  try{
-   const full=await materializeAttachment(asset);
-   if(request===viewerRequest&&source===store&&trigger?.isConnected!==false)nativeViewer(full,trigger);
-  }catch(error){if(source===store&&request===viewerRequest)updateStatus(error.message);}
- };
- async function materializeAttachment(asset){
-  if (!driveAttachmentReference(asset)) return asset;
-  if (!store) throw Error('Connect Drive to open this attachment.');
-  const bytes=await store.attachmentBytes(asset);
-  return {...asset,data:bytesData(bytes,asset.type)};
- }
- async function portableSnapshot(doc,source=store){
-  if(!source)throw Error('Connect Drive to download this board.');
-  for(const a of doc.tickets.flatMap(card=>card.attachments??[]))if(driveAttachmentReference(a)){
-   a.data=bytesData(await source.attachmentBytes(a),a.type);delete a.drive;delete a.sha256;
-  }
-  return doc;
- }
- const empty=()=>({version:2,tickets:[],dependencies:[],projects:{all:'All projects',inbox:'Unsorted'},groups:[],references:[],collapsed:[]});
- const access=()=>Date.now()<expires?token:null;
- async function authPost(path,body={}){
-  let response;try{response=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Knot-Request':'1','X-Knot-Sync-Protocol':'3'},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});}catch{throw Object.assign(Error('Sign-in service could not be reached.'),{transient:true});}
-  const raw=await response.text();if(raw.length>32768)throw Error('Sign-in service returned an invalid response.');
-  let data;try{data=JSON.parse(raw);}catch{throw Error('Sign-in service returned an invalid response.');}
-  if(!response.ok)throw Object.assign(Error(data.error||'Sign-in service is unavailable.'),{status:response.status,transient:[408,500,502,503,504].includes(response.status)});return data;
- }
- async function resumeSession(force=false){
-  if(sessionJob)return sessionJob;
-  sessionJob=(async()=>{
-   if(force)expires=0;
-   const data=await authPost('session');
-   if(typeof data.access_token!=='string'||!Number.isFinite(data.expires_at)||data.expires_at<=Date.now()||!data.account?.permissionId)throw Error('Sign-in service returned an invalid session.');
-   if(account&&account.permissionId!==data.account.permissionId)throw Object.assign(Error('A different Google account is connected. Your current input is unchanged.'),{status:401});
-   token=data.access_token;expires=data.expires_at;return data;
-  })();
-  try{return await sessionJob;}catch(error){if(error.status===401){token=null;expires=0;}throw error;}finally{sessionJob=null;}
- }
- const getAccess=persistent?async()=>{if(expires<Date.now()+60000)await resumeSession();return access();}:access;
- if(persistent)getAccess.renew=async()=>{await resumeSession(true);return access();};
- // Compare committed document strings. Polling and rendering must never serialize the live workspace.
- const dirty=()=>ready&&!sameSnapshot(current,saved);
- restore(empty());selected.clear();selectedId=null;
+function installSharedEditorTools({canEdit,workspace,storageNote}){
  const nativeCard=cardHTML;
  cardHTML=t=>nativeCard(t).replace('class="state-badge"','class="state-badge" data-card-state="'+escapeHTML(t.state)+'"');
  // Independent streams remain stacked; branches of the same workflow share rows.
@@ -3374,7 +3303,7 @@ function installKnotDrive(){
   const canvas=menu.querySelector('[data-action="canvas-ticket"]');
   const ticket=details&&selected.size===1?getTicket(selectedId):null;
   const pasteAvailable=canEdit()&&activeTab==='tickets'&&!document.querySelector('dialog[open]');
-  const target={workspace:store,view:project};
+  const target={workspace:workspace(),view:project};
   menu.classList.toggle('card-menu',cards);
   menu.classList.toggle('canvas-menu',!!canvas);
   if(cards)groupCardActions(pasteAvailable&&ticket?{...target,ticket}:null);
@@ -3473,7 +3402,7 @@ function installKnotDrive(){
  }
  function canPasteTarget(target,field=null){
   const dialog=document.querySelector('dialog[open]');
-  return canEdit()&&store===target.workspace&&activeTab==='tickets'&&project===target.view
+  return canEdit()&&workspace()===target.workspace&&activeTab==='tickets'&&project===target.view
    &&(target.ticket
     ?getTicket(target.ticket.id)===target.ticket
     :target.projectId!=='all'&&Object.hasOwn(projectNames,target.projectId))
@@ -3606,7 +3535,7 @@ function installKnotDrive(){
   button.textContent='Paste image';button.setAttribute('aria-label','Paste image from clipboard');
   picker.after(button);
   button.onclick=async()=>{
-   const id=selectedId,currentStore=store;
+   const id=selectedId,currentStore=workspace();
    if(!canPasteAttachment(id))return;
    if(!navigator.clipboard?.read){updateStatus('Use Ctrl+V or Command+V on the selected card, or choose a file.');return;}
    button.disabled=true;
@@ -3616,7 +3545,7 @@ function installKnotDrive(){
      const file=await clipboardImage(item,files.length+1);
      if(file)files.push(file);
     }
-    if(!canPasteAttachment(id)||store!==currentStore)return;
+    if(!canPasteAttachment(id)||workspace()!==currentStore)return;
     if(files.length)await attachFiles(id,files);
     else updateStatus('Copy an image or screenshot first, then choose Paste image.');
    }catch{updateStatus('Clipboard access is unavailable. Use Ctrl+V or Command+V on the selected card, or choose a file.');}
@@ -3624,13 +3553,120 @@ function installKnotDrive(){
   };
  }
  const nativeDetails=renderDetails;
- renderDetails=function(){nativeDetails();enableAttachmentPreviews();addPasteButton();const note=document.querySelector('.detail-note');if(note)note.textContent='Saved to your selected Google Drive workspace after confirmation.';const hint=$('attachment-input')?.closest('label')?.nextElementSibling?.nextElementSibling;if(hint?.tagName==='SMALL')hint.textContent='Eligible images are optimized at 80% quality. Attachments must fit within 3 MB each after optimization.';};
+ renderDetails=function(){nativeDetails();enableAttachmentPreviews();addPasteButton();const note=document.querySelector('.detail-note');if(note)note.textContent=storageNote;const hint=$('attachment-input')?.closest('label')?.nextElementSibling?.nextElementSibling;if(hint?.tagName==='SMALL')hint.textContent='Eligible images are optimized at 80% quality. Attachments must fit within 3 MB each after optimization.';};
+ return {hidePasteNotice,hasPasteNotice:()=>pastedCard!==null};
+}
+function installKnotDrive(){
+ let token=null,expires=0,store=null,ready=false,saved=null,current=null,base=null,job=null,poll=null,failed=false,account=null,authRequired=false,connecting=false;
+ let conflictStore=null,reviewing=false,pickerJob=null,unfinished=false,importProgress=null,switching=false;
+ let interruptedSave=null,reviewQueuedBase=false,integration=null,openedHeads=[];
+ let refreshing=false,refreshEpoch=0,pollFailures=0,recoverRead=false;
+ const persistent=globalThis.KNOT_AUTH_SESSION===true;let sessionJob=null,cancelSignIn=null;
+ const canEdit=()=>ready&&!switching&&KnotIntegration.canWrite();
+ const loadingImage='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+ const thumbnailRequests=new Map(), thumbnails=new WeakMap();
+ let observingStore=null, viewerRequest=0;
+ function clearThumbnails(){
+  for(const [img,url] of thumbnailRequests){if(url)URL.revokeObjectURL(url);thumbnailObserver.unobserve(img);}
+  thumbnailRequests.clear();observingStore=store;viewerRequest++;
+ }
+ const thumbnailObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   thumbnailObserver.unobserve(entry.target);
+   void loadThumbnail(entry.target);
+  }
+ });
+ async function loadThumbnail(img){
+  const info=thumbnails.get(img);
+  if(!info||!img.isConnected||info.store!==store)return;
+  try{
+   const bytes=await info.store.attachmentBytes(info.attachment);
+   if(img.isConnected&&thumbnails.get(img)===info&&info.store===store){
+    const url=URL.createObjectURL(new Blob([bytes],{type:info.attachment.type}));
+    thumbnailRequests.set(img,url);img.src=url;
+   }
+  }catch(error){
+   if(img.isConnected&&thumbnails.get(img)===info&&info.store===store){
+    img.title='Image unavailable: '+error.message;
+   }
+  }
+ }
+ function observeThumbnails(){
+  if(observingStore!==store)clearThumbnails();
+  for(const [img,url] of thumbnailRequests)if(!img.isConnected){
+   thumbnailObserver.unobserve(img);if(url)URL.revokeObjectURL(url);thumbnailRequests.delete(img);
+  }
+  if(!ready||!store)return;
+  for(const img of document.querySelectorAll('#board img[data-knot-drive-asset],#details-body img[data-knot-drive-asset]')){
+   const id=img.closest('.ticket')?.dataset.ticket??selectedId;
+   const asset=getTicket(id)?.attachments?.find(a=>a.id===img.dataset.knotDriveAsset);
+   const current=thumbnails.get(img);
+   if(!driveAttachmentReference(asset??{}))continue;
+   if(thumbnailRequests.has(img)&&current?.key===asset.drive+':'+asset.sha256&&current.store===store)continue;
+   const url=thumbnailRequests.get(img);if(url)URL.revokeObjectURL(url);
+   img.src=loadingImage;img.decoding='async';thumbnailRequests.set(img,null);
+   thumbnails.set(img,{key:asset.drive+':'+asset.sha256,attachment:asset,store});thumbnailObserver.observe(img);
+  }
+ }
+ KnotIntegration.attachment=materializeAttachment;
+ const nativeAttachmentImage=attachmentImageUrl;
+ attachmentImageUrl=(ticket,asset)=>driveAttachmentReference(asset)?loadingImage:nativeAttachmentImage(ticket,asset);
+ const boardWithCovers=renderBoard, detailsWithCovers=renderDetails;
+ renderBoard=function(){boardWithCovers();observeThumbnails();};
+ renderDetails=function(){detailsWithCovers();observeThumbnails();};
+ const nativeViewer=openAttachmentViewer;
+ openAttachmentViewer=async function(asset,trigger){
+  const request=++viewerRequest, source=store;
+  try{
+   const full=await materializeAttachment(asset);
+   if(request===viewerRequest&&source===store&&trigger?.isConnected!==false)nativeViewer(full,trigger);
+  }catch(error){if(source===store&&request===viewerRequest)updateStatus(error.message);}
+ };
+ async function materializeAttachment(asset){
+  if (!driveAttachmentReference(asset)) return asset;
+  if (!store) throw Error('Connect Drive to open this attachment.');
+  const bytes=await store.attachmentBytes(asset);
+  return {...asset,data:bytesData(bytes,asset.type)};
+ }
+ async function portableSnapshot(doc,source=store){
+  if(!source)throw Error('Connect Drive to download this board.');
+  for(const a of doc.tickets.flatMap(card=>card.attachments??[]))if(driveAttachmentReference(a)){
+   a.data=bytesData(await source.attachmentBytes(a),a.type);delete a.drive;delete a.sha256;
+  }
+  return doc;
+ }
+ const empty=()=>({version:2,tickets:[],dependencies:[],projects:{all:'All projects',inbox:'Unsorted'},groups:[],references:[],collapsed:[]});
+ const access=()=>Date.now()<expires?token:null;
+ async function authPost(path,body={}){
+  let response;try{response=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Knot-Request':'1','X-Knot-Sync-Protocol':'3'},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});}catch{throw Object.assign(Error('Sign-in service could not be reached.'),{transient:true});}
+  const raw=await response.text();if(raw.length>32768)throw Error('Sign-in service returned an invalid response.');
+  let data;try{data=JSON.parse(raw);}catch{throw Error('Sign-in service returned an invalid response.');}
+  if(!response.ok)throw Object.assign(Error(data.error||'Sign-in service is unavailable.'),{status:response.status,transient:[408,500,502,503,504].includes(response.status)});return data;
+ }
+ async function resumeSession(force=false){
+  if(sessionJob)return sessionJob;
+  sessionJob=(async()=>{
+   if(force)expires=0;
+   const data=await authPost('session');
+   if(typeof data.access_token!=='string'||!Number.isFinite(data.expires_at)||data.expires_at<=Date.now()||!data.account?.permissionId)throw Error('Sign-in service returned an invalid session.');
+   if(account&&account.permissionId!==data.account.permissionId)throw Object.assign(Error('A different Google account is connected. Your current input is unchanged.'),{status:401});
+   token=data.access_token;expires=data.expires_at;return data;
+  })();
+  try{return await sessionJob;}catch(error){if(error.status===401){token=null;expires=0;}throw error;}finally{sessionJob=null;}
+ }
+ const getAccess=persistent?async()=>{if(expires<Date.now()+60000)await resumeSession();return access();}:access;
+ if(persistent)getAccess.renew=async()=>{await resumeSession(true);return access();};
+ // Compare committed document strings. Polling and rendering must never serialize the live workspace.
+ const dirty=()=>ready&&!sameSnapshot(current,saved);
+ restore(empty());selected.clear();selectedId=null;
+ const editor=installSharedEditorTools({canEdit,workspace:()=>store,storageNote:'Saved to your selected Google Drive workspace after confirmation.'});
  for(const p of $('help-dialog').querySelectorAll('p'))if(p.textContent.includes('単体HTML')||p.textContent.includes('フォルダー')||p.textContent.startsWith('上部の状態'))p.textContent='Use the sidebar to connect Google Drive and open a workspace. Changes save after Drive confirms them. '+(persistent?'During a temporary disconnect, you can keep editing. Keep this page open until Drive confirms your changes. ':'On a failed save, editing pauses and unconfirmed input stays on this page. ')+'Use Export or Import in the account menu to transfer Knot JSON files. Import previews the projects and cards before adding them. Saved history is retained in Drive without a version-count limit; Drive storage and file-size limits still apply.';
  const foot=document.querySelector('.sidebar-foot');foot.replaceChildren();
  const bar=document.createElement('section');bar.id='drive-pilot';bar.setAttribute('aria-label','Google Drive connection');
  bar.innerHTML=`<div class="drive-account"><span id="drive-avatar" aria-hidden="true">G</span><div class="drive-account-copy"><strong id="drive-user">Google Drive</strong><span id="drive-identity">Not connected</span></div><details id="drive-connection"><summary aria-label="Connection options" title="Connection options">⋯</summary><div class="drive-fields"><label id="drive-client-field">Google web client ID<input id="drive-client" autocomplete="off" placeholder="…apps.googleusercontent.com"></label><button id="drive-switch" hidden>Choose another workspace</button><button id="drive-retry" hidden disabled>Retry save / connection</button><button id="drive-draft" hidden>Download unconfirmed input</button><button id="drive-export" disabled>Download complete history</button><small>Saved history stays in Drive without a version-count limit. Drive storage and file-size limits apply.</small></div></details></div><div class="drive-google-state"><span id="drive-google-mark" aria-hidden="true">G</span><span id="drive-health">Not connected</span></div><button id="drive-connect" class="primary">Connect Google Drive</button><details id="drive-workspace-picker"><summary aria-label="Choose workspace">${svgIcon('folder')}<span id="drive-workspace-slot"></span><span aria-hidden="true">⌄</span></summary><div class="drive-picker-fields"><label>Workspace<select id="drive-folders"><option value="">Choose a workspace</option></select></label><button id="drive-open" disabled>Open workspace</button><label>New workspace name<input id="drive-new-name" value="My workspace" maxlength="200"></label><button id="drive-create" disabled>Create new workspace</button></div></details><div id="drive-save-line"></div><p id="drive-status" role="status">Connect Google Drive to open your workspace.</p>`;
  foot.append(bar);
  const connection=$('drive-connection'),picker=$('drive-workspace-picker');
+ if(localFoldersSupported())connection.querySelector('.drive-fields').append(storageLink('local'));
  const pickerStatus=document.createElement('p');pickerStatus.setAttribute('role','status');pickerStatus.hidden=true;
  picker.querySelector('.drive-picker-fields').prepend(pickerStatus);
  const signout=document.createElement('button');signout.id='drive-signout';signout.textContent='Sign out';signout.hidden=true;connection.querySelector('.drive-fields').append(signout);
@@ -3711,7 +3747,7 @@ function installKnotDrive(){
    if(key){try{const view=history.state?.knotProject;if(view?.key===key)project=view.value;}catch{}}
    openedProjectKey=key;
   }
-  hidePasteNotice();refreshEpoch++;pollFailures=0;recoverRead=false;reviewQueuedBase=false;restore(state.document||empty());const member=projectGroupFor(project);if(member)expandedProjectGroups.add(member.id);base=state.id;saved=current=boardSnapshot();ready=true;failed=false;authRequired=false;Workspace.handle=Object.freeze({kind:'shared',id:store.folder,name:store.name});undoStack=[];redoStack=[];Workspace.phase='saved';connection.open=false;picker.open=false;renderAll();frameBoard();status(unfinished?'Drive has attachments from an unfinished save. If you were importing, select the same export again to reuse verified files.':'Saved workspace loaded from Drive.');if($('projects-dialog').open)$('projects-dialog').close();if(account&&store)void integration.activate({account,store});}
+  editor.hidePasteNotice();refreshEpoch++;pollFailures=0;recoverRead=false;reviewQueuedBase=false;restore(state.document||empty());const member=projectGroupFor(project);if(member)expandedProjectGroups.add(member.id);base=state.id;saved=current=boardSnapshot();ready=true;failed=false;authRequired=false;Workspace.handle=Object.freeze({kind:'shared',id:store.folder,name:store.name});undoStack=[];redoStack=[];Workspace.phase='saved';connection.open=false;picker.open=false;renderAll();frameBoard();status(unfinished?'Drive has attachments from an unfinished save. If you were importing, select the same export again to reuse verified files.':'Saved workspace loaded from Drive.');if($('projects-dialog').open)$('projects-dialog').close();if(account&&store)void integration.activate({account,store});}
  function scheduleRefresh(delay=5000){
   if(integration){integration.schedule(delay);return;}
   clearTimeout(poll);
@@ -3987,7 +4023,7 @@ function installKnotDrive(){
    openDialog('Import',`<p>Add ${plan.cards} cards, ${plan.projects} projects and ${plan.attachments} attachments to the currently open Drive workspace?</p><p>Existing content stays in place. Imported links and relative layout are preserved; project names that already exist get an imported suffix. This is a one-time copy; changes do not update the source.</p><p>Keep this page open until Saved to Drive appears. Imports create a retained version and can be undone.</p>`,()=>{
     if(!ready||failed||dirty()||job||!sameSnapshot(current,captured))throw Error('The current workspace changed. Cancel and review the import again.');
     importProgress='Preparing import…';
-    mutate('Imported Knot workspace',()=>{restore(plan.document);selected.clear();selectedId=null;});setProject(plan.firstProject);frameBoard();
+    applyWorkspaceCopy(plan,'Imported Knot workspace');
    },'Add to current workspace');
   }catch(error){if($('projects-dialog').open)$('projects-dialog').close();openDialog('Workspace import stopped','<p>'+escapeHTML(error.message)+'</p><p>No content was added.</p>',()=>{},'Close');}
   finally{importFile.value='';}
@@ -4003,7 +4039,7 @@ function installKnotDrive(){
   boot(){connection.open=!persistent&&!$('drive-client').value;status(persistent?'Restoring your Google connection…':'Connect Google Drive to open your workspace.');requestAnimationFrame(()=>{if(!ready)showSidebar();});if(persistent)void restoreSession();},
   render(){
    const nativeGate=$('folder-gate');if(nativeGate)nativeGate.hidden=true;gate();
-   if(pastedCard&&!canEdit())hidePasteNotice();
+   if(editor.hasPasteNotice()&&!canEdit())editor.hidePasteNotice();
    const connected=!!account&&!authRequired;
    bar.dataset.connection=failed?'paused':connected?'connected':'disconnected';
    $('drive-user').textContent=account?.displayName||'Google Drive';$('drive-identity').textContent=account?.emailAddress||'Connect your account';$('drive-identity').title=account?.emailAddress||'';$('drive-avatar').textContent=(account?.displayName||'G').slice(0,1);
@@ -4030,7 +4066,7 @@ function installKnotDrive(){
   local:null,
   committedSnapshot(){return current;},
   note(captured=boardSnapshot()){
-   if(pastedCard)hidePasteNotice();
+   if(editor.hasPasteNotice())editor.hidePasteNotice();
    if(!ready)return;
    current=captured;
    if(failed){this.render();return;}
@@ -4147,7 +4183,7 @@ const KnotCompletion=(()=>{
  }
  // The ordinary editor supplies the previous committed snapshot for every real state change.
  // Restore, imports of Done cards and sync adoption never manufacture a dated fact.
- function capture(previous, cards, now){
+ function capture(previous, cards, now, preserveImportedCompletions=false){
   const old=new Map(previous.map(c=>[c.id,c]));
   const groups=new Map(), newly=[];
   for(const card of cards){
@@ -4160,12 +4196,13 @@ const KnotCompletion=(()=>{
    const before=earliest(...sources.map(c=>c.completion));
    const entered=group.some(c=>c.state===done&&old.has(c.id)&&old.get(c.id).state!==done);
    const doneMember=group.find(c=>c.state===done);
-   const fact=before??(entered&&doneMember?{at:new Date(now).toISOString(),origin:sources.map(c=>c.id).sort(byId)[0]}:undefined);
+   const imported=preserveImportedCompletions?earliest(...group.filter(c=>!old.has(c.id)).map(c=>c.completion)):undefined;
+   const fact=before??imported??(entered&&doneMember?{at:new Date(now).toISOString(),origin:sources.map(c=>c.id).sort(byId)[0]}:undefined);
    for(const card of group){
     if(fact)card.completion=fact;
     else delete card.completion;
    }
-   if(fact&&!before&&doneMember)newly.push(doneMember.id);
+   if(fact&&!before&&!imported&&doneMember)newly.push(doneMember.id);
   }
   return newly;
  }
@@ -6234,7 +6271,99 @@ const KnotDashboard=(()=>{
 })();
 
 
-installKnotDrive();Workspace.render();Workspace.boot();
+const storagePreference='knot-storage-mode';
+const downloadable=location.protocol==='file:';
+const productionKnot='https://knot-persistent.sflren6741-knot.workers.dev/';
+const shukiFragment=()=>/^#shuki(?:-item)?=/.test(location.hash);
+function localFoldersSupported(){return typeof showDirectoryPicker==='function';}
+function storageLabel(japanese,english){return /^ja(?:-|$)/i.test(document.documentElement.lang)?japanese:english;}
+function storageLink(mode,link=document.createElement('a')){
+ const url=new URL(downloadable?productionKnot:location.pathname,downloadable?undefined:location.origin);
+ url.searchParams.set('storage',mode);
+ if(mode==='drive'&&!downloadable&&shukiFragment())url.hash=location.hash;
+ link.href=url.href;link.target='_blank';link.rel='noopener';link.classList.add('storage-choice');
+ link.textContent=mode==='drive'?
+  storageLabel(downloadable?'ホスト版で Google Drive を使う':'Google Drive を使う',downloadable?'Use Google Drive on hosted Knot':'Use Google Drive'):
+  storageLabel('ローカルフォルダーを使う','Use a local folder');
+ return link;
+}
+function chooseStorage(){
+ if(downloadable)return 'local';
+ const requested=new URLSearchParams(location.search).get('storage');
+ let mode;
+ try{mode=sessionStorage.getItem(storagePreference)||localStorage.getItem(storagePreference);}catch{}
+ if(requested==='local'||requested==='drive'){
+  mode=requested;
+  try{localStorage.setItem(storagePreference,mode);}catch{}
+ }
+ mode=shukiFragment()||mode==='drive'?'drive':'local';
+ // A second tab can change the default without switching this tab on reload.
+ try{sessionStorage.setItem(storagePreference,mode);}catch{}
+ return mode;
+}
+function installKnotLocal(){
+ KnotIntegration.attachment=async asset=>{
+  if(typeof asset?.data!=='string')throw Error('The attachment is unavailable in this local workspace.');
+  return asset;
+ };
+ const editor=installSharedEditorTools({
+  canEdit:()=>!!Workspace.handle&&Workspace.phase!=='opening',workspace:()=>Workspace.handle,
+  storageNote:storageLabel('選んだフォルダーに変更を保存します。','Changes are saved to the selected folder.')
+ });
+ const render=Workspace.render;
+ Workspace.render=function(){
+  render.call(this);
+  if(this.phase==='opening')editor.hidePasteNotice();
+  $('local-import').disabled=this.phase!=='saved';
+ };
+ const updateDriveLinks=()=>{
+  storageLink('drive',$('gate-drive'));storageLink('drive',$('local-drive'));
+  if(shukiFragment()&&!downloadable){
+   const message=storageLabel('SHUKI の候補は Google Drive を選んで確認できます。','Choose Google Drive to review the SHUKI proposal.');
+   updateStatus(message);
+  }
+ };
+ updateDriveLinks();
+ window.addEventListener('hashchange',updateDriveLinks);
+ if(!localFoldersSupported()){
+  $('gate-open').disabled=true;
+  $('gate-message').textContent=storageLabel('フォルダー保存には対応ブラウザーが必要です。','Folder storage needs a supported browser.');
+ }
+ $('local-export').onclick=()=>{
+  if(Workspace.handle)downloadWorkspaceJSON(readSnapshot(boardSnapshot()),'knot-workspace.json');
+  $('workspace-menu').open=false;
+ };
+ const fileInput=$('local-import-file');
+ $('local-import').onclick=()=>{$('workspace-menu').open=false;fileInput.click();};
+ fileInput.onchange=async()=>{
+  const file=fileInput.files[0];fileInput.value='';
+  if(!file||Workspace.phase!=='saved')return;
+  const folder=Workspace.handle,before=boardSnapshot();
+  const stillCurrent=()=>Workspace.handle===folder&&Workspace.phase==='saved'&&sameSnapshot(before,boardSnapshot());
+  try{
+   if(file.size>192*1024*1024)throw Error('192 MB 以下の Knot の JSON を選んでください。');
+   const plan=await prepareKnotMigration(readSnapshot(before),JSON.parse(await file.text()));
+   if(!stillCurrent()||$('edit-dialog').open)return;
+   openDialog('Knot のワークスペースをコピー',`<p>${plan.cards} 件のカード、${plan.projects} 件のプロジェクト、${plan.attachments} 件の添付ファイルを現在のフォルダーに追加します。</p><p>元のワークスペースは保持されます。コピーした内容は元のワークスペースとは同期しません。</p>`,async()=>{
+    if(!stillCurrent())throw Error('内容が変わりました。ファイルを選び直して確認してください。');
+    applyWorkspaceCopy(plan,'Knot のワークスペースをコピーしました');
+    await Workspace.flush();
+    if(Workspace.phase!=='saved')throw Error(Workspace.error);
+   },'現在のフォルダーに追加');
+  }catch(error){updateStatus(error.message);}
+ };
+}
+if(!downloadable){
+ for(const [rel,href] of [['manifest','./manifest.webmanifest'],['apple-touch-icon','./icons/knot-180.png']]){
+  const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link);
+ }
+ $('knot-app-icon').href='./icons/knot-32.png';
+}
+document.documentElement.dataset.storage=chooseStorage();
+if(document.documentElement.dataset.storage==='drive')installKnotDrive();else installKnotLocal();
+KnotShuki.installMarkdownPreview();
+Workspace.render();
+if(document.documentElement.dataset.storage==='drive'||localFoldersSupported())Workspace.boot();
 
 // The two sample projects initially occupy separate canvas regions.
 tickets.filter(t=>t.project==='event').forEach(t=>t.y+=770);
