@@ -250,6 +250,7 @@ button{border:1px solid var(--line);background:var(--paper);border-radius:7px;mi
 @media (forced-colors:active){.card-color-dot{forced-color-adjust:none}}
 </style>
 <meta name="knot-sync-release" content="dashboard-v1">
+<meta name="knot-storage-release" content="unified-20261208">
 <meta name="theme-color" content="#2a78d6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2220,13 +2221,16 @@ const Workspace={
   }
   const previous=this.phase;this.phase='opening';this.render();
   try{
-   let file;try{file=await handle.getFileHandle('workspace.json');}catch(error){if(error.name!=='NotFoundError')throw error;}
-   if(!file){
+   const {loaded,recovered}=await withLocalFolderLock(async()=>{
+    const recovered=await recoverLocalSave(handle);
+    if(await fileBytes(handle,'workspace.json')!==null)return{loaded:await readWorkspace(handle),recovered};
     for await(const entry of handle.values())throw Error('既存ファイルのあるフォルダーです。空のフォルダーか、workspace.jsonのあるフォルダーを選択してください。');
+    return {loaded:null,recovered};
+   });
+   if(!loaded){
     this.phase=previous;this.render();
     openDialog('ワークスペースを作成',`<p>「${escapeHTML(handle.name)}」に、現在の${tickets.length}件を保存します。</p><p>workspace.json、tickets内のMarkdown、attachments内の添付ファイルを作成します。元のブラウザーデータは保持します。</p>`,async()=>this.create(handle),'現在のチケットで作成');return;
    }
-   const loaded=await withLocalFolderLock(()=>readWorkspace(handle));
    let recovery;try{recovery=JSON.parse(localStorage.getItem(this.recoveryKey(loaded.id))||'null');}catch(error){throw Error('ブラウザー内の復旧データを確認できません。現在の内容を保持しています。');}
    if(recovery){
     try{validateDocument(recovery.document);}catch(error){throw Error('ブラウザー内の復旧データが不正です（'+error.message+'）。フォルダーの内容は変更していません。');}
@@ -2243,6 +2247,7 @@ const Workspace={
     }
    }
    await this.adopt(handle,loaded);
+   if(recovered)updateStatus('中断した保存を復旧しました：'+handle.name);
   }catch(error){this.phase=previous;this.render();throw error;}
  },
  async adopt(handle,loaded,clearRecovery=true){
@@ -2257,6 +2262,7 @@ const Workspace={
   const state={id:uid('WS'),revision:0,hashes:new Map()};
   try{
    const loaded=await withLocalFolderLock(async()=>{
+    if((await recoverLocalSave(handle))?.base===0)return readWorkspace(handle);
     // Recheck after confirmation and after preceding Knot writes.
     for await(const entry of handle.values())throw Error('フォルダーにファイルが追加されています。空のフォルダーを選び直してください。');
     await persistWorkspace(handle,state,data);
@@ -2347,6 +2353,71 @@ async function readWorkspace(root){
  for(const key of ['format','workspace_id','revision','saved_at'])delete data[key];validateDocument(data);
  return{id:manifest.workspace_id,revision:manifest.revision,hashes,document:data};
 }
+// Keep v3 file paths and use a single write-ahead record for changed bodies and the index.
+const localSaveName='.knot-pending-save.json',maxLocalSaveBytes=184*1024*1024;
+const localSaveHash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+async function writeLocalBytes(handle,bytes){
+ const writable=await handle.createWritable();
+ try{await writable.write(bytes);await writable.close();}
+ catch(error){try{await writable.abort();}catch{}throw error;}
+}
+async function finishLocalSave(root,plan){
+ const damaged=()=>Error('保存用の復旧ファイルを確認できません。フォルダーのコピーを保持してください。');
+ if(plan?.format!=='knot-local-save'||plan.version!==1||typeof plan.id!=='string'||!/^[\w-]+$/.test(plan.id)||typeof plan.operation!=='string'||!/^local-[\w-]+$/.test(plan.operation)||
+    !Number.isSafeInteger(plan.base)||plan.base<0||!Number.isSafeInteger(plan.base+1)||!Array.isArray(plan.before)||!Array.isArray(plan.changes))throw damaged();
+ const checks=new Map(),changes=new Map(),emptyHash=await digest(new Uint8Array());
+ for(const entry of plan.before){
+  if(!Array.isArray(entry)||entry.length!==2||checks.has(entry[0])||!(entry[1]===null||localSaveHash(entry[1])))throw damaged();
+  safeFilePath(entry[0]);checks.set(...entry);
+ }
+ for(const entry of plan.changes){
+  if(!Array.isArray(entry)||entry.length!==3)throw damaged();
+  const [path,hash,body]=entry;
+  if(!checks.has(path)||changes.has(path)||!localSaveHash(hash)||typeof body!=='string'||!/^data:application\/octet-stream;base64,[\w+/=]*$/.test(body))throw damaged();
+  const bytes=dataBytes(body);
+  if(bytes.length>16*1024*1024||await digest(bytes)!==hash)throw damaged();
+  changes.set(path,{hash,bytes});
+ }
+ const index=changes.get('workspace.json');
+ if(!index||plan.changes.at(-1)[0]!=='workspace.json'||(plan.base===0)!==(checks.get('workspace.json')===null))throw damaged();
+ const manifest=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(index.bytes));
+ if(manifest?.format!=='knot-workspace'||manifest.version!==3||manifest.workspace_id!==plan.id||manifest.revision!==plan.base+1||!Array.isArray(manifest.tickets))throw damaged();
+ const allowed=new Set(['workspace.json']);
+ for(const card of manifest.tickets){
+  if(card.content_file!==`tickets/${card.id}.md`||!Array.isArray(card.attachments))throw damaged();
+  allowed.add(card.content_file);
+  for(const asset of card.attachments){if(!asset.file.startsWith(`attachments/${card.id}/${asset.id}.`))throw damaged();allowed.add(asset.file);}
+ }
+ if([...allowed].some(path=>!checks.has(path)||(!changes.has(path)&&checks.get(path)===null))||[...changes.keys()].some(path=>!allowed.has(path)))throw damaged();
+ const pending=(path,actual)=>actual===checks.get(path)||
+  (actual===emptyHash&&checks.get(path)===null&&changes.has(path)); // Interrupted creation may leave an empty file.
+ for(const [path] of checks){
+  const actual=await hashOnDisk(root,path);
+  if(!pending(path,actual)&&actual!==changes.get(path)?.hash)throw conflict(path);
+ }
+ for(const [path,{hash,bytes}] of changes){
+  const actual=await hashOnDisk(root,path);
+  if(actual===hash)continue;
+  if(!pending(path,actual))throw conflict(path);
+  await writeLocalBytes(await fileHandle(root,path,true),bytes);
+ }
+ // A manifest is acknowledged only after each referenced payload is verified.
+ const hashes=new Map();
+ for(const path of allowed){
+  const expected=changes.get(path)?.hash??checks.get(path);
+  if(await hashOnDisk(root,path)!==expected)throw conflict(path);
+  hashes.set(path,expected);
+ }
+ await root.removeEntry(localSaveName);
+ return{id:plan.id,base:plan.base,operation:plan.operation,revision:manifest.revision,hashes};
+}
+async function recoverLocalSave(root){
+ let file;
+ try{file=await(await root.getFileHandle(localSaveName)).getFile();}catch(error){if(error.name==='NotFoundError')return null;throw error;}
+ if(file.size===0){await root.removeEntry(localSaveName);return null;}
+ if(file.size>maxLocalSaveBytes)throw Error('保存用の復旧ファイルが大きすぎます。');
+ return finishLocalSave(root,JSON.parse(await file.text()));
+}
 async function persistWorkspace(root,state,source){
  const data=normalizeWorkspaceDocument(clone(source));validateDocument(data);
  const files=new Map(),metadata=[];
@@ -2355,16 +2426,41 @@ async function persistWorkspace(root,state,source){
   for(const a of t.attachments||[]){const ext=(a.name.match(/\.([a-z0-9]{1,12})$/i)?.[1]||'bin').toLowerCase(),path=`attachments/${t.id}/${a.id}.${ext}`;const entry={...a,file:path};delete entry.data;meta.attachments.push(entry);files.set(path,dataBytes(a.data));}
   metadata.push(meta);
  }
+ // Complete the durable record from an earlier attempt before calculating another revision.
+ const pending=await recoverLocalSave(root);
+ if(pending){
+  if(pending.id!==state.id||pending.base!==state.revision||pending.operation!==state.pendingLocalSave)throw conflict('workspace.json');
+  state.revision=pending.revision;state.hashes=pending.hashes;
+  if(files.size===state.hashes.size-1){
+   let same=true;
+   for(const [path,bytes] of files)if(await digest(bytes)!==state.hashes.get(path)){same=false;break;}
+   const recorded=JSON.parse(new TextDecoder().decode(await fileBytes(root,'workspace.json')));
+   const target={...data,format:'knot-workspace',version:3,workspace_id:state.id,revision:state.revision,saved_at:recorded.saved_at,tickets:metadata};
+   if(same&&stableDocument(recorded)===stableDocument(target))return;
+  }
+ }
  const revision=state.revision+1,manifest={...data,format:'knot-workspace',version:3,workspace_id:state.id,revision,saved_at:new Date().toISOString(),tickets:metadata};
  files.set('workspace.json',textBytes(JSON.stringify(manifest,null,2)+'\n'));
  let total=0;for(const [path,bytes] of files){if(bytes.length>16*1024*1024)throw Error('ファイルが大きすぎます：'+path);total+=bytes.length;if(total>128*1024*1024)throw Error('ワークスペースの合計サイズが大きすぎます。');}
  // Check the full loaded file set, not just files changed in this save.
  for(const [path,expected] of state.hashes)if(await hashOnDisk(root,path)!==expected)throw conflict(path);
- const changes=[];
- for(const [path,bytes] of files){const nextHash=await digest(bytes),expected=state.hashes.get(path);if(expected===nextHash)continue;const current=await hashOnDisk(root,path);if(current!==(expected??null))throw conflict(path);changes.push({path,bytes,nextHash,expected:current});}
- // Each writable closes atomically; the JSON index is committed last.
- for(const change of changes){if(await hashOnDisk(root,change.path)!==change.expected)throw conflict(change.path);const handle=await fileHandle(root,change.path,true);const writable=await handle.createWritable();try{await writable.write(change.bytes);await writable.close();}catch(error){try{await writable.abort();}catch(ignored){}throw error;}state.hashes.set(change.path,change.nextHash);}
- state.revision=revision;
+ const before=new Map(state.hashes),changes=[];
+ for(const [path,bytes] of files){
+  const hash=await digest(bytes),expected=before.get(path);
+  if(expected===undefined){if(await hashOnDisk(root,path)!==null)throw conflict(path);before.set(path,null);}
+  if(hash!==expected)changes.push([path,hash,bytesData(bytes,'application/octet-stream')]);
+ }
+ const operation=uid('local');
+ const plan={format:'knot-local-save',version:1,id:state.id,operation,base:state.revision,before:[...before],changes};
+ const journal=textBytes(JSON.stringify(plan));
+ if(journal.length>maxLocalSaveBytes)throw Error('保存用の復旧ファイルが大きすぎます。');
+ const handle=await root.getFileHandle(localSaveName,{create:true});
+ if((await handle.getFile()).size)throw conflict(localSaveName);
+ state.pendingLocalSave=operation;
+ await writeLocalBytes(handle,journal);
+ if(await digest(await(await handle.getFile()).arrayBuffer())!==await digest(journal))throw Error('復旧ファイルへの書き込みを確認できません。');
+ const saved=await finishLocalSave(root,plan);
+ state.revision=saved.revision;state.hashes=saved.hashes;
 }
 window.addEventListener('beforeunload',e=>{if(document.documentElement.dataset.storage==='local'&&Workspace.handle&&['dirty','saving','error','conflict'].includes(Workspace.phase)){e.preventDefault();e.returnValue='';}});
 $('open-workspace').onclick=()=>{$('workspace-menu').open=false;Workspace.pick();};$('reopen-workspace').onclick=()=>{$('workspace-menu').open=false;Workspace.reopen();};$('save-workspace').onclick=()=>{$('workspace-menu').open=false;Workspace.retry();};
@@ -6318,6 +6414,7 @@ function installKnotLocal(){
  };
  const updateDriveLinks=()=>{
   storageLink('drive',$('gate-drive'));storageLink('drive',$('local-drive'));
+  if(!downloadable)$('gate-drive').target='_self';
   if(shukiFragment()&&!downloadable){
    const message=storageLabel('SHUKI の候補は Google Drive を選んで確認できます。','Choose Google Drive to review the SHUKI proposal.');
    updateStatus(message);

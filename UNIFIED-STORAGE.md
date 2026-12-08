@@ -1,12 +1,12 @@
-# Knot unified storage candidate
+# Knot unified storage
 
-The candidate uses `hosted/site/index.html` for both the hosted app and the desktop download. The file opens directly in supported browsers. Its companion Worker and PWA assets belong to the hosted build. This worktree is isolated from the published release and GitHub Pages.
+`hosted/site/index.html` supplies both the hosted app and the desktop download. The file opens directly in supported browsers. Its companion Worker and PWA assets belong to the hosted build.
 
 ## Review the candidate
 
 - Open `hosted/site/index.html` in desktop Edge or Chrome and select an empty test folder or a copy of an existing Knot folder. Creating a workspace in an empty folder includes the current cards shown in the confirmation. The initial cards are fictional examples.
-- The folder is the source of truth. Its v3 `workspace.json` keeps the workspace ID and points to Markdown and binary attachments. Local writes use atomic replacement per file and write the manifest last. Browser recovery copies and remembered folder permission depend on the browser profile and file location.
-- Hosted first launch offers a folder and Google Drive. Local mode starts without requesting a Google session. Choosing Drive opens the same app in its own tab and resumes an existing sign-in when available. A SHUKI handoff opens the Drive path. The downloadable file links to hosted Knot for Drive and SHUKI.
+- The folder is the source of truth. Its v3 `workspace.json` keeps the workspace ID and points to Markdown and binary attachments. Local writes record the changed files and expected hashes in `.knot-pending-save.json` before touching workspace files. Knot writes the manifest last, reads back the referenced files, then removes the recovery record. Browser drafts and remembered folder permission depend on the browser profile and file location.
+- Hosted first launch offers a folder and Google Drive. Local mode starts without requesting a Google session. Choosing Drive from the startup chooser stays in the installed app and resumes an existing sign-in when available. Switching from an open workspace uses a separate tab so both workspaces retain their current state. A SHUKI handoff opens the Drive path. The downloadable file links to hosted Knot for Drive and SHUKI.
 - The active workspace belongs to its selected adapter. Hosted tabs retain their mode on reload. Explicit selection sets the default for a fresh tab. A user upgrading from the published Drive-only build may need to select Google Drive once when the new chooser appears. The manifest, icons, start URL, and Worker match the published release.
 
 ## Shared core and storage boundaries
@@ -18,12 +18,12 @@ Opening a workspace does not migrate it. To copy between stores, export the sour
 ## Browser and file-system limits
 
 - Physical offline folder access was exercised on Windows with desktop Edge. Chrome passed the offline shell and isolated filesystem fixture. The folder picker requires a supported browser, a user gesture, and permission for the chosen folder. Restricted folders and browser policies can prevent access. Firefox, Safari and mobile folder behavior are outside the verified set. [Chrome File System Access documentation](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access)
-- Local changes are not synchronized between devices. Where Web Locks are available, same-origin local folder writes are serialized. File hashes reject intervening changes and a retained draft can be exported. Use one editing context per folder when switching browsers, origins, or external editors. The local v3 format spans several files, so a write failure can leave a partial set of updated files. Keep a folder backup before moving or importing data. Large attachments can exceed browser recovery-copy storage even when the physical folder has room.
+- Local changes stay in the folder. Where Web Locks are available, same-origin local folder writes are serialized. A partial save is visible to other editors until Knot can finish it. Reopen the folder in current Knot to recover a prepared save. If the record is damaged or an external change conflicts, Knot keeps the record and stops. Restore permissions before retrying. Use one editing context per folder across browsers, origins, and older editors. The recovery record needs temporary disk space proportional to the changed files. Large attachments can exceed browser draft storage even when the folder has room.
 - The rollout cost is one worktree and one editor artifact, plus two adapter test paths. Local permission and conflict tests remain separate from OAuth, Drive revision, and SHUKI approval tests. No new runtime package, service, or storage format is required for this candidate.
 
 ## Verification and release gate
 
-Run `verify-unified.py` with the SHUKI Python environment and Playwright. The default run uses Edge and covers the offline file shell, native filesystem API calls against an isolated browser fixture, hosted local creation, explicit Drive selection, and the HTML privacy scan. `--chrome` runs the same tests in Chrome. `--native` reuses the legacy Windows picker harness with a disposable physical folder and a fresh Edge profile.
+Run `verify-unified.py` with Python and Playwright. The default run uses Edge and covers the offline file shell, file operations against isolated browser storage, hosted folder creation, explicit Drive selection, and the HTML privacy scan. `--chrome` runs the same tests in Chrome. The local `--native` test reuses the prior Windows picker harness with a disposable physical folder and fresh Edge profile. `--recovery` tests write and permission failures, external edits, interrupted cleanup, and forced termination and reopening of a dedicated Edge process.
 
 The existing dashboard browser suite and SHUKI approval suite were run in a routed Google Drive emulator. They covered existing revision formats, dashboard views, offline edits, conflict handling, attachment readback, retry deduplication, and approvals queued in the previously published build. The Worker auth and merge unit suites passed 50 tests. The privacy scan checked the downloadable HTML for common credential formats, bearer values, email addresses, local paths, and private origins.
 

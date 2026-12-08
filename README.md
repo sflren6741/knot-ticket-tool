@@ -1,20 +1,20 @@
 # knot
 
-A local-first ticket planner with a visual task tree and a calendar-based Gantt chart. The standalone editor at the repository root runs from a single HTML file in Japanese and makes no external network requests.
+A ticket planner with Board, Schedule, Today, and Momentum. Use a local folder or Google Drive with the same editor.
 
-## Hosted dashboard
+## Open Knot on the web
 
-[Open Knot with Today and Momentum](https://knot-persistent.sflren6741-knot.workers.dev/). The hosted app uses Google Drive for workspace sync. Today shows planned work, achievements and suggested actions. Momentum shows completion history and project activity.
+[Open Knot](https://knot-persistent.sflren6741-knot.workers.dev/) and choose a local folder or Google Drive. Local folders require browser permission for the selected folder. Google Drive uses your Google sign-in and retains workspace sync, revision recovery, drafts, and SHUKI approvals. Existing Drive users can choose Google Drive to resume their saved session.
 
-The December 8 dashboard release source is in [`hosted/`](hosted/). It includes the Cloudflare Worker, the app and its install assets. The Worker and app run on the same origin with environment-specific binding and sign-in configuration. The [GitHub Pages browser edition](https://sflren6741.github.io/knot-ticket-tool/) also links to the hosted app.
+## Download for offline use
 
-## Start the standalone editor
-
-1. Download `index.html` and open it in desktop Microsoft Edge or Chrome.
-2. Use the folder menu in the top-right corner to open a workspace folder.
-3. For an empty folder, confirm creation from the current sample tickets. Existing workspace folders load their saved tickets.
+1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-unified-20261208/Knot.html).
+2. Open the file in desktop Microsoft Edge or Chrome and choose a local folder. No Google sign-in is required.
+3. For an empty folder, confirm creation with the sample tickets. Existing Knot folders load their saved tickets.
 
 No server, build step or installation is needed to run the application. The initial tickets and images are fictional samples.
+
+The download and hosted app use [`hosted/site/index.html`](hosted/site/index.html) as their canonical source. The Worker and PWA assets are also in [`hosted/`](hosted/). [GitHub Pages](https://sflren6741.github.io/knot-ticket-tool/) links to both ways to open Knot.
 
 ## Features
 
@@ -39,16 +39,16 @@ your-workspace/
   attachments/         # Attached files
 ```
 
-The selected folder is the primary store. Browser storage holds a recovery copy and acts as a draft before a folder is selected. Pending recovery data is scoped to each workspace.
+The selected folder is the primary store. Browser storage can retain a draft scoped to the workspace. Local data only leaves the folder if you explicitly export and copy it to another workspace.
 
-Saving detects external file changes and stops instead of silently overwriting them. Reopen the workspace after editing its files in another application. Writes are sequential, with the JSON index written last; saving is not a multi-file filesystem transaction.
+An in-progress save retains its changed files in `.knot-pending-save.json` until Knot verifies the workspace. Reopen the folder to finish an interrupted save. Knot stops if the filesystem contains an unexpected change or the recovery file is damaged. Keep a complete folder copy in that case. Use one editing context per local folder, especially across browsers or older Knot versions.
 
 Removing a card or attachment unregisters it from the JSON index; existing files remain on disk for recovery. Back up the complete workspace folder. Undo history lasts for the current page session and resets on reload.
 
 ## Scope and limits
 
 - Folder access targets desktop Chrome and Edge. Browser filesystem permissions are required for the selected folder.
-- This is a standalone prototype. It has no collaboration server, account system, cloud synchronization or SHUKI integration.
+- Drive and SHUKI require the hosted app. Use the in-app export and import preview for an explicit one-time copy between stores. A copy creates new card and project IDs and keeps the destination workspace ID.
 - Attachments added through the app are limited to 3 MB per file. Workspace reads are limited to 16 MB per file and 128 MB total.
 - Keep personal workspace data outside the source repository. The included ignore rules exclude the app's standard workspace paths, browser artifacts and local development notes.
 
