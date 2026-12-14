@@ -1982,7 +1982,7 @@ function relationshipDocument(sourceIds,targetId,kind){
  const data=readSnapshot(boardSnapshot()),ids=relationshipSources(sourceIds,targetId,kind,data);
  if(kind==='insert'&&ids.length!==1)throw Error('間への挿入は1枚ずつ行ってください。');
  for(const id of ids)changeRelationship(data,id,targetId,kind);
- return validateDocument(data);
+ return validateDocument(data,Workspace.handle?.kind==='shared');
 }
 function relationshipDialog(sourceIds,targetId){
  const ids=[...new Set(Array.isArray(sourceIds)?sourceIds:[sourceIds])],cards=ids.map(getTicket),b=getTicket(targetId);if(!cards.length||cards.some(t=>!t)||!b)return;
