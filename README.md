@@ -8,7 +8,7 @@ A ticket planner with Board, Schedule, Today, and Momentum. Use a local folder o
 
 ## Download for offline use
 
-1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-unified-20261208/Knot.html).
+1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-keyboard-first-rc2/Knot.html).
 2. Open the file in desktop Microsoft Edge or Chrome and choose a local folder. No Google sign-in is required.
 3. For an empty folder, confirm creation with the sample tickets. Existing Knot folders load their saved tickets.
 

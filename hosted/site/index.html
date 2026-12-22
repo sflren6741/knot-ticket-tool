@@ -348,6 +348,64 @@ button{border:1px solid var(--line);background:var(--paper);border-radius:7px;mi
 @media(forced-colors:active){.kd .ring,.kd .heat .cell{border:1px solid CanvasText}.kd .heat .cell[data-unknown]{border-style:dotted}.kd .plot button i{background:CanvasText}}
 
 
+/* Cards: the title gets the full width; actions float above the card on hover, focus or selection. */
+@media(hover:hover) and (pointer:fine) and (min-width:980px){
+.ticket h3{padding-right:0}
+.ticket :is(.card-title-edit,.card-menu-trigger){display:inline-flex;align-items:center;justify-content:center;position:absolute;top:-17px;margin:0;width:32px;height:28px;min-height:28px;z-index:4;border:1px solid var(--line);background:var(--paper);color:var(--muted);opacity:0;pointer-events:none}
+.ticket .card-title-edit{right:43px;border-radius:7px 0 0 7px}.ticket .card-menu-trigger{right:12px;border-radius:0 7px 7px 0}
+.ticket:is(:hover,.selected,:focus-within) :is(.card-title-edit,.card-menu-trigger){opacity:1;pointer-events:auto}
+.ticket.editing-title :is(.card-title-edit,.card-menu-trigger){display:none}
+.ticket.selected:after{display:none}
+}
+.card-meta .due-badge{margin-left:auto;order:9}
+.ticket h3{margin-bottom:4px}
+.untie-badge{font-size:10px;font-weight:650;padding:1px 6px;border-radius:4px;color:var(--accent-ink);background:var(--wash);white-space:nowrap}
+.ticket.untied{animation:knot-untie 2.4s ease-out}
+.ticket.found{animation:knot-found 1.5s ease-out}
+.workflow-path.untied{stroke-width:4;animation:knot-flow 1.1s linear 2}
+.kd .untied{animation:knot-row 2.4s ease-out}
+@keyframes knot-untie{0%{box-shadow:0 0 0 0 #2a78d600;border-color:var(--line)}25%{box-shadow:0 0 0 9px #2a78d64d;border-color:var(--accent)}100%{box-shadow:0 0 0 20px #2a78d600}}
+@keyframes knot-found{0%,60%{box-shadow:0 0 0 7px #2a78d640}100%{box-shadow:0 0 0 14px #2a78d600}}
+@keyframes knot-flow{to{stroke-dashoffset:-40}}
+@keyframes knot-row{0%,45%{background:#dceafd}}
+.kd .row small.untie-line{color:var(--accent-ink)}.kd .suggestion .untie-line{color:var(--accent-ink);font-size:13px}
+.kd .row .kd-tick{width:44px;flex:none;justify-content:center;padding:0}
+.kd .kd-tick .check{color:transparent;border-color:var(--branch)}.kd .kd-tick:hover .check,.kd .kd-tick:focus-visible .check{color:var(--good);border-color:var(--good);background:var(--good-bg)}
+#search-dialog{width:min(600px,calc(100% - 24px));padding:0;overflow:hidden;margin-top:min(12vh,110px)}
+#search-dialog::backdrop{background:#20293840}
+.search-head{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+#search-input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;min-height:44px;color:var(--ink)}#search-input::-webkit-search-cancel-button{display:none}
+#search-close{border:0;width:44px;min-height:44px;font-size:18px;color:var(--muted)}
+#search-results{max-height:min(56vh,460px);overflow:auto;padding:6px}#search-results:empty{display:none}
+#search-results [role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:9px 10px;border-radius:8px;cursor:pointer}
+#search-results [role=option]:hover{background:var(--subtle)}#search-results [aria-selected=true]{background:var(--wash)!important}
+.search-title{font-weight:600;overflow-wrap:anywhere}.search-meta{font-size:11px;color:var(--muted);text-align:right}.search-snippet{grid-column:1/-1;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kd .cols>.kd-side{display:grid;gap:14px;min-width:0}
+.kd .row .kd-state{width:auto;flex:none;padding:0 4px;justify-content:center}.kd .suggestion .kd-state{border:0;background:none;padding:0 4px}
+.kd-state span{font-size:11px;font-weight:600;border-radius:5px;padding:3px 8px;background:var(--subtle);white-space:nowrap}
+.kd-state:hover span,.kd-state:focus-visible span{box-shadow:0 0 0 1px var(--accent)}
+.kd-state [data-card-state="進行中"]{color:var(--accent-ink);background:var(--wash)}.kd-state [data-card-state="完了"]{color:var(--good);background:var(--good-bg)}.kd-state [data-card-state="保留"]{color:var(--warn);background:var(--warn-bg)}
+#search-results [aria-disabled=true]{cursor:default;opacity:.55}
+#search-results kbd,.search-keys kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--bg);color:var(--muted)}
+#search-results .search-label:not(:first-child){margin-top:4px;border-top:1px solid var(--line);padding-top:9px}
+#command-back{flex:none;min-height:30px;padding:2px 9px;border:0;border-radius:6px;background:var(--wash);color:var(--accent-ink);font-size:12px;font-weight:600;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-foot{min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:7px 16px 8px;font-size:11px;color:var(--muted)}.search-foot p{margin:0!important;padding:0!important}.search-keys{white-space:nowrap}
+#search-results #command-target{padding:7px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#command-pin{flex:none;font-size:11px;min-height:30px}
+.search-title .icon{display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px}
+#search-status[data-error]{color:#a12a32;font-weight:600}
+@media(max-width:620px),(hover:none){.search-keys{display:none}}
+.search-create{color:var(--accent-ink);border-top:1px solid var(--line);border-radius:0 0 8px 8px!important}.search-label{font-size:11px;color:var(--muted);padding:6px 10px 2px}
+#search-status{margin:0;padding:7px 16px 10px;font-size:11px;color:var(--muted)}#search-status:empty{display:none}
+#gantt-scroll .gantt-bar{cursor:grab}#gantt-scroll .gantt-bar::after{content:'';position:absolute;inset:0;pointer-events:none}
+#gantt-scroll.dragging-dates,#gantt-scroll.dragging-dates *{cursor:grabbing!important;user-select:none}
+@media(max-width:979px){
+.status-notice.with-undo:not([hidden]){display:flex!important;left:8px;right:8px;max-width:none;align-items:center;pointer-events:auto}.status-notice.with-undo #status-message{flex:1}
+.commandbar #search-button{position:relative;width:32px;min-width:32px;height:32px;min-height:32px;margin:0 6px;padding:0;border-radius:8px}.commandbar #search-button::before{content:'';position:absolute;inset:-7px}
+.commandbar #projects-button{overflow:hidden}
+#search-dialog{margin-top:12px;padding:0!important}.search-meta{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.ticket:is(.untied,.found),.workflow-path.untied,.kd .untied{animation:none}.ticket:is(.untied,.found){outline:3px solid var(--accent);outline-offset:3px}}
 html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 .kd .kd-chart-range{font-size:12px;color:var(--muted);margin:0 0 8px}
 
@@ -378,6 +436,7 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 0 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 0)"/></symbol>
 <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 3 2 20h20ZM12 9v4m0 3h.01"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
 <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16m-4-4 4 4 4-4M15 5h6m-6 5h4m-4 5h2"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></symbol>
 </defs></svg>
@@ -388,7 +447,7 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 <details id="project-sort-menu" class="tool-menu"><summary aria-label="プロジェクトのソート">並べ替え</summary><div class="tool-popup project-popup"><label class="field"><span>並べ替え</span><select id="project-sort"><option value="created-asc">作成順 · 古い順</option><option value="created-desc">作成順 · 新しい順</option><option value="name-asc">名前 · A → Z</option><option value="name-desc">名前 · Z → A</option><option value="size-desc">規模 · チケットが多い順</option><option value="size-asc">規模 · チケットが少ない順</option></select></label></div></details>
 <details id="project-filter-menu" class="tool-menu"><summary aria-label="プロジェクトのフィルター">絞り込み</summary><div class="tool-popup project-popup"><label class="field"><span>プロジェクト名</span><input id="project-query" type="search" placeholder="名前で検索" autocomplete="off"></label><label class="field"><span>チケット数</span><select id="project-presence"><option value="all">すべて</option><option value="nonempty">チケットあり</option><option value="empty">空のプロジェクト</option></select></label><button id="project-filter-clear" type="button">フィルターをクリア</button></div></details>
 </div><button id="add-project-group" type="button">＋ 新規グループ</button><p id="project-filter-summary" class="project-filter-summary" role="status" hidden></p><div class="projects"></div></nav>
-<div class="sidebar-foot"><strong>ローカルのワークスペース</strong>初期データは架空のサンプル<br>選択フォルダーに自動保存<br>ブラウザーに復旧コピー<br>外部接続なし<br><br>サンプル作成日：2026/10/27<br>期限の判定は今日の日付</div>
+<div class="sidebar-foot"><strong>ローカルのワークスペース</strong>選択フォルダーに自動保存<br>外部接続なし</div>
 </aside>
 <main class="shell">
 <h1 id="project-heading" class="sr-only">サービスサイト刷新</h1>
@@ -404,6 +463,7 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 <details id="zoom-menu" class="tool-menu"><summary aria-label="キャンバスの表示倍率"><span id="zoom-value">100%</span> ▾</summary><div class="tool-popup zoom-popup"><span>キャンバスの倍率</span><div class="tool-group"><button id="zoom-out" aria-label="縮小">−</button><button id="zoom-in" aria-label="拡大">＋</button></div></div></details>
 <button id="help-button">操作ガイド</button>
 </div></details>
+<button id="search-button" class="icon-button" aria-label="検索とコマンド" title="検索とコマンド Ctrl+K" aria-haspopup="dialog"><svg class="icon"><use href="#i-search"/></svg><span class="button-label">検索</span></button>
 </div>
 <div class="top-actions">
 <details id="workspace-menu" class="tool-menu"><summary title="ワークスペースの操作"><svg class="icon"><use href="#i-folder"/></svg><span id="workspace-name">ワークスペース</span> ▾</summary><div class="tool-popup"><button id="open-workspace">フォルダーを開く</button><button id="reopen-workspace" hidden>開き直す</button><button id="save-workspace" disabled>保存 / 再試行</button><button id="local-export" type="button">ワークスペースの JSON を保存</button><button id="local-import" type="button">Knot の JSON からコピー</button><input id="local-import-file" type="file" accept=".json,application/json" hidden><a id="local-drive" class="storage-choice" target="_blank" rel="noopener">Google Drive を使う</a></div></details>
@@ -427,14 +487,15 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 <div id="status-notice" class="status-notice" hidden><span id="status-message" role="status" aria-live="polite"></span><button id="status-undo" class="undo-action" hidden>元に戻す</button><button id="dismiss-notice" aria-label="通知を閉じる" title="閉じる">×</button></div>
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
 <div id="context-menu" class="context-menu" role="menu" aria-label="チケット操作" hidden></div>
+<dialog id="search-dialog" aria-label="検索とコマンド"><div class="search-head"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><button id="command-back" type="button" hidden></button><input id="search-input" type="search" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" aria-label="検索とコマンド" autocomplete="off" maxlength="200" autofocus><button id="search-close" type="button" aria-label="検索を閉じる">×</button></div><div id="search-results" role="listbox" aria-label="候補"></div><div class="search-foot"><p id="search-status" role="status"></p><p class="search-keys" aria-hidden="true"><kbd>↑↓</kbd> 選ぶ <kbd>Enter</kbd> 実行 <kbd>Tab</kbd> 補完 <kbd>&gt;</kbd> コマンド一覧</p><button id="command-pin" type="button" aria-keyshortcuts="Alt+P" hidden>ピン留め</button></div></dialog>
 <dialog id="edit-dialog" aria-labelledby="edit-title"><form id="edit-form"><h2 id="edit-title"></h2><div id="edit-fields" style="margin-top:20px"></div><p id="edit-error" class="edit-error" role="alert"></p><div class="dialog-actions"><button id="edit-cancel" type="button">キャンセル</button><button id="edit-apply" type="submit" class="primary">適用</button></div></form></dialog>
 <dialog id="help-dialog" aria-labelledby="help-title"><p>焦点：未完了（未着手・進行中・保留。完了・非実施・メモを除く）/ 今取り組める / 納期まで1週間（今日〜7日後）/ 期限切れ。該当しないカードを薄く表示します。配置・倍率・選択は変えず、カードを非表示にしません。日付は端末の今日を使用し、メモ・非実施・完了は今取り組める・納期・期限切れの対象外です。保留、開始予定前、未完了の前工程（親の前工程も含む）があるカードは着手可能に含めません。子の作業が残る親も、自身の前工程が完了していれば着手可能です。完了扱いの前工程でも未完了の子が残るものは前工程待ちになります。非実施の前工程とメモは作業を妨げません。折りたたみは焦点の切り替えでも維持します。着手可否はアイコンで示し、カーソルを合わせると理由を確認できます。IDと状態は右の詳細欄で確認できます。</p><p>メモは内容をカードに直接表示し、全文は詳細欄で編集できます。参考リンクは着手判定に影響しません。プロジェクトは左の名前を右クリック（またはShift+F10）して変更・削除できます。削除してもカードは移動先に残ります。自動整列は前後関係の段ごとに並べ、同じ段の並列カードは左右に並べます。親の右に子を置きます。親のプロジェクトを変えると子孫も同じプロジェクトに変わります。すべてのプロジェクト表示では、別プロジェクトの子も親の右にまとめます。倍率と画面位置は変えません。全体に収めるときは全体表示を押します。1枚のカードを別のカードに重ねて放すと、子・後工程・間に挿入・並列を選べます。キャンセル時は配置も関係も変わりません。複数選択や一緒に動く子孫へのドロップは通常の移動です。</p><div class="dialog-head"><h2 id="help-title">操作ガイド</h2><button id="close-help">閉じる</button></div>
 <p>単体HTMLで動くチケット管理ツールです。初期データは架空のサンプルです。ローカルフォルダーを選んだ場合、Knot はクラウド同期を行いません。</p>
 <h3>スマートフォン</h3><p>左上のプロジェクト名から一覧を開きます。カードはドラッグで移動、タップで選択、ダブルタップで詳細を開きます。ガントチャートは1本指で移動、2本指のピンチで拡大縮小できます。＋／−でも倍率を変えられ、全体表示で期間全体、今日で今日の位置に戻ります。鉛筆でタイトルをその場で編集、長押しで状態変更や詳細などのメニューを開きます。背景のドラッグで画面を移動、2本指で拡大・縮小します。全体表示で配置を見渡せます。その横の自動整列でカードを整理します。「⋯」には新規カード・メモ・元に戻す・倍率・ガイド、タブの右には焦点の切り替えがあります。プロジェクトの名前変更・削除は一覧内の「⋯」から開けます。</p>
 <table><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody>
-<tr><td>背景を左ドラッグ / ホイール</td><td>画面移動</td></tr><tr><td>Ctrl＋ホイール</td><td>カーソル位置を中心に拡大・縮小</td></tr><tr><td>背景をダブルクリック</td><td>その位置に新規カード</td></tr><tr><td>カードをドラッグ</td><td>選択カードと子孫を一緒に移動（グループは動かさない）</td></tr><tr><td>Shift＋ドラッグ</td><td>範囲に重なるカードを複数選択</td></tr><tr><td>Shift / Ctrl＋クリック</td><td>選択の追加・解除</td></tr><tr><td>Ctrl＋Shift＋ドラッグ</td><td>現在の選択に範囲選択を追加</td></tr><tr><td>カードを右クリック</td><td>単体 / 複数選択に応じた操作メニュー（複製を含む）</td></tr><tr><td>Ctrl＋ドラッグ（カード上）</td><td>カードと子孫を複製し、ドラッグ先に置く（元のカードは残る）</td></tr><tr><td>複数選択中に右クリック → 複製</td><td>選択したカードと子孫を一括で複製（右下へずらして作成）</td></tr><tr><td>背景を右クリック</td><td>その位置に新規チケット / メモ、全て選択、自動整列、全体表示、元に戻す / やり直す</td></tr><tr><td>カード選択中 Tab</td><td>子チケットを追加</td></tr><tr><td>Ctrl＋Enter</td><td>後工程を追加して接続</td></tr><tr><td>Ctrl＋G</td><td>複数選択をグループ化</td></tr><tr><td>Ctrl＋A（キャンバス内）</td><td>表示対象のカードをすべて選択</td></tr><tr><td>Delete（キャンバス内）</td><td>選択したカードを削除（Ctrl＋Zで復元）</td></tr><tr><td>Ctrl＋Z / Ctrl＋Y</td><td>元に戻す / やり直す（タイトル編集中も有効、直近60操作）</td></tr><tr><td>Esc</td><td>ドラッグ / 接続操作を中止</td></tr></tbody></table>
-<h3>つながりと一括変更</h3><p>親子は実線、工程順は矢印付き破線で表示します。親は詳細欄で変更できます。親を変更すると、そのカードと子孫のプロジェクトを新しい親に合わせます。親を外す場合は現在のプロジェクトを維持します。担当者・日付・状態は変更しません。この一連の変更は1回で元に戻せます。既存の後工程との接続はメニューから開始し、相手のカードをクリックします。BにすでにCなどの後工程がある場合、「間に挿入」はB → A → Cの順にし、Bの後工程はAの後ろへ移します。「後にする」はBの既存の後工程と並列のまま残します。接続の解除は詳細欄の工程チップをクリックします。循環する関係は作成できません。</p><p>グループは枠で囲んで見分けるためのまとまりです。移動には影響せず、親子関係も変えません。枠内に作ったカードや、グループのカードから作った子・後工程・関連メモは同じグループに入ります。グループ全体を動かすには全員を選択してください。一括変更は選択したカードだけに適用します。子孫を変更する場合は、それらも選択してください。プロジェクトによる絞り込み中も、ドラッグでは非表示の子孫も移動します。</p><h3>整列と折りたたみ</h3><p>自動整列は親の右に子を置き、同じ親の下の工程は前後関係の順に上から並べます。同じ段の並列カードは左右に並べ、新しく作ったカードは既存の同段カードの右に入ります。カード右側の−で子孫を折りたたみ、＋で開きます。折りたたんだカードも削除されず、親と一緒に移動します。スケジュールには折りたたみに関係なくプロジェクトの全チケットを表示します。</p><h3>複製</h3><p>Ctrl＋ドラッグ、またはカードの右クリックから「複製」で、カードと子孫を複製します。複数選択中は選択したカードと子孫を一括で複製し、右下へずらして作ります。複製は元と同じ親の下に入ります。複製どうしの前後関係は引き継ぎ、外部のカードとの後工程・参考リンクは引き継ぎません。複製したグループは2件以上の場合に同じ名前で作られます。1回の操作で元に戻せます。</p>
-<h3>ガントチャートの日程スケール</h3><p>右上の「日・週・月」で表示の粒度を切り替えます。日表示は日付、週表示は月曜日から日曜日、月表示は実際の暦の月です。チケットの開始日・期日・選択・焦点は変更しません。表への切り替えはありません。選んだスケールはページ内で保持し、再読み込み時は日表示になります。長期間のデータではラベルを間引き、バーの位置は実日数に合わせて表示します。</p><p>ワークスペースの開く・開き直す・保存は上部のフォルダーメニュー、倍率は倍率メニュー、つながりの凡例はキャンバス右上の「?」から開けます。</p><h3>最新の通知</h3><p id="guide-status">通知はありません。</p><h3>ワークスペースと保存</h3><p>「フォルダーを開く」でワークスペースを選択します。空のフォルダーでは、現在のチケットから作成する確認が表示されます。既存のワークスペースはそのまま読み込みます。「開き直す」で前回のフォルダーを読み直せます。必要に応じてブラウザーが読み書きの許可を確認します。デスクトップ版Chrome・Edge向けです。</p><p>属性・プロジェクト・つながり・配置はworkspace.json、チケット本文はtickets内のMarkdown、添付はattachments内の実ファイルです。別のアプリでMarkdownを編集した後は、ワークスペースを開き直してください。外部変更を検出すると上書きを停止します。</p><p>上部の状態で「未保存」「保存中」「フォルダーに保存済み」を区別します。保存に失敗した場合は入力を保持し、自動再試行せず「保存」または「開き直す」から再開します。フォルダーを開くまで編集できません。以前のブラウザー下書きは、元のフォルダーを開いたときに復旧を確認します。フォルダーを丸ごとコピーしてバックアップできます。</p><p>ブラウザーにも復旧コピーを残しますが、ブラウザーのデータ消去ではこのコピーが消えます。ファイル削除はJSONの登録を解除するだけで、未参照のMarkdownや添付はフォルダーに残します。履歴はページを閉じるまで保持します。複数ファイルの保存は順次行い、JSONを最後に書き込みます。</p><div class="dialog-note">タイトル編集中もCtrl＋Zで元に戻せます。新規カードは「保存」で追加し、「取消」やEscで破棄します。サムネイルのダブルクリックで画像を開きます。日本語変換中はカード用ショートカットを発火させません。スケジュールの日程は右側の詳細欄から編集できます。</div></dialog>
+<tr><td>背景を左ドラッグ / ホイール</td><td>画面移動</td></tr><tr><td>Ctrl＋ホイール</td><td>カーソル位置を中心に拡大・縮小</td></tr><tr><td>背景をダブルクリック</td><td>その位置に新規カード</td></tr><tr><td>カードをドラッグ</td><td>選択カードと子孫を一緒に移動（グループは動かさない）</td></tr><tr><td>Shift＋ドラッグ</td><td>範囲に重なるカードを複数選択</td></tr><tr><td>Shift / Ctrl＋クリック</td><td>選択の追加・解除</td></tr><tr><td>Ctrl＋Shift＋ドラッグ</td><td>現在の選択に範囲選択を追加</td></tr><tr><td>カードを右クリック</td><td>単体 / 複数選択に応じた操作メニュー（複製を含む）</td></tr><tr><td>Ctrl＋ドラッグ（カード上）</td><td>カードと子孫を複製し、ドラッグ先に置く（元のカードは残る）</td></tr><tr><td>複数選択中に右クリック → 複製</td><td>選択したカードと子孫を一括で複製（右下へずらして作成）</td></tr><tr><td>背景を右クリック</td><td>その位置に新規チケット / メモ、全て選択、自動整列、全体表示、元に戻す / やり直す</td></tr><tr><td>Ctrl＋K / Ctrl＋F / 「/」</td><td>検索とコマンドを開く。カード・プロジェクト・操作をまとめて探せます</td></tr><tr><td>「?」、または入力欄で「&gt;」</td><td>コマンド一覧</td></tr><tr><td>←</td><td>親カードへ</td></tr><tr><td>→</td><td>一番上の子カードへ（折りたたみ中なら開く）</td></tr><tr><td>↑ / ↓</td><td>前工程 / 後工程へ。なければ前後の並列カードへ</td></tr><tr><td>Shift＋↑ / ↓</td><td>前後工程より優先して並列カードへ</td></tr><tr><td>O / P</td><td>自動整列 / 全体表示</td></tr><tr><td>カード選択中 D</td><td>完了にする</td></tr><tr><td>N</td><td>新規カード</td></tr><tr><td>スケジュールの棒をドラッグ（マウス）</td><td>日程を移動。端をドラッグすると開始日・期日だけを変更（Escで中止）</td></tr><tr><td>カード選択中 Tab</td><td>子チケットを追加</td></tr><tr><td>Ctrl＋Enter</td><td>後工程を追加して接続</td></tr><tr><td>Ctrl＋G</td><td>複数選択をグループ化</td></tr><tr><td>Ctrl＋A（キャンバス内）</td><td>表示対象のカードをすべて選択</td></tr><tr><td>Delete（キャンバス内）</td><td>選択したカードを削除（Ctrl＋Zで復元）</td></tr><tr><td>Ctrl＋Z / Ctrl＋Y</td><td>元に戻す / やり直す（タイトル編集中も有効、直近60操作）</td></tr><tr><td>Esc</td><td>ドラッグ / 接続操作を中止</td></tr></tbody></table>
+<h3>つながりと一括変更</h3><p>親子は実線、工程順は矢印付き破線で表示します。親は詳細欄で変更できます。親を変更すると、そのカードと子孫のプロジェクトを新しい親に合わせます。親を外す場合は現在のプロジェクトを維持します。担当者・日付・状態は変更しません。この一連の変更は1回で元に戻せます。既存の後工程との接続はメニューから開始し、相手のカードをクリックします。BにすでにCなどの後工程がある場合、「間に挿入」はB → A → Cの順にし、Bの後工程はAの後ろへ移します。「後にする」はBの既存の後工程と並列のまま残します。接続の解除は詳細欄の工程チップをクリックします。循環する関係は作成できません。</p><p>グループは枠で囲んで見分けるためのまとまりです。移動には影響せず、親子関係も変えません。枠内に作ったカードや、グループのカードから作った子・後工程・関連メモは同じグループに入ります。グループ全体を動かすには全員を選択してください。一括変更は選択したカードだけに適用します。子孫を変更する場合は、それらも選択してください。プロジェクトによる絞り込み中も、ドラッグでは非表示の子孫も移動します。</p><h3>検索とコマンド</h3><p>条件は「状態:進行中」「プロジェクト:名前」「期限:今週」「期限:&lt;12/31」「開始:明日」「担当:名前」「色:赤」「着手:可」「ほどく:あり」のように書き、言葉と組み合わせられます。先頭に「-」を付けると除外します。候補はTabで補完します。言葉に「期限:明日」などを添えて「新しいカードにする」を選ぶと、その内容で作成します。カードを選んでいれば「期限 金曜」「状態 保留」「名前 新しい題名」「親 カード名」のように続けて書いて実行できます。</p><h3>ほどく</h3><p>「ほどくと2枚」は、そのカードを終えると2枚の待機中カードに取りかかれるという印です。前工程のつながりから自動で計算し、入力は要りません。残りの前工程がほかにもある場合や、開始予定日が先のカードは数えません。完了にすると、動き出したカードが光ります。</p><h3>表示位置</h3><p>プロジェクトごとに最後に見ていた位置と倍率をこのブラウザーに記憶します。全体を見直すときは「全体表示」を押します。</p><h3>整列と折りたたみ</h3><p>自動整列は親の右に子を置き、同じ親の下の工程は前後関係の順に上から並べます。同じ段の並列カードは左右に並べ、新しく作ったカードは既存の同段カードの右に入ります。カード右側の−で子孫を折りたたみ、＋で開きます。折りたたんだカードも削除されず、親と一緒に移動します。スケジュールには折りたたみに関係なくプロジェクトの全チケットを表示します。</p><h3>複製</h3><p>Ctrl＋ドラッグ、またはカードの右クリックから「複製」で、カードと子孫を複製します。複数選択中は選択したカードと子孫を一括で複製し、右下へずらして作ります。複製は元と同じ親の下に入ります。複製どうしの前後関係は引き継ぎ、外部のカードとの後工程・参考リンクは引き継ぎません。複製したグループは2件以上の場合に同じ名前で作られます。1回の操作で元に戻せます。</p>
+<h3>ガントチャートの日程スケール</h3><p>右上の「日・週・月」で表示の粒度を切り替えます。日表示は日付、週表示は月曜日から日曜日、月表示は実際の暦の月です。チケットの開始日・期日・選択・焦点は変更しません。表への切り替えはありません。選んだスケールはこのブラウザーで次回も使います。長期間のデータではラベルを間引き、バーの位置は実日数に合わせて表示します。</p><p>ワークスペースの開く・開き直す・保存は上部のフォルダーメニュー、倍率は倍率メニュー、つながりの凡例はキャンバス右上の「?」から開けます。</p><h3>最新の通知</h3><p id="guide-status">通知はありません。</p><h3>ワークスペースと保存</h3><p>「フォルダーを開く」でワークスペースを選択します。空のフォルダーでは、現在のチケットから作成する確認が表示されます。既存のワークスペースはそのまま読み込みます。「開き直す」で前回のフォルダーを読み直せます。必要に応じてブラウザーが読み書きの許可を確認します。デスクトップ版Chrome・Edge向けです。</p><p>属性・プロジェクト・つながり・配置はworkspace.json、チケット本文はtickets内のMarkdown、添付はattachments内の実ファイルです。別のアプリでMarkdownを編集した後は、ワークスペースを開き直してください。外部変更を検出すると上書きを停止します。</p><p>上部の状態で「未保存」「保存中」「フォルダーに保存済み」を区別します。保存に失敗した場合は入力を保持し、自動再試行せず「保存」または「開き直す」から再開します。フォルダーを開くまで編集できません。以前のブラウザー下書きは、元のフォルダーを開いたときに復旧を確認します。フォルダーを丸ごとコピーしてバックアップできます。</p><p>ブラウザーにも復旧コピーを残しますが、ブラウザーのデータ消去ではこのコピーが消えます。ファイル削除はJSONの登録を解除するだけで、未参照のMarkdownや添付はフォルダーに残します。履歴はページを閉じるまで保持します。複数ファイルの保存は順次行い、JSONを最後に書き込みます。</p><div class="dialog-note">タイトル編集中もCtrl＋Zで元に戻せます。新規カードは「保存」で追加し、「取消」やEscで破棄します。サムネイルのダブルクリックで画像を開きます。日本語変換中はカード用ショートカットを発火させません。スケジュールの日程は棒のドラッグか、右側の詳細欄から編集できます。</div></dialog>
 <script>
 'use strict';
 // Standalone editor. No server, network or SHUKI integration.
@@ -466,6 +527,7 @@ const dependencies = [['WEB-002','WEB-003'],['WEB-005','WEB-006'],['WEB-006','WE
 // Local-only ticket editor. All mutations share one undoable document model.
 let project='website', selectedId='WEB-002', activeTab='tickets', zoom=1, ganttScale='day',ganttZoom=1;
 let scheduleRange=null;
+try{const scale=localStorage.getItem('knot-gantt-scale');if(['day','week','month'].includes(scale))ganttScale=scale;}catch{}
 let selected=new Set([selectedId]), pan={x:24,y:24}, groups=[], undoStack=[], redoStack=[], collapsed=new Set();
 let gesture=null, suppressClick=false, pendingLink=null, dialogAction=null;
 const mobileScreen=matchMedia('(max-width:979px)'),touchPoints=new Map();
@@ -566,6 +628,7 @@ function syncMobilePanels(){
  for(const id of ['new-memo','undo-button','redo-button','zoom-menu','help-button']){if(mobileScreen.matches)popup.append($(id));else toolbar.insertBefore($(id),$('actions-menu'));}
  if(mobileScreen.matches){popup.prepend($('new-button'));toolbar.insertBefore($('arrange-button'),$('fit-button'));}
  else{for(const id of ['new-button','new-memo','arrange-button','fit-button'])toolbar.insertBefore($(id),$('undo-button'));}
+ if(mobileScreen.matches)toolbar.insertBefore($('search-button'),$('arrange-button'));else toolbar.append($('search-button'));
  const focusbar=document.querySelector('.focusbar');if(mobileScreen.matches)$('focus-menu').append(focusbar);else document.querySelector('.viewbar').insertBefore(focusbar,$('view-count'));
  $('actions-menu').open=false;$('focus-menu').open=false;
 }
@@ -713,8 +776,8 @@ function projectButton(id, name, count, deadlines) {
  const {overdue, soon} = deadlines || {overdue:0, soon:0};
  const deadlineLabel = id === 'all' ? '' : `期限切れ ${overdue}件 · まもなく期限 ${soon}件 · `;
  const badges = id === 'all' ? '' : `<span class="project-deadlines" aria-hidden="true">
-  ${projectDeadlineBadge('overdue', 'alert-triangle', overdue, '期限切れ')}
-  ${projectDeadlineBadge('soon', 'clock', soon, 'まもなく期限（今日から7日後まで）')}
+  ${overdue ? projectDeadlineBadge('overdue', 'alert-triangle', overdue, '期限切れ') : ''}
+  ${soon ? projectDeadlineBadge('soon', 'clock', soon, 'まもなく期限（今日から7日後まで）') : ''}
  </span>`;
  return `<button type="button" class="project${active ? ' active' : ''}" data-project="${escapeHTML(id)}"
   aria-pressed="${active}" aria-label="${escapedName} · ${deadlineLabel}全 ${count} カード">
@@ -848,6 +911,44 @@ function readiness(t,day=todayISO()){
  if(validDate(t.start)&&t.start>day)return {ready:false,reason:`開始予定 ${shortDate(t.start)} から`};
  return {ready:true,reason:prerequisites.length?'前工程はすべて完了':'前工程の待ちなし'};
 }
+// "Untie": the waiting cards that become ready when this one card is finished. Mirrors readiness().
+let untieCache=null;
+function untieIndex(){
+ const day=todayISO();if(untieCache?.day===day)return untieCache.map;
+ const {byId,children,incoming}=renderIndex||indexBoard(),map=new Map();
+ for(const t of tickets){
+  if(!activeTask(t)||t.state==='保留'||validDate(t.start)&&t.start>day)continue;
+  const lineage=new Set();for(let card=t;card&&!lineage.has(card.id);card=byId.get(card.parent))lineage.add(card.id);
+  const open=new Set(),seen=new Set(),todo=[];
+  for(const id of lineage)for(const {edge:[from]} of incoming.get(id)||[]){const card=byId.get(from);if(card&&!isMemo(card)&&card.state!=='非実施')todo.push(card);}
+  while(todo.length&&open.size<2){
+   const card=todo.pop();if(seen.has(card.id))continue;seen.add(card.id);
+   if(activeTask(card))open.add(card.id);
+   for(const child of children.get(card.id)||[])if(!isMemo(child)&&child.state!=='非実施')todo.push(child);
+  }
+  if(open.size!==1)continue;
+  const [key]=open;if(!map.has(key))map.set(key,[]);map.get(key).push(t.id);
+ }
+ untieCache={day,map};return map;
+}
+const unties=id=>(untieIndex().get(id)||[]).map(getTicket).filter(Boolean);
+const quoteTitle=t=>'「'+(t.title.length>22?t.title.slice(0,21)+'…':t.title)+'」';
+function untieHint(t){
+ if(!readiness(t).ready)return null;const freed=unties(t.id);if(!freed.length)return null;
+ return {count:freed.length,text:storageLabel('終えると'+quoteTitle(freed[0])+(freed.length>1?'ほか'+(freed.length-1)+'件':'')+'に取りかかれます','Finishing this frees '+freed.map(f=>f.title).slice(0,2).join(', ')+(freed.length>2?' and '+(freed.length-2)+' more':''))};
+}
+function celebrateFinish(finished,wasReady){
+ if(!finished.length)return;
+ const freed=tickets.filter(t=>!wasReady.has(t.id)&&readiness(t).ready);
+ notifyWithUndo(freed.length?storageLabel('ほどけました。'+freed.slice(0,2).map(quoteTitle).join('')+(freed.length>2?'ほか'+(freed.length-2)+'件':'')+'に取りかかれます','Untied: '+freed.slice(0,2).map(t=>t.title).join(', ')+(freed.length>2?' and '+(freed.length-2)+' more':'')+' can start')
+  :storageLabel(finished.length===1?'タスクを完了しました':finished.length+'件のタスクを完了しました',finished.length===1?'Task completed':finished.length+' tasks completed'));
+ if(!freed.length)return;
+ const ids=new Set(freed.map(t=>t.id)),done=new Set(finished),marked=[];
+ for(const card of $('board').querySelectorAll('.ticket[data-ticket]'))if(ids.has(card.dataset.ticket)){card.classList.add('untied');marked.push(card);}
+ for(const edge of $('edge-paths')?.children||[])if(done.has(edge.dataset.from)&&edge.classList.contains('workflow-path')){edge.classList.add('untied');marked.push(edge);}
+ for(const item of document.querySelectorAll('#panel-today [data-kd-open]'))if(ids.has(item.dataset.kdOpen)){const row=item.closest('.row,.suggestion');row?.classList.add('untied');}
+ setTimeout(()=>marked.forEach(node=>node.classList.remove('untied')),2600);
+}
 const matchesFocus=(t,mode)=>mode==='all'||mode==='open'&&activeTask(t)||mode==='ready'&&readiness(t).ready||mode==='soon'&&soon(t)||mode==='overdue'&&activeTask(t)&&remaining(t)<0;
 const visibleTickets=()=>projectTickets();
 const matchesColor=t=>!focusColor||(focusColor==='none'?!t.cardColor:t.cardColor===focusColor);
@@ -898,9 +999,15 @@ const stateOptions=['未着手','進行中','保留','完了','非実施','メ�
 const projectOptions=(value,blank=false)=>(blank?'<option value="">変更しない</option>':'')+Object.entries(projectNames).filter(([id])=>id!=='all').map(([id,name])=>`<option value="${escapeHTML(id)}" ${id===value?'selected':''}>${escapeHTML(name)}</option>`).join('');
 let noticeTimer=null,statusSeq=0;
 function updateStatus(message,announce=true){
+ $('status-notice').classList.remove('with-undo');
  statusSeq++;$('status-undo').hidden=true;$('status-message').textContent=message;$('guide-status').textContent=message;$('gate-message').textContent=message;
  if(!announce||mobileScreen.matches){clearTimeout(noticeTimer);$('status-notice').hidden=true;return;}
  clearTimeout(noticeTimer);$('status-notice').hidden=false;noticeTimer=setTimeout(()=>$('status-notice').hidden=true,4500);
+}
+// Short-lived notice with one-step undo. Unlike routine status messages it also appears on phones.
+function notifyWithUndo(message){
+ updateStatus(message);$('status-undo').hidden=false;$('status-notice').hidden=false;$('status-notice').classList.add('with-undo');
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$('status-notice').hidden=true;},7000);
 }
 $('dismiss-notice').onclick=()=>{clearTimeout(noticeTimer);$('status-notice').hidden=true;};
 function save(captured){
@@ -1091,16 +1198,27 @@ function commit(before,message,redraw=true,{preserveImportedCompletions=false}={
  let mirrored;
  try{mirrored=propagateSync(before);}
  catch(error){restore(readSnapshot(before));renderAll();updateStatus(error.message);return;}
- const completed=KnotCompletion.capture(JSON.parse(before.metadata).tickets,tickets,Date.now(),preserveImportedCompletions);
+ const previousCards=JSON.parse(before.metadata).tickets,previousStates=new Map(previousCards.map(t=>[t.id,t.state]));
+ const finished=tickets.filter(t=>t.state==='完了'&&previousStates.has(t.id)&&!['完了','メモ','非実施'].includes(previousStates.get(t.id))).map(t=>t.id);
+ const completed=KnotCompletion.capture(previousCards,tickets,Date.now(),preserveImportedCompletions);
  const after=boardSnapshot();
  if(!sameSnapshot(before,after)){
   undoStack.push(before);if(undoStack.length>60)undoStack.shift();redoStack=[];
   updateStatus(message);save(after);
   KnotDashboard.completed(completed.filter(id=>getTicket(id)?.completion&&getTicket(id)?.state===KnotCompletion.done));
-  if(redraw||mirrored){renderAll();return;}
+  if(redraw||mirrored){renderAll();if(finished.length)celebrateFinish(finished,readyBefore(previousCards,before));return;}
  }
  updateUndoButtons();
 }
+// Evaluate readiness against the committed state before the edit, then put the current cards back.
+function readyBefore(cards,before){
+ const {dependencies:edges}=JSON.parse(before.metadata),nowCards=[...tickets],nowEdges=[...dependencies],index=renderIndex;
+ try{
+  tickets.splice(0,tickets.length,...cards);dependencies.splice(0,dependencies.length,...edges);renderIndex=indexBoard();
+  return new Set(cards.filter(t=>readiness(t).ready).map(t=>t.id).concat(nowCards.filter(t=>!renderIndex.byId.has(t.id)).map(t=>t.id)));
+ }finally{tickets.splice(0,tickets.length,...nowCards);dependencies.splice(0,dependencies.length,...nowEdges);renderIndex=index;}
+}
+function setDone(id){const t=getTicket(id);if(!activeTask(t))return;mutate('状態を変更しました',()=>{t.state='完了';});}
 function mutate(message,fn){if(folderNeeded())return;const before=committedSnapshot();fn();normalizeSelection();commit(before,message);}
 function applyWorkspaceCopy(plan,message){
  const before=committedSnapshot();
@@ -1153,8 +1271,8 @@ function cardImage(t){
 let viewCardCover;
 function readinessIcon(t){return readiness(t).ready?'check':t.state==='保留'?'pause':validDate(t.start)&&t.start>todayISO()?'clock':directChildren(t.id).some(activeTask)?'board':'lock';}
 function cardHTML(t){
- const img=cardImage(t),g=groupFor(t.id),on=selected.has(t.id),children=directChildren(t.id),folded=collapsed.has(t.id),ready=readiness(t),memo=isMemo(t);
- return `<div role="button" tabindex="0" class="ticket${on?' selected':''}${memo?' memo':''}${focusClass(t)}" data-ticket="${t.id}"${t.cardColor?' data-card-color="'+t.cardColor+'"':''} style="left:${t.x}px;top:${t.y}px" aria-pressed="${on}" aria-label="${escapeHTML(t.title+' · '+t.state)}"><h3>${activeTask(t)?`<span class="readiness-mark${ready.ready?' ready':''}" role="img" aria-label="${escapeHTML((ready.ready?'着手可能：':'待機中：')+ready.reason)}" title="${escapeHTML(ready.reason)}">${svgIcon(readinessIcon(t))}</span>`:''}<span class="ticket-title" title="${escapeHTML(t.title)}">${escapeHTML(t.title)}</span><button type="button" class="card-title-edit" data-edit-title="${t.id}" aria-label="${escapeHTML(t.title)}のタイトルを編集" title="タイトルを編集"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></button><button type="button" class="card-menu-trigger" data-card-menu-trigger="${t.id}" aria-label="${escapeHTML(t.title)}のカード操作" title="カード操作" aria-haspopup="menu">⋯</button></h3>${memo?`<div class="memo-preview">${escapeHTML(t.description||'内容は右の詳細欄で編集できます。')}</div>`:''}${img?`<img draggable="false" class="card-image" ${driveAttachmentReference(cardCover(t)??{})?`data-knot-drive-asset="${cardCover(t).id}"`:''} src="${escapeHTML(img)}" alt="添付画像のサムネイル" title="画像をダブルクリックで開く">`:''}<div class="ticket-footer"><span class="assignee"><span class="avatar">${escapeHTML(t.assignee.slice(0,1)||'—')}</span>${escapeHTML(t.assignee||'未設定')}</span>${activeTask(t)&&validDate(t.due)?`<span class="due-badge${remaining(t)<0?' overdue':soon(t)?' soon':''}" title="${escapeHTML(t.due)}">${dueLabel(t)}</span>`:''}</div><div class="card-meta"><span class="state-badge">${escapeHTML(t.state)}</span>${colorLabelHtml(t.cardColor)}${t.sync?'<span class="link-count" title="Linked copies" aria-label="Linked copies">⇄</span>':''}${(t.links||[]).length?`<span class="link-count" title="関連リンク${t.links.length}件">🔗${t.links.length}</span>`:''}${g?`<span class="group-label" title="${escapeHTML(g.name)}">▣ ${escapeHTML(g.name)}</span>`:''}</div>${children.length?`<button class="collapse-button" data-collapse="${t.id}" aria-expanded="${!folded}" aria-label="${escapeHTML(t.title)}の子チケット${children.length}件を${folded?'開く':'折りたたむ'}" title="子チケット${children.length}件を${folded?'開く':'折りたたむ'}">${folded?'+':'−'}</button>`:''}</div>`;
+ const img=cardImage(t),g=groupFor(t.id),on=selected.has(t.id),children=directChildren(t.id),folded=collapsed.has(t.id),ready=readiness(t),memo=isMemo(t),untie=untieHint(t);
+ return `<div role="button" tabindex="0" class="ticket${on?' selected':''}${memo?' memo':''}${focusClass(t)}" data-ticket="${t.id}"${t.cardColor?' data-card-color="'+t.cardColor+'"':''} style="left:${t.x}px;top:${t.y}px" aria-pressed="${on}" aria-label="${escapeHTML(t.title+' · '+t.state)}"><h3>${activeTask(t)?`<span class="readiness-mark${ready.ready?' ready':''}" role="img" aria-label="${escapeHTML((ready.ready?'着手可能：':'待機中：')+ready.reason)}" title="${escapeHTML(ready.reason)}">${svgIcon(readinessIcon(t))}</span>`:''}<span class="ticket-title" title="${escapeHTML(t.title)}">${escapeHTML(t.title)}</span><button type="button" class="card-title-edit" data-edit-title="${t.id}" aria-label="${escapeHTML(t.title)}のタイトルを編集" title="タイトルを編集"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></button><button type="button" class="card-menu-trigger" data-card-menu-trigger="${t.id}" aria-label="${escapeHTML(t.title)}のカード操作" title="カード操作" aria-haspopup="menu">⋯</button></h3>${memo?`<div class="memo-preview">${escapeHTML(t.description||'内容は右の詳細欄で編集できます。')}</div>`:''}${img?`<img draggable="false" class="card-image" ${driveAttachmentReference(cardCover(t)??{})?`data-knot-drive-asset="${cardCover(t).id}"`:''} src="${escapeHTML(img)}" alt="添付画像のサムネイル" title="画像をダブルクリックで開く">`:''}${t.assignee?`<div class="ticket-footer"><span class="assignee"><span class="avatar">${escapeHTML(t.assignee.slice(0,1))}</span>${escapeHTML(t.assignee)}</span></div>`:''}<div class="card-meta"><span class="state-badge">${escapeHTML(t.state)}</span>${activeTask(t)&&validDate(t.due)?`<span class="due-badge${remaining(t)<0?' overdue':soon(t)?' soon':''}" title="${escapeHTML(t.due)}">${dueLabel(t)}</span>`:''}${untie?`<span class="untie-badge" title="${escapeHTML(untie.text)}">${storageLabel('ほどくと'+untie.count+'枚','Frees '+untie.count)}</span>`:''}${colorLabelHtml(t.cardColor)}${t.sync?'<span class="link-count" title="Linked copies" aria-label="Linked copies">⇄</span>':''}${(t.links||[]).length?`<span class="link-count" title="関連リンク${t.links.length}件">🔗${t.links.length}</span>`:''}${g?`<span class="group-label" title="${escapeHTML(g.name)}">▣ ${escapeHTML(g.name)}</span>`:''}</div>${children.length?`<button class="collapse-button" data-collapse="${t.id}" aria-expanded="${!folded}" aria-label="${escapeHTML(t.title)}の子チケット${children.length}件を${folded?'開く':'折りたたむ'}" title="子チケット${children.length}件を${folded?'開く':'折りたたむ'}">${folded?'+':'−'}</button>`:''}</div>`;
 }
 function toggleChildren(id){mutate(collapsed.has(id)?'子チケットを開きました':'子チケットを折りたたみました',()=>{if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);normalizeSelection();if(!selected.size){selected.add(id);selectedId=id;}});(activeTab==='schedule'?$('gantt-chart'):$('board')).querySelector(`[data-collapse="${id}"]`)?.focus({preventScroll:true});}
 const renderedCardMarkup=new WeakMap();
@@ -1344,12 +1462,39 @@ function queueConnectionPreview(g){
  });
 }
 function applyZoom(){
+ if(activeTab==='tickets'&&$('canvas-scroll').clientWidth)canvasSize={w:$('canvas-scroll').clientWidth,h:$('canvas-scroll').clientHeight};
  $('board').style.transform=`translate(${pan.x}px,${pan.y}px) scale(${zoom})`;
  $('zoom-value').textContent=activeTab==='tickets'?Math.round(zoom*100)+'%':'—';
  $('zoom-out').disabled=activeTab!=='tickets'||zoom<=.1;$('zoom-in').disabled=activeTab!=='tickets'||zoom>=2.5;
  $('arrange-button').disabled=activeTab!=='tickets';
 }
 function fitBoard(){if(activeTab==='schedule'){fitSchedule();return;}if(!boardTickets().length){zoom=1;pan={x:16,y:24};applyZoom();return;}const b=bounds(boardTickets(),boardConnectionHeights()),c=$('canvas-scroll');zoom=Math.max(.05,Math.min(1,(c.clientWidth-80)/(b.w+80),(c.clientHeight-80)/(b.h+50)));pan={x:(c.clientWidth-b.w*zoom)/2-b.x*zoom,y:(c.clientHeight-b.h*zoom)/2-b.y*zoom};applyZoom();}
+// Remember where each project was being read. The centre is kept in board coordinates so panel and window sizes do not matter.
+const VIEW_KEY='knot-board-views-v1',boardViews=new Map();
+let framePending=false,canvasSize=null;
+try{for(const [key,view] of JSON.parse(localStorage.getItem(VIEW_KEY)||'[]'))if(typeof key==='string'&&[view?.x,view?.y,view?.zoom].every(Number.isFinite))boardViews.set(key,view);}catch{}
+const boardViewKey=()=>{const handle=Workspace.handle;return handle?JSON.stringify([handle.kind==='shared'?handle.id:Workspace.id,project]):null;};
+function rememberBoardView(){
+ const c=$('canvas-scroll'),key=boardViewKey();
+ if(!key||framePending||activeTab!=='tickets'||!c.clientWidth)return;
+ boardViews.delete(key);boardViews.set(key,{x:(c.clientWidth/2-pan.x)/zoom,y:(c.clientHeight/2-pan.y)/zoom,zoom});
+ while(boardViews.size>80)boardViews.delete(boardViews.keys().next().value);
+ try{localStorage.setItem(VIEW_KEY,JSON.stringify([...boardViews]));}catch{}
+}
+function openBoardView(){
+ const c=$('canvas-scroll');
+ if(activeTab!=='tickets'||!c.clientWidth){framePending=true;if(activeTab==='schedule')fitSchedule();return;}
+ framePending=false;
+ const view=boardViews.get(boardViewKey());
+ if(view){
+  zoom=Math.max(.05,Math.min(2.5,view.zoom));pan={x:c.clientWidth/2-view.x*zoom,y:c.clientHeight/2-view.y*zoom};
+  // Cards may have moved on another device; an empty view falls back to the normal framing.
+  if(boardTickets().some(t=>{const x=t.x*zoom+pan.x,y=t.y*zoom+pan.y;return x<c.clientWidth&&x+224*zoom>0&&y<c.clientHeight&&y+cardHeight(t)*zoom>0;})){applyZoom();return;}
+ }
+ frameBoard();
+}
+addEventListener('pagehide',rememberBoardView);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberBoardView();});
 function frameBoard(){const t=getTicket(selectedId)||boardTickets()[0];if(mobileScreen.matches&&activeTab==='tickets'&&t){zoom=1;revealTicket(t);}else fitBoard();}
 function worldPoint(clientX,clientY){const r=$('canvas-scroll').getBoundingClientRect();return{x:(clientX-r.left-pan.x)/zoom,y:(clientY-r.top-pan.y)/zoom};}
 function zoomAt(value,x,y){const c=$('canvas-scroll').getBoundingClientRect(),point=worldPoint(x,y);zoom=Math.max(.05,Math.min(2.5,value));pan={x:x-c.left-point.x*zoom,y:y-c.top-point.y*zoom};applyZoom();}
@@ -1424,16 +1569,17 @@ function updateSelection(){
  document.querySelectorAll('[data-ticket]').forEach(el=>{const on=selected.has(el.dataset.ticket);el.classList.toggle('selected',on);el.setAttribute('aria-pressed',String(on));});document.querySelectorAll('[data-row]').forEach(el=>el.classList.toggle('selected',selected.has(el.dataset.row)));
  renderDetails();renderSelectionCount();
 }
-function selectTicket(id,toggle=false){if(!toggle&&selected.size===1&&selected.has(id)&&selectedId===id&&!hiddenByCollapse(getTicket(id))){setPanelOpen('details',true);return;}if(activeTab==='tickets'&&getTicket(id)&&hiddenByCollapse(getTicket(id))){let t=getTicket(id);while(t?.parent){collapsed.delete(t.parent);t=getTicket(t.parent);}save();renderBoard();renderProjects();}if(toggle){if(selected.has(id))selected.delete(id);else selected.add(id);}else selected=new Set([id]);selectedId=selected.has(id)?id:[...selected][0]||null;updateSelection();if(selected.has(id))setPanelOpen('details',true);}
+function selectTicket(id,toggle=false){if(!toggle&&getTicket(id))rememberCard(id);if(!toggle&&selected.size===1&&selected.has(id)&&selectedId===id&&!hiddenByCollapse(getTicket(id))){setPanelOpen('details',true);return;}if(activeTab==='tickets'&&getTicket(id)&&hiddenByCollapse(getTicket(id))){let t=getTicket(id);while(t?.parent){collapsed.delete(t.parent);t=getTicket(t.parent);}save();renderBoard();renderProjects();}if(toggle){if(selected.has(id))selected.delete(id);else selected.add(id);}else selected=new Set([id]);selectedId=selected.has(id)?id:[...selected][0]||null;updateSelection();if(selected.has(id))setPanelOpen('details',true);}
 function renderAll(){
+ untieCache=null;
  renderIndex=indexBoard();
  try{releaseUnusedImageUrls(renderIndex.byId);normalizeSelection();renderProjects();renderBoard();if(activeTab==='schedule')renderSchedule();renderDetails();updateUndoButtons();}
  finally{renderIndex=null;}
  if(activeTab==='today'||activeTab==='momentum')KnotDashboard.refresh();
 }
 function setFocus(value){focusMode=value;pendingLink=null;referenceSource=null;closeContext();hideTooltip();renderAll();updateStatus('該当するカードに焦点を当てています。ほかのカードは薄く表示し、配置と表示倍率は維持します。',false);}
-function setProject(value){project=value;const member=projectGroupFor(value);if(member)expandedProjectGroups.add(member.id);normalizeSelection();if(!selected.size&&selectionTickets().length){selectedId=selectionTickets()[0].id;selected.add(selectedId);}pendingLink=null;closeContext();hideTooltip();renderAll();frameBoard();}
-function setTab(value){const switched=activeTab!==value;resetScheduleGesture();activeTab=value;normalizeSelection();pendingLink=null;closeContext();['tickets','schedule','today','momentum'].forEach(tab=>{const on=tab===value;$('tab-'+tab).setAttribute('aria-selected',String(on));$('tab-'+tab).tabIndex=on?0:-1;$('panel-'+tab).hidden=!on;});hideTooltip();if(switched&&value==='schedule')renderSchedule();if(switched)renderProjects();updateSelection();applyZoom();if(switched&&value==='schedule'){setGanttZoom(ganttZoom);centerScheduleOnToday();}KnotDashboard.show();}
+function setProject(value){rememberBoardView();project=value;const member=projectGroupFor(value);if(member)expandedProjectGroups.add(member.id);normalizeSelection();if(!selected.size&&selectionTickets().length){selectedId=selectionTickets()[0].id;selected.add(selectedId);}pendingLink=null;closeContext();hideTooltip();renderAll();openBoardView();}
+function setTab(value){const switched=activeTab!==value;if(switched)rememberBoardView();resetScheduleGesture();activeTab=value;normalizeSelection();pendingLink=null;closeContext();['tickets','schedule','today','momentum'].forEach(tab=>{const on=tab===value;$('tab-'+tab).setAttribute('aria-selected',String(on));$('tab-'+tab).tabIndex=on?0:-1;$('panel-'+tab).hidden=!on;});hideTooltip();if(switched&&value==='schedule')renderSchedule();if(switched)renderProjects();updateSelection();applyZoom();if(switched&&value==='schedule'){setGanttZoom(ganttZoom);centerScheduleOnToday();}KnotDashboard.show();if(switched&&value==='tickets'&&framePending)openBoardView();}
 const dateOrderMessage='開始予定日が期日を過ぎています。期日も開始予定日以降に変更してください（両方そろうと保存されます）。';
 // 開始・期日が逆転している入力値。保存はせず、修正されるまで画面に残す
 let dateDraft=null;
@@ -1557,7 +1703,7 @@ function renderSchedule(){
  $('today-caption').textContent=ganttScale==='day'?'今日':ganttScale==='week'?'今週':'今月';
  const todayBand=today>=r.first&&today<r.end?`<span class="today-band" style="left:${(today-r.first)/r.span*100}%;width:${100/r.span}%"></span>`:'';
  const grid=`<div class="period-grid" aria-hidden="true">${todayBand}${r.periods.map(p=>`<span class="period-line" style="left:${(p.first-r.first)/r.span*100}%"></span>`).join('')}</div>`;
- $('gantt-chart').innerHTML=`<div class="gantt" data-scale="${ganttScale}" style="--chart-width:${240+(r.chartWidth-240)*ganttZoom}px" aria-label="チケットの期間：${ganttScale==='day'?'日':ganttScale==='week'?'週':'月'}表示"><div class="gantt-header"><div class="gantt-label-head">チケット / 担当者</div><div class="gantt-days">${r.periods.map(p=>`<div class="gantt-day${today>=p.first&&today<p.end?' today':''}" data-period-start="${r.iso(p.first)}" data-period-end="${r.iso(p.end-1)}" style="left:${(p.first-r.first)/r.span*100}%;width:${(p.end-p.first)/r.span*100}%">${p.label}<small>${p.sub}</small></div>`).join('')}</div></div>${grid}${ganttRows(items).map(({t,depth,hasChildren,folded})=>`<div class="gantt-row${selected.has(t.id)?' selected':''}${hasChildren?' is-parent':''}${focusClass(t)}" data-row="${t.id}" data-depth="${depth}" style="--gantt-start:${(dayNumber(t.start)-r.first)/r.span*100}%"><div class="gantt-label-cell" style="padding-left:${8+depth*18}px">${hasChildren?`<button class="gantt-fold" data-collapse="${t.id}" aria-expanded="${!folded}" aria-label="${esc(t.title)}の子チケットを${folded?'開く':'折りたたむ'}" title="子チケットを${folded?'開く':'折りたたむ'}">${folded?'+':'−'}</button>`:'<span class="gantt-fold-spacer" aria-hidden="true"></span>'}<button class="gantt-label" data-ticket="${t.id}">${esc(t.title)}<small><span class="gantt-ticket-id">${esc(t.id)} · </span>${esc(t.assignee)} · ${shortDate(t.start)}–${shortDate(t.due)} · ${activeTask(t)?dueLabel(t):esc(t.state)}</small></button></div><div class="gantt-track"><button class="gantt-bar${hasChildren?' summary':''}" data-ticket="${t.id}" data-tooltip="${t.id}" aria-label="${esc(t.title+' '+t.start+'から'+t.due)}" style="left:${(dayNumber(t.start)-r.first)/r.span*100}%;width:${(dayNumber(t.due)-dayNumber(t.start)+1)/r.span*100}%">${ganttBarContent(t)}</button></div></div>`).join('')}</div>`;
+ $('gantt-chart').innerHTML=`<div class="gantt" data-scale="${ganttScale}" style="--chart-width:${240+(r.chartWidth-240)*ganttZoom}px" aria-label="チケットの期間：${ganttScale==='day'?'日':ganttScale==='week'?'週':'月'}表示"><div class="gantt-header"><div class="gantt-label-head">チケット / 担当者</div><div class="gantt-days">${r.periods.map(p=>`<div class="gantt-day${today>=p.first&&today<p.end?' today':''}" data-period-start="${r.iso(p.first)}" data-period-end="${r.iso(p.end-1)}" style="left:${(p.first-r.first)/r.span*100}%;width:${(p.end-p.first)/r.span*100}%">${p.label}<small>${p.sub}</small></div>`).join('')}</div></div>${grid}${ganttRows(items).map(({t,depth,hasChildren,folded})=>`<div class="gantt-row${selected.has(t.id)?' selected':''}${hasChildren?' is-parent':''}${focusClass(t)}" data-row="${t.id}" data-depth="${depth}" style="--gantt-start:${(dayNumber(t.start)-r.first)/r.span*100}%"><div class="gantt-label-cell" style="padding-left:${8+depth*18}px">${hasChildren?`<button class="gantt-fold" data-collapse="${t.id}" aria-expanded="${!folded}" aria-label="${esc(t.title)}の子チケットを${folded?'開く':'折りたたむ'}" title="子チケットを${folded?'開く':'折りたたむ'}">${folded?'+':'−'}</button>`:'<span class="gantt-fold-spacer" aria-hidden="true"></span>'}<button class="gantt-label" data-ticket="${t.id}">${esc(t.title)}<small><span class="gantt-ticket-id">${esc(t.id)} · </span>${t.assignee?esc(t.assignee)+' · ':''}${shortDate(t.start)}–${shortDate(t.due)} · ${activeTask(t)?dueLabel(t):esc(t.state)}</small></button></div><div class="gantt-track"><button class="gantt-bar${hasChildren?' summary':''}" data-ticket="${t.id}" data-tooltip="${t.id}" aria-label="${esc(t.title+' '+t.start+'から'+t.due)}" style="left:${(dayNumber(t.start)-r.first)/r.span*100}%;width:${(dayNumber(t.due)-dayNumber(t.start)+1)/r.span*100}%">${ganttBarContent(t)}</button></div></div>`).join('')}</div>`;
  $('gantt-zoom-value').textContent=Math.round(ganttZoom*100)+'%';
  const memos=shown.filter(isMemo);if(memos.length)$('gantt-chart').insertAdjacentHTML('beforeend',`<div class="schedule-memos">参考メモ（作業期間なし）${memos.map(t=>`<button class="${focusClass(t).trim()}" data-ticket="${t.id}">${esc(t.title)}</button>`).join('')}</div>`);
 }
@@ -1611,13 +1757,48 @@ addEventListener('pointerup',e=>{if(scheduleTouches.delete(e.pointerId)){if(sche
 addEventListener('pointercancel',resetScheduleGesture);addEventListener('blur',resetScheduleGesture);
 $('gantt-scroll').addEventListener('click',e=>{if(performance.now()<scheduleTouchUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
 $('gantt-scroll').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setGanttZoom(ganttZoom*Math.exp(-e.deltaY*.002),e.clientX);}}, {passive:false});
+// Mouse: drag a bar to move its dates, or an end to change one date. Touch keeps panning.
+let ganttDrag=null,ganttClickUntil=0;
+const isoDay=n=>new Date(n*dayMs).toISOString().slice(0,10);
+function ganttDates(g,clientX){
+ const days=Math.round((clientX-g.x)/g.dayWidth);
+ return g.edge==='start'?{start:Math.min(g.start+days,g.due),due:g.due}:g.edge==='end'?{start:g.start,due:Math.max(g.due+days,g.start)}:{start:g.start+days,due:g.due+days};
+}
+function endGanttDrag(cancel=false){const g=ganttDrag;if(!g)return;ganttDrag=null;$('gantt-scroll').classList.remove('dragging-dates');$('tooltip').hidden=true;if(cancel)renderSchedule();return g;}
+$('gantt-scroll').addEventListener('pointerdown',e=>{
+ const bar=e.target.closest('.gantt-bar');if(!bar||e.pointerType!=='mouse'||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||pendingLink)return;
+ const t=getTicket(bar.dataset.ticket),box=bar.getBoundingClientRect(),days=document.querySelector('.gantt-days').getBoundingClientRect();if(!t)return;
+ const grip=Math.min(8,box.width/4);
+ ganttDrag={id:t.id,bar,x:e.clientX,dayWidth:days.width/scheduleRange.span,start:dayNumber(t.start),due:dayNumber(t.due),edge:e.clientX<box.left+grip?'start':e.clientX>box.right-grip?'end':null,pointerId:e.pointerId,moved:false};
+});
+addEventListener('pointermove',e=>{
+ const g=ganttDrag;if(!g||g.pointerId!==e.pointerId)return;
+ if(!g.moved&&Math.abs(e.clientX-g.x)<4)return;
+ g.moved=true;$('gantt-scroll').classList.add('dragging-dates');
+ const {start,due}=ganttDates(g,e.clientX);
+ g.bar.style.left=(start-scheduleRange.first)/scheduleRange.span*100+'%';g.bar.style.width=(due-start+1)/scheduleRange.span*100+'%';
+ const tip=$('tooltip');tip.textContent=shortDate(isoDay(start))+' → '+shortDate(isoDay(due))+'（'+(due-start+1)+'日間）';tip.hidden=false;
+ tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-12))+'px';tip.style.top=Math.min(e.clientY+16,innerHeight-tip.offsetHeight-12)+'px';
+});
+addEventListener('pointerup',e=>{
+ if(ganttDrag?.pointerId!==e.pointerId)return;const g=endGanttDrag();if(!g.moved)return;
+ ganttClickUntil=performance.now()+300;
+ const t=getTicket(g.id),{start,due}=ganttDates(g,e.clientX);
+ if(!t||start===g.start&&due===g.due){renderSchedule();return;}
+ const x=scheduleCenter(),day=scheduleAnchor(x);
+ mutate('日程を変更しました',()=>{t.start=isoDay(start);t.due=isoDay(due);selected=new Set([t.id]);selectedId=t.id;});
+ moveScheduleAnchor(day,x);notifyWithUndo(quoteTitle(t)+'を '+shortDate(t.start)+' → '+shortDate(t.due)+' に変更しました');
+});
+addEventListener('pointercancel',()=>endGanttDrag(true));addEventListener('blur',()=>endGanttDrag(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ganttDrag){e.stopImmediatePropagation();endGanttDrag(true);ganttClickUntil=performance.now()+1500;}},true);
+$('gantt-scroll').addEventListener('click',e=>{if(performance.now()<ganttClickUntil){ganttClickUntil=0;e.preventDefault();e.stopImmediatePropagation();}},true);
 $('gantt-today').onclick=centerScheduleOnToday;
 $('gantt-zoom-out').onclick=()=>setGanttZoom(ganttZoom/1.25);
 $('gantt-zoom-in').onclick=()=>setGanttZoom(ganttZoom*1.25);
 function setGanttScale(value){
  if(!['day','week','month'].includes(value)||value===ganttScale)return;
  const scroll=$('gantt-scroll'),x=scheduleCenter(),center=scheduleAnchor(x),top=scroll.scrollTop;
- ganttScale=value;hideTooltip();renderSchedule();
+ ganttScale=value;try{localStorage.setItem('knot-gantt-scale',value);}catch{}hideTooltip();renderSchedule();
  moveScheduleAnchor(center,x);
  scroll.scrollTop=top;
 }
@@ -1664,12 +1845,19 @@ function saveNewCard(ticket,title,{base,relation}){
  });
  return true;
 }
+function freeCardSpot(x,y){
+ const height=150,gap=36,items=boardTickets().map(t=>({x:t.x,y:t.y,bottom:t.y+cardHeight(t)})).sort((a,b)=>a.y-b.y);
+ for(const t of items)if(t.x<x+224+gap&&t.x+224+gap>x&&t.y<y+height+gap&&t.bottom+gap>y)y=t.bottom+gap;
+ return {x,y};
+}
 function newTicket(relation=null,point=null){
  if(folderNeeded())return;
  leaveInlineTitle();
  const base=getTicket(selectedId);if(relation&&!base)return;
  const p=relation?base.project:project==='all'?Object.keys(projectNames).find(k=>k!=='all'):project;
- const at=point||(relation?{x:base.x+300,y:base.y+220}:worldPoint(innerWidth/2,innerHeight/2));
+ const centre=()=>{const box=$('canvas-scroll').getBoundingClientRect(),at=worldPoint(box.left+box.width/2,box.top+box.height/2);return {x:at.x-112,y:at.y-60};};
+ const wanted=relation==='child'?{x:base.x+316,y:base.y}:relation==='next'?{x:base.x,y:base.y+cardHeight(base)+60}:null;
+ const at=point||(wanted?freeCardSpot(wanted.x,wanted.y):(({x,y})=>freeCardSpot(x,y))(centre()));
  const ticket={id:uid('T'),project:p,title:'新しいチケット',assignee:base?.assignee||'',start:'',due:'',state:'未着手',parent:relation==='child'?base.id:relation==='next'?base.parent:null,kind:'子',...at,description:'',thumbnail:true,attachments:[]};
  showNewCard(ticket,{base:relation?base.id:null,relation,at:point});
 }
@@ -1943,7 +2131,7 @@ function downloadWorkspaceJSON(document,name){
 function download(data,name){const a=document.createElement('a');a.href=data;a.download=name;document.body.append(a);a.click();a.remove();}
 
 function hideTooltip(){$('tooltip').hidden=true;}
-function showTooltip(el,x,y){const t=getTicket(el.dataset.tooltip);if(!t)return;$('tooltip').textContent=`${t.title}\n${t.start} → ${t.due}\n${dayNumber(t.due)-dayNumber(t.start)+1} 日間 · ${t.assignee||'未設定'} · ${projectNames[t.project]}`;$('tooltip').hidden=false;const box=$('tooltip').getBoundingClientRect();$('tooltip').style.left=Math.max(8,Math.min(x+12,innerWidth-box.width-12))+'px';$('tooltip').style.top=Math.max(8,Math.min(y+12,innerHeight-box.height-12))+'px';}
+function showTooltip(el,x,y){if(ganttDrag?.moved)return;const t=getTicket(el.dataset.tooltip);if(!t)return;$('tooltip').textContent=`${t.title}\n${t.start} → ${t.due}\n${dayNumber(t.due)-dayNumber(t.start)+1} 日間 · ${t.assignee||'未設定'} · ${projectNames[t.project]}`;$('tooltip').hidden=false;const box=$('tooltip').getBoundingClientRect();$('tooltip').style.left=Math.max(8,Math.min(x+12,innerWidth-box.width-12))+'px';$('tooltip').style.top=Math.max(8,Math.min(y+12,innerHeight-box.height-12))+'px';}
 
 // Proposals validate a cloned document; cancelled or invalid choices cannot mutate the board.
 function changeRelationship(data,sourceId,targetId,kind){
@@ -2130,12 +2318,17 @@ document.addEventListener('keydown',e=>{
  if(e.target.closest('[data-collapse]')&&!ctrl)return;
  if((key==='enter'||key===' ')&&!ctrl&&e.target.matches('.ticket')){e.preventDefault();selectTicket(e.target.dataset.ticket,e.shiftKey);openMobileDetails();return;}
  if(key==='f2'&&!ctrl&&e.target.matches('.ticket[data-ticket]')){e.preventDefault();startInlineTitle(e.target.dataset.ticket);return;}
+ if(!ctrl&&!e.altKey&&!e.shiftKey&&!e.repeat&&key==='p'&&['tickets','schedule'].includes(activeTab)){e.preventDefault();fitBoard();return;}
  if(activeTab!=='tickets')return;
+ if(!ctrl&&!e.altKey&&/^Arrow/.test(e.key)&&(e.target===document.body||e.target.matches('.ticket[data-ticket]')||e.target===$('canvas-scroll'))){e.preventDefault();stepCard(e.key,e.shiftKey);return;}
  if(ctrl&&key==='a'&&e.target.closest('#canvas-scroll')){e.preventDefault();selectAllBoard();}
  else if(key==='tab'&&!e.shiftKey&&!ctrl&&selected.size===1&&e.target.closest('#canvas-scroll')){e.preventDefault();newTicket('child');}
  else if(ctrl&&key==='enter'&&selected.size===1){e.preventDefault();newTicket('next');}
  else if(ctrl&&key==='g'&&selected.size>1){e.preventDefault();groupDialog();}
   else if(!ctrl&&!e.altKey&&!e.shiftKey&&key==='r'&&selected.size===1&&e.target.closest('#canvas-scroll')){e.preventDefault();removeAllRelations(selectedId);}
+ else if(!ctrl&&!e.altKey&&!e.shiftKey&&!e.repeat&&key==='d'&&selected.size===1&&e.target.matches('.ticket[data-ticket]')){e.preventDefault();const id=selectedId;setDone(id);$('board').querySelector('.ticket[data-ticket="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});}
+ else if(!ctrl&&!e.altKey&&!e.shiftKey&&!e.repeat&&key==='n'){e.preventDefault();newTicket();}
+ else if(!ctrl&&!e.altKey&&!e.shiftKey&&!e.repeat&&key==='o'){e.preventDefault();arrange();focusSelectedCard();}
  else if((key==='delete'||key==='backspace')&&selected.size&&e.target.closest('#canvas-scroll')){e.preventDefault();deleteSelection();}
 });
 {
@@ -2150,6 +2343,486 @@ document.addEventListener('keydown',e=>{
   };
  }
 }
+// Command bar: search, conditions and commands share one dialog. Every edit goes through mutate(), so undo and saving work as usual.
+const foldText=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+let barItems=[],barIndex=0,bar={ids:[],step:null,stack:[]};
+const paletteSessions=new Map();
+function paletteSession(){
+ const handle=Workspace.handle;
+ const scope=handle?.kind==='shared'?JSON.stringify([handle.account,handle.id]):Workspace.id;
+ if(!paletteSessions.has(scope))paletteSessions.set(scope,{recent:[],history:[],pins:new Set()});
+ return paletteSessions.get(scope);
+}
+function rememberCard(id){
+ const session=paletteSession();
+ session.recent=[id,...session.recent.filter(key=>key!==id)].slice(0,12);
+}
+const weekdayNames='日月火水木金土',isoFromDay=n=>new Date(n*dayMs).toISOString().slice(0,10),weekdayOf=iso=>new Date(iso+'T00:00:00Z').getUTCDay();
+const dayText=iso=>shortDate(iso)+'('+weekdayNames[weekdayOf(iso)]+')';
+// Returns an ISO date, '' for "none", or null when the text is not a date.
+function parseDay(text){
+ const v=foldText(text).trim(),today=todayISO(),n=dayNumber(today);if(!v)return null;
+ const words={'今日':0,'きょう':0,'today':0,'明日':1,'あした':1,'tomorrow':1,'明後日':2,'あさって':2,'来週':7,'昨日':-1};
+ if(Object.hasOwn(words,v))return isoFromDay(n+words[v]);
+ if(['なし','無し','none'].includes(v))return '';
+ let m=v.match(/^\+?(\d{1,3})(日後)$|^\+(\d{1,3})$/);if(m)return isoFromDay(n+Number(m[1]||m[3]));
+ m=v.match(/^([日月火水木金土])(曜日?)?$/);if(m)return isoFromDay(n+((weekdayNames.indexOf(m[1])-weekdayOf(today)+7)%7||7));
+ m=v.match(/^(?:(\d{4})[-\/年])?(\d{1,2})[-\/月](\d{1,2})日?$/);if(!m)return null;
+ const make=year=>year+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+ let iso=make(m[1]||today.slice(0,4));if(!m[1]&&validDate(iso)&&dayNumber(iso)<n-60)iso=make(Number(today.slice(0,4))+1);
+ return validDate(iso)?iso:null;
+}
+const realProjects=()=>Object.entries(projectNames).filter(([id])=>id!=='all');
+const assignees=()=>[...new Set(tickets.map(t=>t.assignee).filter(Boolean))];
+const colorNames=()=>COLOR_KEYS.map(key=>cardColorLabels[key]||CARD_COLORS[key]);
+const dayValues=['超過','今日','明日','今週','来週','7日以内','なし','あり'];
+const textMatch=(value,want)=>foldText(value).includes(foldText(want));
+// null means the value cannot be read as a date condition.
+function dayTest(value){
+ const v=foldText(value),n=dayNumber(todayISO()),sunday=n+(7-weekdayOf(todayISO()))%7,between=(a,b)=>d=>!!d&&dayNumber(d)>=a&&dayNumber(d)<=b;
+ if(v==='超過'||v==='期限切れ')return d=>!!d&&dayNumber(d)<n;
+ if(v==='今週')return between(n,sunday);if(v==='来週')return between(sunday+1,sunday+7);if(v==='7日以内')return between(n,n+7);
+ if(v==='あり')return d=>!!d;if(v==='なし')return d=>!d;
+ const m=v.match(/^(<=|>=|<|>)(.+)$/),iso=parseDay(m?m[2]:v);if(!iso)return null;
+ const at=dayNumber(iso),op=m?.[1];return d=>!!d&&(op==='<'?dayNumber(d)<at:op==='<='?dayNumber(d)<=at:op==='>'?dayNumber(d)>at:op==='>='?dayNumber(d)>=at:dayNumber(d)===at);
+}
+const conditions={
+ '状態':{alias:['status','state'],values:()=>stateOptions,test:v=>stateOptions.some(s=>foldText(s).startsWith(foldText(v)))?t=>foldText(t.state).startsWith(foldText(v)):null},
+ 'プロジェクト':{alias:['project'],values:()=>realProjects().map(([,name])=>name),test:v=>{const exact=realProjects().some(([,name])=>foldText(name)===foldText(v));return t=>exact?foldText(projectNames[t.project])===foldText(v):textMatch(projectNames[t.project],v);}},
+ '期限':{alias:['期日','due'],values:()=>dayValues,test:v=>{const ok=dayTest(v);return ok&&(foldText(v)==='超過'||foldText(v)==='期限切れ'?t=>activeTask(t)&&ok(t.due):t=>ok(t.due));}},
+ '開始':{alias:['start'],values:()=>dayValues.slice(1),test:v=>{const ok=dayTest(v);return ok&&(t=>ok(t.start));}},
+ '担当':{alias:['担当者','assignee'],values:()=>[...assignees(),'なし'],test:v=>v==='なし'?t=>!t.assignee:t=>textMatch(t.assignee,v)},
+ '色':{alias:['color'],values:()=>[...colorNames(),'なし'],test:v=>v==='なし'?t=>!t.cardColor:t=>!!t.cardColor&&(textMatch(CARD_COLORS[t.cardColor],v)||textMatch(cardColorLabels[t.cardColor],v))},
+ '着手':{alias:['ready'],values:()=>['可','待ち'],test:v=>v==='可'?t=>readiness(t).ready:v==='待ち'?t=>activeTask(t)&&!readiness(t).ready:null},
+ 'ほどく':{alias:['untie'],values:()=>['あり'],test:v=>v==='あり'?t=>!!untieHint(t):null}
+};
+const conditionKey=text=>{const v=foldText(text);return Object.keys(conditions).find(key=>foldText(key)===v||conditions[key].alias.some(a=>foldText(a)===v));};
+function parseQuery(query){
+ const words=[],plain=[],filters=[];let problem='';
+ for(const m of query.matchAll(/(-?)([^\s:："]+)[:：](?:"([^"]*)"?|([^\s"]*))|"([^"]+)"|\S+/g)){
+  const key=m[2]&&conditionKey(m[2]);
+  if(!key){const word=m[5]??m[0];plain.push(word);words.push(foldText(word));continue;}
+  const value=m[3]??m[4]??'';if(!value)continue;
+  const test=conditions[key].test(value);if(!test)problem='「'+key+':'+value+'」を読み取れません';
+  filters.push({key,value,not:!!m[1],test:test||(()=>false)});
+ }
+ return {words,plain:plain.join(' '),filters,problem};
+}
+// Unfiltered text ranks by where it matches. Conditions narrow the cards first.
+function searchCards(query,pool=tickets){
+ const {words,filters}=typeof query==='string'?parseQuery(query):query,hits=[],free=filters.some(f=>f.key==='着手'||f.key==='ほどく');
+ const own=!renderIndex&&free;if(own)renderIndex=indexBoard();
+ try{
+  if(!words.length&&!filters.length)return paletteSession().recent.map(getTicket).filter(t=>t&&pool.includes(t)).slice(0,6).map(t=>({t,score:0}));
+  for(const [order,t] of pool.entries()){
+   if(!filters.every(f=>f.test(t)!==f.not))continue;
+   const title=foldText(t.title),meta=words.length?foldText([t.id,t.assignee,projectNames[t.project],t.state,...(t.attachments||[]).map(a=>a.name),...(t.links||[]).map(l=>[l.title,l.label,l.url,l.path].filter(Boolean).join(' '))].join('\n')):'',body=foldText(t.description);
+   let score=0;
+   for(const word of words){const at=title.indexOf(word);if(at===0)score+=6;else if(at>0)score+=4;else if(body.includes(word))score+=2;else if(meta.includes(word))score+=1;else{score=-1;break;}}
+   if(score<0)continue;
+   hits.push({t,order,titled:words.length>0&&words.every(w=>title.includes(w)),score:score+(t.project===project?.5:0)-(t.state==='完了'||t.state==='非実施'?1.5:0),snippet:words.find(w=>!title.includes(w)&&body.includes(w))});
+  }
+ }finally{if(own)renderIndex=null;}
+ return hits.sort((a,b)=>b.score-a.score||a.order-b.order);
+}
+function searchSnippet(t,word){const text=String(t.description).replace(/\s+/g,' '),at=Math.max(0,foldText(text).indexOf(word));return (at>12?'…':'')+text.slice(Math.max(0,at-12),at+48);}
+
+// ---- moving between cards ----
+const byPlace=(a,b)=>a.y-b.y||a.x-b.x;
+const boardLinks=(id,direction)=>{const shown=new Map(boardTickets().map(t=>[t.id,t]));return dependencies.flatMap(([a,b])=>direction==='next'?(a===id?[b]:[]):(b===id?[a]:[])).map(key=>shown.get(key)).filter(Boolean).sort(byPlace);};
+const topChild=id=>{const kids=directChildren(id).filter(t=>project==='all'||t.project===project).sort(byPlace);return kids[0];};
+const boardParent=t=>{const p=getTicket(t.parent);return p&&(project==='all'||p.project===project)?p:undefined;};
+function siblingCard(t,delta){const list=boardTickets().filter(c=>(c.parent||null)===(t.parent||null)&&(t.parent||c.project===t.project)).sort(byPlace);return list[list.indexOf(t)+delta];}
+function neighbourCard(t,key,parallel=false){
+ if(key==='ArrowLeft')return boardParent(t);if(key==='ArrowRight')return topChild(t.id);
+ const down=key==='ArrowDown';return !parallel&&boardLinks(t.id,down?'next':'previous')[0]||siblingCard(t,down?1:-1);
+}
+function focusSelectedCard(){if(activeTab==='tickets'&&selectedId)$('board').querySelector('.ticket[data-ticket="'+CSS.escape(selectedId)+'"]')?.focus({preventScroll:true});}
+function moveToCard(t){
+ if(hiddenByCollapse(t))selectTicket(t.id);
+ else{selected=new Set([t.id]);selectedId=t.id;rememberCard(t.id);updateSelection();}
+ const c=$('canvas-scroll'),left=t.x*zoom+pan.x,top=t.y*zoom+pan.y,right=left+224*zoom,bottom=top+cardHeight(t)*zoom,m=24;
+ pan.x+=right>c.clientWidth-m?c.clientWidth-m-right:left<m?m-left:0;pan.y+=bottom>c.clientHeight-m?c.clientHeight-m-bottom:top<m?m-top:0;applyZoom();focusSelectedCard();
+}
+function stepCard(key,parallel=false){
+ const from=getTicket(selectedId),next=from?neighbourCard(from,key,parallel):boardTickets().slice().sort(byPlace)[0];
+ if(next)moveToCard(next);
+}
+function jumpToCard(id){
+ const t=getTicket(id);if(!t)return;
+ if(activeTab!=='tickets')setTab('tickets');
+ if(project!=='all'&&project!==t.project)setProject(t.project);
+ selected.clear();selectTicket(id);
+ zoom=Math.max(zoom,.8);revealTicket(t);focusSelectedCard();
+ const card=$('board').querySelector('.ticket[data-ticket="'+CSS.escape(id)+'"]');
+ if(card){card.classList.add('found');setTimeout(()=>card.classList.remove('found'),1600);}
+}
+
+// ---- edits ----
+const targetCards=()=>bar.ids.map(getTicket).filter(Boolean);
+const targetName=list=>list.length===1?quoteTitle(list[0]):list.length+'件';
+function editCards(list,message,fn){
+ if(!list.length)throw Error('対象のカードが見つかりません。');
+ const before=boardSnapshot();mutate(message,()=>list.forEach(fn));
+ if(sameSnapshot(before,boardSnapshot())){updateStatus('変更はありません。');return;}
+ notifyWithUndo(message);
+}
+function setCardState(list,state){
+ const finishing=state==='完了'&&list.some(activeTask);
+ if(finishing)mutate('状態を変更しました',()=>list.forEach(t=>{t.state=state;}));
+ else editCards(list,targetName(list)+'を「'+state+'」にしました',t=>{t.state=state;});
+}
+function setCardDay(list,key,iso){
+ for(const t of list){const start=key==='start'?iso:t.start,due=key==='due'?iso:t.due;if(start&&due&&start>due)throw Error(quoteTitle(t)+'の開始予定日（'+shortDate(start)+'）が期日（'+shortDate(due)+'）を過ぎます。');}
+ editCards(list,targetName(list)+'の'+(key==='due'?'期日':'開始予定日')+'を'+(iso?dayText(iso)+'にしました':'外しました'),t=>{t[key]=iso;});
+}
+function connectCards(sources,target,kind,message){
+ const data=relationshipDocument(sources,target,kind);
+ if(sameSnapshot(captureDocument(data),boardSnapshot()))throw Error('すでにそのつながりになっています。');
+ mutate(message,()=>restore(data));notifyWithUndo(message);
+}
+function cardAttributes(filters){
+ const out={},notes=[];
+ for(const {key,value,not} of filters){
+  if(not)continue;
+  if(key==='状態'){const state=stateOptions.find(s=>foldText(s).startsWith(foldText(value)));if(state){out.state=state;notes.push(state);}}
+  else if(key==='プロジェクト'){const list=realProjects(),hit=list.find(([,n])=>foldText(n)===foldText(value))||list.find(([,n])=>textMatch(n,value));if(hit){out.project=hit[0];notes.push(hit[1]);}}
+  else if(key==='期限'||key==='開始'){const iso=parseDay(value);if(iso){out[key==='期限'?'due':'start']=iso;notes.push((key==='期限'?'期日 ':'開始 ')+dayText(iso));}}
+  else if(key==='担当'&&value!=='なし'){out.assignee=value;notes.push('担当 '+value);}
+  else if(key==='色'){const color=COLOR_KEYS.find(k=>textMatch(CARD_COLORS[k],value)||textMatch(cardColorLabels[k],value));if(color){out.cardColor=color;notes.push(CARD_COLORS[color]);}}
+ }
+ return {out,notes};
+}
+function createCard(title,attributes={},relation=null){
+ if(attributes.start&&attributes.due&&attributes.start>attributes.due)throw Error('開始予定日が期日を過ぎています。');
+ const anchor=relation?targetCards()[0]:null;
+ if(relation&&!anchor)throw Error('カードを1枚選んでください。');
+ const place=anchor?.project||attributes.project||(project==='all'?realProjects()[0]?.[0]:project);if(!place)throw Error('先にプロジェクトを追加してください。');
+ const onBoard=activeTab==='tickets'&&(project==='all'||project===place);let at;
+ if(anchor)at=relation==='child'?freeCardSpot(anchor.x+316,anchor.y):freeCardSpot(anchor.x,anchor.y+cardHeight(anchor)+60);
+ else if(onBoard){const box=$('canvas-scroll').getBoundingClientRect(),p=worldPoint(box.left+box.width/2,box.top+box.height/2);at=freeCardSpot(p.x-112,p.y-60);}
+ else{const own=tickets.filter(t=>t.project===place);at=own.length?{x:Math.min(...own.map(t=>t.x)),y:Math.max(...own.map(t=>t.y+(isMemo(t)?310:200)))+36}:{x:24,y:40};}
+ const card={id:uid(attributes.state==='メモ'?'M':'T'),title,assignee:'',start:'',due:'',state:'未着手',parent:null,kind:'子',...at,description:'',thumbnail:true,attachments:[],...attributes,project:place};
+ const previous=[...selected],previousId=selectedId;
+ if(!saveNewCard(card,title.slice(0,300),{base:anchor?.id??null,relation}))throw Error('カードを作成できませんでした。');
+ if(onBoard)revealTicket(getTicket(card.id));
+ else if(project!=='all'&&project!==place){selected=new Set(previous);selectedId=previousId;updateSelection();}
+ notifyWithUndo(quoteTitle(card)+'を「'+projectNames[place]+'」に作成しました');
+ return card.id;
+}
+
+// ---- choices for each step ----
+const showBoard=()=>{if(activeTab!=='tickets')setTab('tickets');const t=getTicket(bar.ids[0]);if(t){if(project!=='all'&&project!==t.project)setProject(t.project);selected=new Set(bar.ids);selectedId=t.id;updateSelection();}};
+const editDetail=id=>{showBoard();if(mobileScreen.matches)openMobileDetails();else setPanelOpen('details',true);const el=$(id);el?.focus();if(el?.matches('input:not([type=date])'))el.select();};
+const pickFrom=(options,q,make)=>options.filter(([label])=>!q||textMatch(label,q)).map(make);
+function dayChoices(key,q){
+ const list=targetCards(),name=key==='due'?'期日':'開始予定日',choice=(iso,label)=>({label:label||dayText(iso),meta:label&&iso?dayText(iso):'',run:()=>setCardDay(list,key,iso)});
+ const iso=q?parseDay(q):null;if(iso!==null)return [choice(iso,iso?'':name+'を外す')];
+ const n=dayNumber(todayISO()),options=[['今日',isoFromDay(n)],['明日',isoFromDay(n+1)],...[2,3,4,5,6].map(i=>[weekdayNames[weekdayOf(isoFromDay(n+i))]+'曜',isoFromDay(n+i)]),['来週',isoFromDay(n+7)],...(list.some(t=>t[key])?[[name+'を外す','']]:[])];
+ return pickFrom(options,q,([label,value])=>choice(value,label));
+}
+function cardChoices(q,make){
+ const mine=new Set(bar.ids),here=targetCards()[0]?.project,pool=tickets.filter(t=>!mine.has(t.id));
+ const hits=q?searchCards(q,pool):pool.filter(t=>t.project===here).slice().sort(byPlace).map(t=>({t}));
+ return hits.slice(0,40).map(({t})=>({label:t.title,meta:projectNames[t.project]+' · '+t.state,run:()=>make(t)}));
+}
+const linkSteps={
+ parent:['親にするカード','親につなぐ',t=>connectCards(bar.ids,t.id,'child',targetName(targetCards())+'を'+quoteTitle(t)+'の子にしました')],
+ previous:['前工程にするカード','前工程につなぐ',t=>connectCards(bar.ids,t.id,'after',quoteTitle(t)+'の後に'+targetName(targetCards())+'をつなぎました')],
+ next:['後工程にするカード','後工程につなぐ',t=>connectCards([t.id],bar.ids[0],'after',targetName(targetCards())+'の後に'+quoteTitle(t)+'をつなぎました')],
+ parallel:['並列にするカード','並列にする',t=>connectCards(bar.ids,t.id,'parallel',targetName(targetCards())+'を'+quoteTitle(t)+'と並列にしました')],
+ reference:['参考としてつなぐカード','参考リンクでつなぐ',t=>connectCards(bar.ids,t.id,'reference',quoteTitle(t)+'と参考リンクでつなぎました')]
+};
+function linkRows(){
+ const id=bar.ids[0],card=getTicket(id),rows=[];if(!card)return rows;
+ const cutLink=(label,other,fn)=>other&&rows.push({label:label+'：'+other.title,run:()=>{mutate('つながりを1本外しました',fn);notifyWithUndo(quoteTitle(other)+'とのつながりを外しました');}});
+ cutLink('親',getTicket(card.parent),()=>{getTicket(id).parent=null;});
+ for(const child of directChildren(id))cutLink('子',child,()=>{getTicket(child.id).parent=null;});
+ const without=(edges,a,b)=>edges.filter(e=>!(e[0]===a&&e[1]===b));
+ for(const [a,b] of dependencies)if(a===id||b===id)cutLink(b===id?'前工程':'後工程',getTicket(b===id?a:b),()=>dependencies.splice(0,dependencies.length,...without(dependencies,a,b)));
+ for(const [a,b] of references)if(a===id||b===id)cutLink('参考',getTicket(a===id?b:a),()=>{references=without(references,a,b);});
+ return rows;
+}
+const steps={
+ state:{title:'状態を変更',hint:'状態を選ぶ',items:q=>{const list=targetCards();return pickFrom(stateOptions.map(s=>[s]),q,([state])=>{const now=list.length===1&&list[0].state===state;return {label:state,meta:now?'現在の状態':'',disabled:now,run:()=>setCardState(list,state)};});}},
+ due:{title:'期日を変更',hint:'例：明日、金曜、12/25、+3、なし',items:q=>dayChoices('due',q)},
+ start:{title:'開始予定日を変更',hint:'例：明日、金曜、12/25、+3、なし',items:q=>dayChoices('start',q)},
+ title:{title:'タイトルを変更',hint:'新しいタイトル',initial:()=>targetCards()[0]?.title||'',items:q=>q?[{label:'「'+q+'」に変更',run:()=>editCards(targetCards().slice(0,1),'タイトルを変更しました',t=>{t.title=q.slice(0,300);})}]:[]},
+ assignee:{title:'担当者を変更',hint:'名前を入力、または選ぶ',items:q=>{const list=targetCards(),make=(name,label)=>({label:label||name,run:()=>editCards(list,targetName(list)+'の担当者を'+(name?'「'+name+'」にしました':'外しました'),t=>{t.assignee=name.slice(0,100);})});return [...pickFrom(assignees().map(a=>[a]),q,([a])=>make(a)),...(q&&!assignees().includes(q)?[make(q,'「'+q+'」にする')]:[]),...(!q&&list.some(t=>t.assignee)?[make('','担当者を外す')]:[])];}},
+ color:{title:'色を変更',hint:'色を選ぶ',items:q=>pickFrom([...COLOR_KEYS.map(k=>[cardColorLabels[k]||CARD_COLORS[k],k]),['色なし','']],q,([label,key])=>({label,run:()=>editCards(targetCards(),'カードの色を変更しました',t=>{if(key)t.cardColor=key;else delete t.cardColor;})}))},
+ move:{title:'プロジェクトへ移す',hint:'移動先（子孫も一緒に移ります）',items:q=>{const list=targetCards();return pickFrom(realProjects().map(([id,name])=>[name,id]),q,([name,id])=>({label:name,disabled:list.every(t=>t.project===id),run:()=>{const all=[...movementSet(list.map(t=>t.id))].map(getTicket);editCards(all,targetName(list)+'を「'+name+'」へ移しました',t=>{t.project=id;});}}));}},
+ open:{title:'プロジェクトを開く',hint:'プロジェクト名',items:q=>pickFrom(Object.entries(projectNames).sort(([a],[b])=>(b==='all')-(a==='all')).map(([id,name])=>[name,id]),q,([name,id])=>({label:name,meta:id===project?'表示中':'',run:()=>setProject(id)}))},
+ focus:{title:'焦点を当てる',hint:'注目する条件',items:q=>pickFrom([['すべて','all'],['未完了','open'],['今取り組める','ready'],['納期まで1週間','soon'],['期限切れ','overdue']],q,([label,mode])=>({label,meta:focusMode===mode?'現在':'',run:()=>setFocus(mode)}))},
+ connect:{title:'つなぐ',hint:'つなぎ方を選ぶ',items:q=>pickFrom(Object.entries(linkSteps).filter(([key])=>key!=='next'||bar.ids.length===1).map(([key,[,label]])=>[label,key]),q,([label,key])=>({label:label+'…',step:key}))},
+ unlink:{title:'つながりを外す',hint:'外すつながりを選ぶ',items:q=>linkRows().filter(row=>!q||textMatch(row.label,q))},
+ ...Object.fromEntries(Object.entries(linkSteps).map(([key,[hint,title,make]])=>[key,{title,hint,items:q=>cardChoices(q,make)}]))
+};
+
+// ---- command list. "need" gives the reason a command is unavailable. ----
+const needOne=()=>bar.ids.length===1?'':bar.ids.length?'1枚だけ選ぶと使えます':'カードを選ぶと使えます',needSome=()=>bar.ids.length?'':'カードを選ぶと使えます',needMany=()=>bar.ids.length>1?'':'2枚以上選ぶと使えます';
+const only=()=>getTicket(bar.ids[0]),neighbour=(key,why)=>()=>needOne()||(neighbourCard(only(),key)?'':why);
+const goNeighbour=key=>()=>{const from=bar.ids[0];jumpToCard(from);const next=neighbourCard(getTicket(from),key);if(next)moveToCard(next);};
+const commands=[
+ {id:'state',group:'カードを編集',label:'状態を変更…',verbs:['状態','status'],need:needSome,step:'state'},
+ {id:'done',group:'カードを編集',label:'完了にする',keys:'D',words:'done',need:()=>needSome()||(targetCards().some(activeTask)?'':'未完了のカードで使えます'),run:()=>setCardState(targetCards().filter(activeTask),'完了')},
+ {id:'due',group:'カードを編集',label:'期日を変更…',verbs:['期限','期日','due'],need:needSome,step:'due'},
+ {id:'start',group:'カードを編集',label:'開始予定日を変更…',verbs:['開始','start'],need:needSome,step:'start'},
+ {id:'title',group:'カードを編集',label:'タイトルを変更…',keys:'F2',verbs:['名前','タイトル','rename'],need:needOne,step:'title'},
+ {id:'body',group:'カードを編集',label:'内容を編集',words:'本文 説明 詳細 description',need:needOne,after:()=>editDetail('detail-description')},
+ {id:'details',group:'カードを編集',label:'詳細を開く',words:'details',need:needOne,after:()=>editDetail('detail-title')},
+ {id:'assignee',group:'カードを編集',label:'担当者を変更…',verbs:['担当','担当者','assign'],need:needSome,step:'assignee'},
+ {id:'color',group:'カードを編集',label:'色を変更…',verbs:['色','color'],need:needSome,step:'color'},
+ {id:'move',group:'カードを編集',label:'プロジェクトへ移す…',verbs:['移す','move'],need:needSome,step:'move'},
+ {id:'duplicate',group:'カードを編集',label:'複製',words:'コピー duplicate',need:needSome,after:()=>{showBoard();duplicateSelection(40);focusSelectedCard();}},
+ {id:'fold',group:'カードを編集',label:'子カードを折りたたむ / 開く',words:'fold',need:()=>needOne()||(directChildren(bar.ids[0]).length?'':'子カードがありません'),after:()=>{showBoard();toggleChildren(bar.ids[0]);focusSelectedCard();}},
+ {id:'bulk',group:'カードを編集',label:'まとめて変更…',words:'一括',need:needMany,after:()=>{showBoard();bulkDialog();}},
+ {id:'group',group:'カードを編集',label:'グループ化…',keys:'Ctrl+G',words:'group',need:needMany,after:()=>{showBoard();groupDialog();}},
+ {id:'delete',group:'カードを編集',label:'削除',keys:'Delete',words:'delete 消す',need:needSome,after:()=>{showBoard();const n=bar.ids.length;deleteSelection();notifyWithUndo(n+'件のカードを削除しました');}},
+ {id:'new',group:'作成',label:'新規カード',keys:'N',words:'作成 追加 new',after:()=>{if(activeTab!=='tickets')setTab('tickets');newTicket();}},
+ {id:'memo',group:'作成',label:'新規メモ',words:'memo',after:()=>{if(activeTab!=='tickets')setTab('tickets');newMemo();}},
+ {id:'child',group:'作成',label:'子カードを追加',keys:'Tab',words:'child',need:needOne,after:()=>{showBoard();newTicket('child');}},
+ {id:'successor',group:'作成',label:'後工程を追加',keys:'Ctrl+Enter',words:'next',need:needOne,after:()=>{showBoard();newTicket('next');}},
+ {id:'note',group:'作成',label:'関連メモを追加',words:'memo',need:needOne,after:()=>{showBoard();newMemo(bar.ids[0]);}},
+ {id:'project',group:'作成',label:'新規プロジェクト…',words:'project',after:()=>projectDialog()},
+ {id:'connect',group:'つなぐ',label:'つなぐ…',verbs:['つなぐ','接続'],words:'connect link',need:needSome,step:'connect'},
+ {id:'parent',group:'つなぐ',label:'親につなぐ…',verbs:['親','parent'],need:needSome,step:'parent'},
+ {id:'previous',group:'つなぐ',label:'前工程につなぐ…',verbs:['前工程','before'],need:needSome,step:'previous'},
+ {id:'next',group:'つなぐ',label:'後工程につなぐ…',verbs:['後工程','after'],need:needOne,step:'next'},
+ {id:'parallel',group:'つなぐ',label:'並列にする…',verbs:['並列','parallel'],need:needSome,step:'parallel'},
+ {id:'reference',group:'つなぐ',label:'参考リンクでつなぐ…',verbs:['参考','reference'],need:needSome,step:'reference'},
+ {id:'unlink',group:'つなぐ',label:'つながりを1本外す…',words:'解除 切る unlink',need:()=>needOne()||(relationLineCount(bar.ids[0])?'':'つながりがありません'),step:'unlink'},
+ {id:'unlink-all',group:'つなぐ',label:'つながりをすべて外す',keys:'R',words:'解除 unlink',need:()=>needOne()||(relationLineCount(bar.ids[0])?'':'つながりがありません'),run:()=>{const n=relationLineCount(bar.ids[0]);removeAllRelations(bar.ids[0]);notifyWithUndo(n+'本のつながりを外しました');}},
+ {id:'go-parent',group:'移動',label:'親カードへ移動',keys:'←',need:neighbour('ArrowLeft','親カードがありません'),after:goNeighbour('ArrowLeft')},
+ {id:'go-child',group:'移動',label:'一番上の子カードへ移動',keys:'→',need:neighbour('ArrowRight','子カードがありません'),after:goNeighbour('ArrowRight')},
+ {id:'go-previous',group:'移動',label:'前工程・前の並列カードへ移動',keys:'↑',need:neighbour('ArrowUp','前のカードがありません'),after:goNeighbour('ArrowUp')},
+ {id:'go-next',group:'移動',label:'後工程・次の並列カードへ移動',keys:'↓',need:neighbour('ArrowDown','次のカードがありません'),after:goNeighbour('ArrowDown')},
+ {id:'open',group:'移動',label:'プロジェクトを開く…',verbs:['開く','プロジェクト','open'],step:'open'},
+ {id:'tab-tickets',group:'移動',label:'チケットを開く',words:'ボード 画面 board',after:()=>{setTab('tickets');focusSelectedCard();}},
+ {id:'tab-schedule',group:'移動',label:'スケジュールを開く',words:'ガント 画面 schedule',after:()=>setTab('schedule')},
+ {id:'tab-today',group:'移動',label:'今日を開く',words:'画面 today upcoming これから',after:()=>setTab('today')},
+ {id:'tab-momentum',group:'移動',label:'達成の推移を開く',words:'画面 momentum',after:()=>setTab('momentum')},
+ {id:'arrange',group:'表示',label:'自動整列',keys:'O',words:'arrange 並べる',after:()=>{if(activeTab!=='tickets')setTab('tickets');arrange();focusSelectedCard();}},
+ {id:'fit',group:'表示',label:'全体表示',keys:'P',words:'fit',after:()=>{if(!['tickets','schedule'].includes(activeTab))setTab('tickets');fitBoard();focusSelectedCard();}},
+ {id:'focus',group:'表示',label:'焦点を当てる…',verbs:['焦点','focus'],step:'focus'},
+ ...[['day','日'],['week','週'],['month','月']].map(([key,name])=>({id:'scale-'+key,group:'表示',label:'スケジュールを'+name+'単位にする',words:'スケール',after:()=>{setTab('schedule');setGanttScale(key);}})),
+ {id:'sidebar',group:'表示',label:'サイドバーを開閉',words:'sidebar',need:()=>mobileScreen.matches?'PC画面で使えます':'',after:()=>setPanelOpen('sidebar',!panelState.sidebar)},
+ {id:'panel',group:'表示',label:'詳細欄を開閉',words:'panel',need:()=>mobileScreen.matches?'PC画面で使えます':'',after:()=>setPanelOpen('details',!panelState.details)},
+ {id:'undo',group:'その他',label:'元に戻す',keys:'Ctrl+Z',words:'undo',need:()=>undoStack.length?'':'戻す操作がありません',after:()=>undo()},
+ {id:'redo',group:'その他',label:'やり直す',keys:'Ctrl+Y',words:'redo',need:()=>redoStack.length?'':'やり直す操作がありません',after:()=>redo()},
+ {id:'help',group:'その他',label:'操作ガイド',words:'help ヘルプ',after:()=>$('help-dialog').showModal()}
+];
+const commandById=new Map(commands.map(c=>[c.id,c]));
+const commandShortcuts={state:'status',new:'ct',successor:'next',previous:'before',next:'after',
+ 'tab-tickets':'go board','tab-schedule':'go schedule','tab-today':'go today','tab-momentum':'go momentum',
+ 'unlink-all':'unlink all',title:'rename',assignee:'assign'};
+const shortCommand=command=>commandShortcuts[command.id]||command.id;
+const commandIcons={done:'check',due:'calendar',start:'calendar',new:'plus',child:'plus',successor:'plus',open:'folder',connect:'link','tab-today':'calendar','tab-schedule':'calendar'};
+function commandRow(command,label){
+ const reason=command.need?.()||'';
+ return {...command,label:label||command.label,group:undefined,meta:reason,disabled:!!reason,shortcut:shortCommand(command),icon:commandIcons[command.id]};
+}
+// The first choices follow the state of the selected card.
+function suggestedCommands(){
+ const list=targetCards(),t=list[0],rows=[],add=(id,label)=>{const row=commandRow(commandById.get(id),label);if(!row.disabled&&!rows.some(x=>x.id===id))rows.push(row);};
+ const toState=(label,state)=>rows.push({id:'to-'+state,label,run:()=>setCardState(targetCards(),state)});
+ if(list.length>1){['state','done','due','start','assignee','move','connect','bulk','group','duplicate','delete'].forEach(id=>add(id));return rows;}
+ const ready=readiness(t),hint=untieHint(t);
+ if(isMemo(t))toState('作業カードにする（未着手）','未着手');
+ else if(!activeTask(t))toState('未完了に戻す（進行中）','進行中');
+ else if(t.state==='保留')toState('再開する（進行中）','進行中');
+ else if(!ready.ready){const wait=boardLinks(t.id,'previous').find(activeTask);if(wait)rows.push({id:'go-wait',label:'待っている前工程へ移動',meta:wait.title,after:()=>jumpToCard(wait.id)});}
+ else{if(t.state==='未着手')toState('着手する（進行中）','進行中');add('done');const row=rows.at(-1);if(hint)row.meta='ほどくと'+hint.count+'枚';}
+ if(activeTask(t))add('due',validDate(t.due)?(remaining(t)<0?'期日を決め直す…':'期日を変更…'):'期日を決める…');
+ ['state','title','child','successor','connect','body','go-child','go-parent'].forEach(id=>add(id));
+ return rows.slice(0,9);
+}
+// Completes the last word: condition names first, then their values.
+function completions(query){
+ const last=query.match(/(?:^|\s)(-?)([^\s:："]*)(?:([:：])"?([^\s"]*))?$/);if(!last)return [];
+ const head=query.slice(0,query.length-last[0].trimStart().length),quote=v=>/\s/.test(v)?'"'+v+'"':v,out=[];
+ if(last[3]){
+  const key=conditionKey(last[2]);if(!key)return [];
+  const typed=last[4];return conditions[key].values().filter(v=>foldText(v).startsWith(foldText(typed))&&foldText(v)!==foldText(typed)).slice(0,8).map(v=>({label:key+':'+v,fill:head+last[1]+key+':'+quote(v)+' '}));
+ }
+ const word=foldText(last[2]);if(!word)return [];
+ for(const key of Object.keys(conditions))if(foldText(key).startsWith(word)||conditions[key].alias.some(a=>a.startsWith(word)))out.push({label:key+':',fill:head+last[1]+key+':'});
+ for(const key of ['状態','プロジェクト','担当'])for(const v of conditions[key].values())if(v!=='なし'&&foldText(v).startsWith(word))out.push({label:key+':'+v,fill:head+last[1]+key+':'+quote(v)+' '});
+ return out.slice(0,4);
+}
+function matchCommands(q){
+ const words=foldText(q).split(/\s+/).filter(Boolean);
+ return commands.filter(c=>{const text=foldText([c.label,c.group,c.words,shortCommand(c),...(c.verbs||[])].join(' '));return words.every(w=>text.includes(w));});
+}
+// Keep recognized commands with invalid arguments in the command results.
+function directItems(query){
+ const text=foldText(query).trim(),exact=commands.find(c=>shortCommand(c)===text);
+ if(exact)return {items:[commandRow(exact)]};
+ const m=query.match(/^(\S+)\s+(.+)$/);if(!m)return null;
+ const verb=foldText(m[1]),rest=m[2].trim();
+ if(['ct','新規','作成','new','child','子カード','next','後工程を追加'].includes(verb)){
+  const relation=['child','子カード'].includes(verb)?'child':['next','後工程を追加'].includes(verb)?'next':null;
+  const command=commandById.get(relation==='next'?'successor':relation||'new');
+  const reason=command.need?.();
+  return reason?{error:reason}:createPreview(rest,relation,shortCommand(command));
+ }
+ const command=commands.find(c=>c.verbs?.some(v=>foldText(v)===verb));
+ if(!command)return null;
+ const reason=command.need?.();if(reason)return {error:reason};
+ const items=steps[command.step].items(rest).slice(0,6).map(item=>({...item,
+  command:command.id,shortcut:shortCommand(command),icon:commandIcons[command.id],
+  meta:item.meta||(command.group==='移動'||command.group==='表示'?'':targetName(targetCards())),
+  label:command.label.replace('…','')+'：'+item.label}));
+ return items.length?{items}:{error:steps[command.step].hint};
+}
+function createPreview(query,relation,shortcut){
+ const dates={};let problem='';
+ const title=query.replace(/(?:^|\s)[@＠~～][^\s]+(?=\s|$)/g,token=>{
+  const value=token.trim(),key=/^[@＠]/.test(value)?'start':'due',iso=parseDay(value.slice(1));
+  if(Object.hasOwn(dates,key)||iso===null)problem='日付を確認してください（例：@12/24 ~12/26）。';
+  dates[key]=iso;return ' ';
+ }).trim();
+ if(problem)return {error:problem};
+ if(!title)return {error:'カード名を入力してください。'};
+ const result=createItems(title,dates,relation,shortcut);
+ return result.length?{items:result}:{error:'開始予定日・期日とカード名を確認してください。'};
+}
+function createItems(query,dates={},relation=null,shortcut='ct'){
+ const parsed=parseQuery(query),title=parsed.plain.trim();if(!title||parsed.problem)return [];
+ const {out,notes}=cardAttributes(parsed.filters);
+ Object.assign(out,dates);
+ if(out.start&&out.due&&out.start>out.due)return [];
+ const anchor=relation?targetCards()[0]:null;
+ const place=anchor?.project||out.project||(project==='all'?realProjects()[0]?.[0]:project);
+ const dateNotes=Object.entries(dates).map(([key,date])=>(key==='start'?'開始 ':'期日 ')+(date?dayText(date):'なし'));
+ return [{id:'create',command:relation==='next'?'successor':relation||'new',icon:'plus',shortcut,
+  label:'「'+title+'」'+(relation==='child'?'を子カードにする':relation==='next'?'を後工程にする':'を新しいカードにする'),
+  meta:[projectNames[place],anchor?.title,...notes,...dateNotes].filter(Boolean).join(' · '),
+  create:true,run:()=>{bar.created=createCard(title,out,relation);}}];
+}
+const cardItem=({t,snippet})=>({card:t.id,label:t.title,meta:[projectNames[t.project],t.state,activeTask(t)&&validDate(t.due)?dueLabel(t):''].filter(Boolean).join(' · '),snippet:snippet?searchSnippet(t,snippet):'',after:()=>jumpToCard(t.id)});
+function barSections(query){
+ if(bar.step){const items=steps[bar.step].items(query);return {sections:[['',items]],status:items.length?'':'候補がありません'};}
+ if(/^[>＞]/.test(query)){
+  const q=query.slice(1).trim(),found=matchCommands(q),groups=[...new Set(found.map(c=>c.group))];
+  return {sections:groups.map(g=>[g,found.filter(c=>c.group===g).map(c=>commandRow(c))]),status:found.length+'個のコマンド'};
+ }
+ if(!query){
+  const cards=searchCards('').filter(({t})=>!bar.ids.includes(t.id)).slice(0,5),list=targetCards();
+  const {pins,history}=paletteSession(),pinned=[];
+  for(const key of pins){
+   const id=key.slice(2),isCard=key.startsWith('t:'),card=isCard?getTicket(id):null,command=isCard?null:commandById.get(id);
+   if(card)pinned.push(cardItem({t:card}));else if(command)pinned.push(commandRow(command));
+  }
+  return {sections:[...(list.length?[['',suggestedCommands()]]:[]),
+   ['ピン留め',pinned],['最近開いたカード',cards.map(cardItem)],
+   ['操作',(list.length?['new','open','tab-today']:['new','open','tab-today','tab-schedule','arrange','fit']).map(id=>commandRow(commandById.get(id))).concat({label:'すべてのコマンド',keys:'?',fill:'>'})],
+   ['コマンド履歴',history.map(text=>({label:text,fill:text,history:true}))]],status:''};
+ }
+ const direct=directItems(query);if(direct)return {sections:[['実行',direct.items||[]]],status:direct.error||'',error:!!direct.error};
+ const parsed=parseQuery(query),hits=searchCards(parsed),titled=hits.filter(h=>h.titled||parsed.filters.length),rest=hits.filter(h=>!titled.includes(h));
+ const cmds=parsed.filters.length?[]:matchCommands(query).slice(0,6).map(c=>commandRow(c)),projects=parsed.filters.length?[]:realProjects().filter(([,name])=>textMatch(name,query)).slice(0,4).map(([id,name])=>({label:name,meta:'プロジェクトを開く',after:()=>setProject(id)}));
+ const room=Math.max(0,50-titled.length);
+ return {sections:[['入力補完',completions(query)],['カード',titled.slice(0,50).map(cardItem)],['プロジェクト',projects],['コマンド',cmds],[titled.length?'内容などに一致':'カード',rest.slice(0,room).map(cardItem)],['',createItems(query)]],status:parsed.problem||(hits.length?hits.length+'件のカード'+(hits.length>50?'（上位50件を表示）':''):'一致するカードはありません'),error:!!parsed.problem};
+}
+function renderBar(){
+ const {sections,status,error}=barSections($('search-input').value.trimStart().replace(/\s+$/,m=>m?' ':'').replace(/^ $/,'')),out=[];barItems=[];
+ const list=targetCards();
+ if(list.length){
+  const selected=list.length===1?[list[0].title,projectNames[list[0].project],list[0].state].filter(Boolean).join(' · '):
+   list.length+'件を選択中';
+  out.push('<div id="command-target" class="search-label" role="presentation">'+escapeHTML(selected)+'</div>');
+ }
+ for(const [name,items] of sections){
+  if(!items.length)continue;if(name)out.push('<div class="search-label" role="presentation">'+escapeHTML(name)+'</div>');
+  for(const item of items){const i=barItems.push(item)-1;out.push(`<div role="option" id="search-hit-${i}" data-hit="${i}"${item.disabled?' aria-disabled="true"':''}${item.create?' class="search-create"':''}><span class="search-title">${item.icon?'<svg class="icon" aria-hidden="true"><use href="#i-'+item.icon+'"/></svg>':''}${escapeHTML(item.label)}</span><span class="search-meta">${escapeHTML(item.meta||'')}${item.shortcut?' <kbd>'+escapeHTML(item.shortcut)+'</kbd>':''}${item.keys?' <kbd>'+escapeHTML(item.keys)+'</kbd>':''}</span>${item.snippet?`<span class="search-snippet">${escapeHTML(item.snippet)}</span>`:''}</div>`);}
+ }
+ $('search-results').innerHTML=out.join('');
+ const usable=i=>!i.disabled;barIndex=barItems.findIndex(i=>usable(i)&&(bar.step||!i.fill));if(barIndex<0)barIndex=barItems.findIndex(usable);
+ const step=steps[bar.step];$('command-back').hidden=!step;if(step){$('command-back').textContent='‹ '+step.title;$('command-back').title=targetName(targetCards());}
+ $('search-input').placeholder=step?step.hint:'カードを探す・操作する';setBarStatus(status,error);markBarItem();
+}
+function setBarStatus(text,error=false){$('search-status').textContent=text||(bar.step&&bar.ids.length?targetName(targetCards()):'');$('search-status').toggleAttribute('data-error',!!error);}
+function markBarItem(){
+ for(const el of $('search-results').querySelectorAll('[data-hit]')){const on=Number(el.dataset.hit)===barIndex;el.setAttribute('aria-selected',String(on));if(on)el.scrollIntoView({block:'nearest'});}
+ if(barIndex>=0)$('search-input').setAttribute('aria-activedescendant','search-hit-'+barIndex);else $('search-input').removeAttribute('aria-activedescendant');
+ const key=pinKey(barItems[barIndex]),button=$('command-pin');
+ button.hidden=!key||!!bar.step;
+ button.textContent=paletteSession().pins.has(key)?'ピンを外す':'ピン留め';
+}
+function pinKey(item){
+ const command=item?.command??item?.id;
+ return item?.card?'t:'+item.card:commandById.has(command)?'c:'+command:null;
+}
+function toggleBarPin(){
+ const key=pinKey(barItems[barIndex]);if(!key||bar.step)return;
+ const pins=paletteSession().pins;
+ if(!pins.delete(key)){if(pins.size>=12)pins.delete(pins.values().next().value);pins.add(key);}
+ markBarItem();$('search-input').focus();
+}
+function moveBarItem(delta){if(!barItems.some(i=>!i.disabled))return;do barIndex=(barIndex+delta+barItems.length)%barItems.length;while(barItems[barIndex].disabled);markBarItem();}
+function enterStep(step){bar.stack.push({step:bar.step,query:$('search-input').value});bar.step=step;$('search-input').value=steps[step].initial?.()||'';renderBar();$('search-input').focus();$('search-input').select();}
+function leaveStep(){const back=bar.stack.pop();if(!back){$('search-dialog').close();return;}bar.step=back.step;$('search-input').value=back.query;renderBar();$('search-input').focus();}
+function openCommandBar({ids,step=null,query=''}={}){
+ if(!Workspace.handle||$('search-button').closest('[inert]')||document.querySelector('dialog[open]'))return;
+ const focused=document.activeElement,from=focused?.dataset;leaveInlineTitle();closeContext();
+ // On Today the focused row is the target. A board selection from another view is not used there, because it is not visible.
+ const row=from?.kdState||from?.kdDone||from?.kdOpen||(activeTab==='schedule'&&focused?.closest('#gantt-chart')?from?.ticket:null);
+ const boardSelection=['tickets','schedule'].includes(activeTab)?[...selected]:[];
+ bar={ids:(ids||(row&&!boardSelection.includes(row)?[row]:boardSelection)).filter(id=>getTicket(id)),step,stack:[],created:null};
+ $('search-input').value=query||steps[step]?.initial?.()||'';renderBar();$('search-dialog').showModal();$('search-input').focus();
+}
+function runBarItem(index){
+ const item=barItems[index];if(!item||item.disabled)return;
+ if(item.fill){$('search-input').value=item.fill;renderBar();$('search-input').focus();return;}
+ if(item.step){enterStep(item.step);return;}
+ if(folderNeeded())return;
+ try{item.run?.();}catch(error){setBarStatus(error.message,true);return;}
+ if(item.command||commandById.has(item.id)||bar.step&&bar.stack.length){
+  const session=paletteSession(),input=$('search-input').value.trim(),stepCommand=commandById.get(bar.step);
+  const query=stepCommand&&input?shortCommand(stepCommand)+' '+input:bar.stack[0]?.query||input||item.shortcut;
+  if(query)session.history=[query,...session.history.filter(text=>text!==query)].slice(0,8);
+ }
+ $('search-dialog').close();
+ if(item.after){item.after();return;}
+ if(activeTab==='tickets'){focusSelectedCard();return;}
+ if(activeTab==='today'){const id=CSS.escape(bar.created||bar.ids[0]||''),panel=$('panel-today');(panel.querySelector('[data-kd-state="'+id+'"]')||panel.querySelector('[data-kd-open]'))?.focus({preventScroll:true});}
+}
+$('search-button').onclick=()=>openCommandBar();$('search-close').onclick=()=>$('search-dialog').close();$('search-input').oninput=renderBar;$('command-back').onclick=leaveStep;$('command-pin').onclick=toggleBarPin;
+$('search-results').onclick=e=>{const hit=e.target.closest('[data-hit]');if(hit){barIndex=Number(hit.dataset.hit);runBarItem(barIndex);}};
+$('search-dialog').addEventListener('click',e=>{if(e.target===$('search-dialog'))$('search-dialog').close();});
+$('search-dialog').addEventListener('cancel',e=>{if(bar.stack.length){e.preventDefault();leaveStep();}});
+$('search-input').addEventListener('keydown',e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.key==='Escape'){
+  e.preventDefault();
+  if(bar.stack.length)leaveStep();else $('search-dialog').close();
+ }else if(e.altKey&&e.key.toLowerCase()==='p'){e.preventDefault();toggleBarPin();}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();moveBarItem(e.key==='ArrowDown'?1:-1);}
+ else if(e.key==='Enter'){e.preventDefault();runBarItem(barIndex);}
+ else if(e.key==='Tab'&&!e.shiftKey){const i=barItems.findIndex(item=>item.fill&&!item.history&&item.fill!=='>');if(!bar.step&&i>=0){e.preventDefault();runBarItem(i);}}
+ else if(e.key==='Backspace'&&!e.target.value&&bar.stack.length){e.preventDefault();leaveStep();}
+});
+// Retain native Tab order; arrows move within the visible card controls.
+for(const [panel,controls] of [['panel-today','[data-kd-open], [data-kd-done], [data-kd-state]'],
+ ['panel-schedule','.gantt-label, .gantt-bar']]){
+ $(panel).addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(event.key)||!event.target.matches(controls))return;
+  const selector=panel==='panel-schedule'?(event.target.matches('.gantt-bar')?'.gantt-bar':'.gantt-label'):'[data-kd-open]';
+  const list=[...$(panel).querySelectorAll(selector)].filter(el=>el.getClientRects().length&&!el.disabled&&!el.closest('details:not([open])'));
+  const card=event.target.dataset.kdOpen||event.target.dataset.kdDone||event.target.dataset.kdState;
+  const reference=list.includes(event.target)?event.target:card?list.find(el=>el.dataset.kdOpen===card):null;
+  const index=list.indexOf(reference);
+  const next=event.key==='Home'?list[0]:event.key==='End'?list.at(-1):list[index+(event.key==='ArrowUp'?-1:1)];
+  event.preventDefault();next?.focus();
+ });
+}
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.keyCode===229||e.altKey)return;const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
+ if(ctrl?e.shiftKey||!['k','f'].includes(key):!['/','?'].includes(key)||e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+ if(!Workspace.handle||document.querySelector('dialog[open]'))return;
+ e.preventDefault();openCommandBar({query:key==='?'?'>':''});
+});
 $('new-button').onclick=()=>newTicket();$('arrange-button').onclick=arrange;$('fit-button').onclick=fitBoard;$('zoom-in').onclick=()=>zoomCenter(1.15);$('zoom-out').onclick=()=>zoomCenter(1/1.15);$('undo-button').onclick=undo;$('redo-button').onclick=redo;$('status-undo').onclick=undo;
 $('add-project').onclick=projectDialog;$('new-memo').onclick=()=>newMemo();
 $('focus-color').onchange=event=>{focusColor=event.target.value;setFocus(focusMode);};
@@ -2162,7 +2835,13 @@ $('texture-toggle').onchange=e=>$('gantt-scroll').classList.toggle('texture',e.t
 $('help-button').onclick=()=>$('help-dialog').showModal();$('close-help').onclick=()=>$('help-dialog').close();
 $('edit-cancel').onclick=()=>$('edit-dialog').close();$('edit-form').onsubmit=async e=>{e.preventDefault();const buttons=[...$('edit-form').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await dialogAction();$('edit-dialog').close();}catch(error){$('edit-error').textContent=error.message;}finally{buttons.forEach(b=>b.disabled=false);}};
 document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tooltip]');if(el)showTooltip(el,e.clientX,e.clientY);});document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tooltip]'))hideTooltip();});document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tooltip]');if(el){const r=el.getBoundingClientRect();showTooltip(el,r.left,r.bottom);}});document.addEventListener('focusout',hideTooltip);$('gantt-scroll').addEventListener('scroll',hideTooltip);
-let lastCanvasWidth=innerWidth;window.addEventListener('resize',()=>{mobileViewport();if(mobileScreen.matches){if(innerWidth!==lastCanvasWidth&&!inlineTitle&&!$('details-dialog').open&&activeTab==='tickets')frameBoard();}else if(activeTab==='tickets')fitBoard();lastCanvasWidth=innerWidth;});
+// Resizing the window keeps the same cards in the middle at the same zoom.
+function keepBoardCentre(){
+ const c=$('canvas-scroll');if(!c.clientWidth)return;
+ if(canvasSize&&!gesture){pan.x+=(c.clientWidth-canvasSize.w)/2;pan.y+=(c.clientHeight-canvasSize.h)/2;}
+ applyZoom();
+}
+let lastCanvasWidth=innerWidth;window.addEventListener('resize',()=>{mobileViewport();if(mobileScreen.matches){if(innerWidth!==lastCanvasWidth&&!inlineTitle&&!$('details-dialog').open&&activeTab==='tickets')frameBoard();}else if(activeTab==='tickets')keepBoardCentre();lastCanvasWidth=innerWidth;});
 let lastDay=todayISO();window.addEventListener('focus',()=>{if(lastDay!==todayISO()){lastDay=todayISO();renderAll();}});
 // Folder persistence uses native directory handles; no server or external requests.
 const Workspace={
@@ -2255,7 +2934,7 @@ const Workspace={
   restore(loaded.document);selected.clear();selectedId=null;undoStack=[];redoStack=[];pendingLink=null;this.saved=boardSnapshot();
   if(clearRecovery)try{localStorage.removeItem(this.recoveryKey(this.id));}catch(error){/* A stale copy is ignored on the next open. */}
   try{await handleStore('put',handle);}catch(error){/* Folder can be selected explicitly next time. */}
-  renderAll();frameBoard();this.render();updateStatus('ワークスペースを開きました：'+handle.name);
+  renderAll();openBoardView();this.render();updateStatus('ワークスペースを開きました：'+handle.name);
  },
  async create(handle){
   const data=normalizeWorkspaceDocument(readSnapshot(boardSnapshot()));validateDocument(data);
@@ -2468,6 +3147,9 @@ $('gate-open').onclick=()=>Workspace.pick();$('gate-reconnect').onclick=()=>Work
 // Browser-only drafts from before folder-first mode become that folder's recovery copy; folder-less drafts stay unloaded.
 /* Experimental Drive workspace. No browser document/token persistence. */
 'use strict';
+const driveTransientStatus=status=>[408,429,500,502,503,504].includes(status);
+const driveBackoff=attempt=>Math.min(60000,1500*2**attempt+Math.floor(Math.random()*1000));
+const temporaryDriveError=message=>Object.assign(Error(message),{transient:true});
 class KnotDriveStore {
  constructor(token, folder=null){this.token=token;this.folder=folder;this.pending=null;this.assets=new Map();this.confirmedAssets=new Set();}
  static id(value){if(typeof value!=='string'||!/^[-\w]{1,200}$/.test(value))throw Error('Invalid Drive identifier.');return value;}
@@ -2479,12 +3161,24 @@ class KnotDriveStore {
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
    try{
     const response=await fetch('https://www.googleapis.com/'+path,{method,body,headers:{Authorization:'Bearer '+access,...headers},cache:'no-store',signal:controller.signal});
-    if(!response.ok){const error=Error(response.status===401?'Google session expired. Reconnect before saving.':response.status===403?'Drive denied the request. Check access and storage capacity.':'Drive request failed ('+response.status+'). Your unconfirmed input is still on this page.');error.status=response.status;error.transient=[408,500,502,503,504].includes(response.status);throw error;}
+    if(!response.ok){
+     const status=response.status;
+     let rateLimited=false;
+     if(status===403){
+      const details=await response.json().catch(()=>null);
+      rateLimited=details?.error?.errors?.some(({reason})=>['rateLimitExceeded','userRateLimitExceeded'].includes(reason));
+     }
+     const retryAfter=response.headers.get('Retry-After');
+     const delay=retryAfter&&(/^\d+$/.test(retryAfter)?Number(retryAfter)*1000:Date.parse(retryAfter)-Date.now());
+     const message=status===401?'Google session expired. Reconnect before saving.':
+      status===403&&!rateLimited?'Drive denied the request. Check access and storage capacity.':'Drive request failed ('+status+').';
+     throw Object.assign(Error(message),{status,transient:driveTransientStatus(status)||rateLimited,retryAfter:Math.max(0,delay||0)});
+    }
     const bytes=await response.arrayBuffer();if(bytes.byteLength>128*1024*1024)throw Error('Drive response exceeds the workspace limit.');
     return bytes;
    }catch(error){
-    if(controller.signal.aborted)throw Object.assign(Error('Drive did not respond within 30 seconds. Your unconfirmed input is still on this page. Retry the connection.'),{transient:true});
-    if(error instanceof TypeError)throw Object.assign(Error('Drive could not be reached. Your unconfirmed input is still on this page. Retry the connection.'),{transient:true});
+    if(controller.signal.aborted)throw temporaryDriveError('Drive did not respond within 30 seconds.');
+    if(error instanceof TypeError)throw temporaryDriveError('Drive could not be reached.');
     throw error;
    }finally{clearTimeout(timer);}
   };
@@ -3737,7 +4431,7 @@ function installKnotDrive(){
   let response;try{response=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Knot-Request':'1','X-Knot-Sync-Protocol':'3'},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});}catch{throw Object.assign(Error('Sign-in service could not be reached.'),{transient:true});}
   const raw=await response.text();if(raw.length>32768)throw Error('Sign-in service returned an invalid response.');
   let data;try{data=JSON.parse(raw);}catch{throw Error('Sign-in service returned an invalid response.');}
-  if(!response.ok)throw Object.assign(Error(data.error||'Sign-in service is unavailable.'),{status:response.status,transient:[408,500,502,503,504].includes(response.status)});return data;
+  if(!response.ok)throw Object.assign(Error(data.error||'Sign-in service is unavailable.'),{status:response.status,transient:driveTransientStatus(response.status)});return data;
  }
  async function resumeSession(force=false){
   if(sessionJob)return sessionJob;
@@ -3766,7 +4460,7 @@ function installKnotDrive(){
  const pickerStatus=document.createElement('p');pickerStatus.setAttribute('role','status');pickerStatus.hidden=true;
  picker.querySelector('.drive-picker-fields').prepend(pickerStatus);
  const signout=document.createElement('button');signout.id='drive-signout';signout.textContent='Sign out';signout.hidden=true;connection.querySelector('.drive-fields').append(signout);
- if(persistent){$('drive-client-field').hidden=true;connection.querySelector('small').textContent='This device stays signed in for up to 30 days. Pending edits stay on this page. Google tokens and workspace data are never stored in browser storage.';}
+ if(persistent){$('drive-client-field').hidden=true;connection.querySelector('small').textContent='This device stays signed in for up to 30 days. Enable device drafts to recover unsynced edits after closing Knot.';}
  if(persistent&&globalThis.KNOT_LAUNCH_PREVIEW===true){const help=document.createElement('a');help.href='./welcome.html#privacy';help.target='_blank';help.rel='noopener noreferrer';help.textContent='Help & privacy';help.style.cssText='display:flex;align-items:center;min-height:44px;padding:8px;color:var(--accent-ink)';connection.querySelector('.drive-fields').append(help);}
  $('drive-export').textContent='Export';$('drive-export').title='Download workspace JSON with complete saved history';
  const reviewButton=document.createElement('button');reviewButton.id='drive-review';reviewButton.textContent='Review saved versions';reviewButton.hidden=true;
@@ -3828,7 +4522,7 @@ function installKnotDrive(){
   }else status(error.message,true);
   connection.open=!authRequired&&(!conflictStore||dirty());showSidebar();
  }
- let openedProjectKey=null;
+ let openedProjectKey=null,startupTimer,startupAttempts=0,startupRetryAt=0;
  function projectKey(){return account&&store?.folder?'knot-project:'+JSON.stringify([account.permissionId,store.folder]):null;}
  const switchProject=setProject;
  setProject=function(value){
@@ -3838,12 +4532,14 @@ function installKnotDrive(){
  };
  function adopt(state){const key=projectKey();openedHeads=state.heads??[];
   conflictStore=null;unfinished=!!state.unfinished;importProgress=null;
+  const sameView=ready&&key===openedProjectKey&&activeTab==='tickets';
+  if(!sameView)rememberBoardView();
   if(key!==openedProjectKey||!ready){
    project='all';focusColor='';expandedProjectGroups.clear();
    if(key){try{const view=history.state?.knotProject;if(view?.key===key)project=view.value;}catch{}}
    openedProjectKey=key;
   }
-  editor.hidePasteNotice();refreshEpoch++;pollFailures=0;recoverRead=false;reviewQueuedBase=false;restore(state.document||empty());const member=projectGroupFor(project);if(member)expandedProjectGroups.add(member.id);base=state.id;saved=current=boardSnapshot();ready=true;failed=false;authRequired=false;Workspace.handle=Object.freeze({kind:'shared',id:store.folder,name:store.name});undoStack=[];redoStack=[];Workspace.phase='saved';connection.open=false;picker.open=false;renderAll();frameBoard();status(unfinished?'Drive has attachments from an unfinished save. If you were importing, select the same export again to reuse verified files.':'Saved workspace loaded from Drive.');if($('projects-dialog').open)$('projects-dialog').close();if(account&&store)void integration.activate({account,store});}
+  editor.hidePasteNotice();refreshEpoch++;pollFailures=0;recoverRead=false;reviewQueuedBase=false;restore(state.document||empty());const member=projectGroupFor(project);if(member)expandedProjectGroups.add(member.id);base=state.id;saved=current=boardSnapshot();ready=true;failed=false;authRequired=false;Workspace.handle=Object.freeze({kind:'shared',id:store.folder,name:store.name,account:account.permissionId});undoStack=[];redoStack=[];Workspace.phase='saved';connection.open=false;picker.open=false;renderAll();if(!sameView||!boardTickets().length)openBoardView();status(unfinished?'Drive has attachments from an unfinished save. If you were importing, select the same export again to reuse verified files.':'Saved workspace loaded from Drive.');if($('projects-dialog').open)$('projects-dialog').close();if(account&&store)void integration.activate({account,store});}
  function scheduleRefresh(delay=5000){
   if(integration){integration.schedule(delay);return;}
   clearTimeout(poll);
@@ -3976,9 +4672,26 @@ function installKnotDrive(){
   else{if(preferred)status('Your last workspace is unavailable. Choose an accessible workspace.');picker.open=true;showSidebar();}
  }
  async function restoreSession(){
-  if(connecting)return;connecting=true;Workspace.render();
-  try{const data=await resumeSession();await loadConnection(data);}catch(error){if(error.status===401&&!ready&&!account){authRequired=false;failed=false;status('Connect Google Drive once to remember this device.');}else stop(error);}
-  finally{connecting=false;Workspace.render();}
+  if(connecting||startupRetryAt&&!navigator.onLine)return;
+  if(startupRetryAt>Date.now()){scheduleStartupRetry();return;}
+  connecting=true;Workspace.render();
+  clearTimeout(startupTimer);
+  try{
+   const data=await resumeSession();await loadConnection(data);
+   startupAttempts=startupRetryAt=0;
+  }catch(error){
+   if(error.status===401&&!ready&&!account){authRequired=false;failed=false;status('Connect Google Drive once to remember this device.');}
+   else if(!ready&&error.transient&&startupAttempts<5){
+    startupRetryAt=Date.now()+Math.max(driveBackoff(startupAttempts++),error.retryAfter||0);
+    status('Drive is unavailable. Knot will retry when connected.',true);scheduleStartupRetry();
+   }else{startupRetryAt=0;stop(error);}
+  }finally{connecting=false;Workspace.render();}
+ }
+ function scheduleStartupRetry(){
+  clearTimeout(startupTimer);
+  if(!ready&&startupRetryAt&&navigator.onLine){
+   startupTimer=setTimeout(restoreSession,Math.min(2147483647,Math.max(0,startupRetryAt-Date.now())));
+  }
  }
  const action=fn=>async()=>{try{await fn();}catch(error){stop(error);}finally{Workspace.render();}};
  $('drive-connect').onclick=action(async()=>{if(cancelSignIn){cancelSignIn();return;}if(connecting)return;connecting=true;Workspace.render();try{await connect();}finally{connecting=false;}});
@@ -4002,7 +4715,7 @@ function installKnotDrive(){
    finally{connecting=false;}
    return;
   }
-  if(persistent&&!ready){await restoreSession();return;}
+  if(persistent&&!ready){startupAttempts=startupRetryAt=0;await restoreSession();return;}
   if(!store)throw Error('Connect first.');
   refreshEpoch++;pollFailures=0;recoverRead=false;failed=false;
   if(interruptedSave!==null||dirty())await Workspace.flush(interruptedSave!==null);
@@ -4199,11 +4912,12 @@ function installKnotDrive(){
  });
  integration=KnotIntegration.mount({
   get:()=>({store,account,ready,base,current,heads:openedHeads}),
+  reconnectRequired:()=>{authRequired=true;},
   captured:snapshot=>{current=snapshot;},
   restoreCurrent:()=>{restore(readSnapshot(current));undoStack=[];redoStack=[];renderAll();},
   adopt,empty,
   approvalReceipt:(count,name)=>shukiHandoff.showReceipt(count,name,store.name),
-  editing:()=>!!(gesture||pinch||inlineTitle||document.activeElement?.closest('.work-row input,.work-row textarea,.work-row select')),
+  editing:()=>!!(gesture||pinch||ganttDrag||inlineTitle||document.activeElement?.closest('.work-row input,.work-row textarea,.work-row select')),
   download:async document=>{
    const source=store, originalBase=base, name='knot-unconfirmed-input.json';
    if(!source)return;
@@ -4223,7 +4937,7 @@ function installKnotDrive(){
    commit(captured,'SHUKI approval queued');
   }
  });
- window.addEventListener('offline',()=>{integration.render();return;
+ window.addEventListener('offline',()=>{clearTimeout(startupTimer);integration.render();return;
   if(!ready||job||(failed&&!recoverRead))return;
   if(persistent){stop(Error('Offline.'),true);return;}
   if(failed)return;
@@ -4231,7 +4945,7 @@ function installKnotDrive(){
   stop(Error('Disconnected. Editing is paused; unconfirmed input remains on this page.'));
   if(resume){recoverRead=true;status('Offline. Checking the saved workspace when the connection returns.',true);}
  });
- window.addEventListener('online',()=>integration.online());
+ window.addEventListener('online',()=>{integration.online();scheduleStartupRetry();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(poll);else scheduleRefresh(0);});
  window.addEventListener('beforeunload',e=>integration.beforeUnload(e));
 }
@@ -4959,7 +5673,7 @@ const KnotIntegration = (() => {
   }
   if (reply.status===404) return false;
   if (!reply.ok) throw Object.assign(Error('Could not verify the workspace sync policy.'),
-   {status:reply.status,transient:[408,500,502,503,504].includes(reply.status)});
+   {status:reply.status,transient:driveTransientStatus(reply.status)});
   const result=await reply.json();
   return result.workspace===folder && result.writes===true;
  }
@@ -5381,12 +6095,13 @@ const KnotIntegration = (() => {
  function mount(ui) {
   const db = journal();
   let scope, enabled = false, plan, timer, generation = 0, active, onlineNote = '', deferredMerge, savingPreference=false;
-  let checkingHistory=false;
+  let checkingHistory=false,retryAt=0,retryCount=0,deviceFault=null,permissionCheck;
   let pending = Promise.resolve(), tail, queue = new Map(), changed = false, durable = false, fault = null, approving;
   const pageId = crypto.randomUUID();
   const shownApprovals = new Set();
   const durableApprovals = globalThis.KNOT_DURABLE_APPROVALS===true;
   const labels = {synced:'Synced',syncing:'Syncing',local:'Saved on this device',review:'Needs review',error:'Sync error'};
+  const unsaved = 'Unsaved on this device';
   const preference = 'device-preference';
   const statusNode = $('workspace-state');
   const announcement = document.createElement('div');
@@ -5481,24 +6196,27 @@ const KnotIntegration = (() => {
     return;
    }
    const review = !!plan && ['review','review-ancestry'].includes(plan.status);
-   const kind = fault?'error':active||checkingHistory?'syncing':review?'review':changed?(durable?'local':navigator.onLine?'syncing':'error'):
-    (plan?.status==='ready'||(!plan&&state.heads.length>1))?'syncing':'synced';
+   const kind = (fault&&!retryAt)||deviceFault?'error':active?'syncing':review?'review':
+    changed?(durable?'local':retryAt||!navigator.onLine?'unsaved':'syncing'):
+    retryAt||!navigator.onLine?'waiting':checkingHistory||plan?.status==='ready'||(!plan&&state.heads.length>1)?'syncing':'synced';
    statusNode.dataset.syncState = kind;
-   statusNode.textContent = labels[kind];
-   if (!canWrite()) statusNode.textContent = defaultWriter ? (fault ? 'Sync error' : 'Checking sync?') : hosted ? 'New writer paused' : 'Read-only test build';
+   statusNode.textContent = labels[kind]??(kind==='unsaved'?unsaved:navigator.onLine?'Waiting to sync':'Offline');
+   if (!canWrite()&&!defaultWriter) statusNode.textContent = hosted?'New writer paused':'Read-only test build';
    statusNode.setAttribute('role','status');
    reviewButton.hidden = !review;
    if (!savingPreference) setting.checked=enabled;
    setting.disabled=savingPreference;setting.dataset.saved=String(enabled);
    prefs.hidden = !canWrite();
    if ($('drive-retry')) {
-    $('drive-retry').hidden = !fault;
-    $('drive-retry').disabled = !!active || !navigator.onLine;
+    $('drive-retry').hidden = (!fault&&!deviceFault)||!$('drive-connect').hidden;
+    $('drive-retry').disabled = !!active || !navigator.onLine || !!retryAt;
    }
    const message = $('drive-status');
-   const hint=changed&&!durable&&!navigator.onLine?'These edits are only in the open page.':onlineNote;
-   message.hidden = !(fault || hint);
-   message.textContent = fault ?? hint;
+   const hint=changed&&!enabled?'Changes are only in this tab until Drive confirms them. Enable device drafts to keep them after closing.':onlineNote;
+   const retryHint=retryAt?' Knot will retry automatically when connected.':'';
+   const retained=fault&&changed&&durable?' Unsynced changes are saved on this device.':'';
+   message.textContent = [deviceFault,fault?fault+retained+retryHint:'',hint].filter(Boolean).join(' ');
+   message.hidden = !message.textContent;
    $('drive-draft').hidden = !changed;
    $('drive-draft').onclick = () => ui.download(readSnapshot(ui.get().current));
    markCards();
@@ -5529,17 +6247,18 @@ const KnotIntegration = (() => {
       entry.persistent=true;
      }
      if (changed) durable=true;
+     deviceFault=null;
     }
     if (scope===start) enabled=requested;
    } catch {
-    fault='Draft storage is unavailable. Keep this page open to protect unsynced changes.';
+    deviceFault='Draft storage is unavailable. Keep this page open to protect unsynced changes.';
    } finally {
     savingPreference=false;render();
    }
   };
   function reset() {
    approvedFolder=null;ui.choices=null;announcement.hidden=true;
-   clearTimeout(timer);scope=null;enabled=false;checkingHistory=false;plan=null;tail=null;fault=null;onlineNote='';deferredMerge=null;
+   clearTimeout(timer);scope=null;enabled=false;checkingHistory=false;plan=null;tail=null;fault=deviceFault=permissionCheck=null;retryAt=retryCount=0;onlineNote='';deferredMerge=null;
    queue=new Map();changed=false;durable=false;pending=Promise.resolve();generation++;
    if (dialog.open) dialog.close();
   }
@@ -5547,27 +6266,34 @@ const KnotIntegration = (() => {
    const binding = {account:state.account.permissionId,workspace:state.store.folder};
    if (scope && scope.account===binding.account && scope.workspace===binding.workspace) {if (!deferSync) schedule(0);return;}
    reset();scope=binding;checkingHistory=defaultWriter;
-   if (hosted) {
-    try {
-     const allowed=await permission(binding.workspace);
-     if (scope!==binding) return;
-     if (allowed) approvedFolder=binding.workspace;
-     else if (defaultWriter) fault='Sync is paused. Reopen Knot to load the current editor.';
-    } catch(error) {
-     if (scope===binding) {fault=error.message;render();}
-     return;
-    }
-   }
+   const reading=db.list(binding);permissionCheck=reading;
    try {
-    const rows = await db.list(binding);
+    const rows = await reading;
     if (scope!==binding) return;
     enabled=rows.some(row=>row.id===preference);
     if (rows.some(row=>row.id!==preference&&row.kind!=='receipt')) {
      onlineNote='Restoring unsynced edits for this workspace.';
      changed=true;durable=true;
     }
-   } catch {onlineNote='Device draft storage is unavailable in this browser.';}
-   if (defaultWriter) Workspace.render();else render();if (!deferSync) schedule(0);
+   } catch {if(scope===binding)onlineNote='Device draft storage is unavailable in this browser.';}
+   if(scope!==binding)return;
+   permissionCheck=null;
+   if (hosted) {
+    const check=authorize(binding);
+    permissionCheck=check;
+    try {await check;}
+    catch(error) {if (scope===binding) recordFailure(error);}
+    finally {if(permissionCheck===check)permissionCheck=null;}
+   }
+   if (scope!==binding) return;
+   if (defaultWriter) Workspace.render();else render();
+   if (!deferSync) schedule(0);
+  }
+  async function authorize(binding) {
+   const allowed=await permission(binding.workspace);
+   if(scope!==binding)return;
+   if (allowed) approvedFolder=binding.workspace;
+   else if (defaultWriter) throw Error('Sync is paused. Reopen Knot to load the current editor.');
   }
   function note(captured) {
    const state = ui.get();
@@ -5583,6 +6309,7 @@ const KnotIntegration = (() => {
    changed=true;durable=false;
    const persist=enabled, approved=approving;
    pending=pending.then(async()=>{
+    if(scope!==binding)return;
     const preceding=queue.get(tail);
     if (preceding && !preceding.finished && !preceding.operation && preceding.persistent===persist && !preceding.approval && !approved) {
      const revised=delta(preceding.origin,to);
@@ -5602,7 +6329,7 @@ const KnotIntegration = (() => {
    }).then(()=>{
     if (scope===binding && generation===previousGeneration) {durable=persist;render();}
    }).catch(()=>{
-    if (scope===binding) {fault='The device could not save this draft. Keep this page open.';render();}
+    if (scope===binding) {deviceFault='The device could not save this draft. Keep this page open.';render();}
    });
    render();schedule(220);
   }
@@ -5647,7 +6374,8 @@ const KnotIntegration = (() => {
    if(attempts<3)row=await remember(row,{approvalAttempts:attempts+1});
    try{return await publishDraftOnce(store,row,attempts<3);}
    catch(error){
-    if(error.transient&&attempts<2)error.approvalRetry=1500*2**attempts;
+    error.approvalBound=true;
+    if(error.transient&&attempts<2)error.approvalRetry=driveBackoff(attempts);
     throw error;
    }
   }
@@ -5663,10 +6391,10 @@ const KnotIntegration = (() => {
     const staging = {
      operation:row.operation,approval:approvalScope,
      attachmentIds:row.attachmentIds,
-     reserveAttachments:row.approvalProof?async ids=>{
+     reserveAttachments:async ids=>{
       row=await remember(row,{attachmentIds:ids});
       if(await checksum(row.attachmentIds)!==await checksum(ids))throw Error('The reserved attachment IDs changed.');
-     }:null,
+     },
      save:async envelope=>{
       const assets = envelope.document.tickets.flatMap(card => (card.attachments??[]).map(({id,drive,sha256}) =>
        [card.id,id,drive,sha256]));
@@ -5697,7 +6425,7 @@ const KnotIntegration = (() => {
     if (!existing || await checksum(existing)!==row.seal.hash) throw Error('Draft confirmation mismatch.');
     if(row.approvalProof)await store.hydrate(existing,true);
    }
-   if (!(await store.revisions()).index.records.has(row.operation)) throw Error('Drive is still indexing this edit. Retry sync.');
+   if (!(await store.revisions()).index.records.has(row.operation)) throw temporaryDriveError('Drive is still indexing this edit.');
    store.pending=null;
    await finish(row,row.operation);
    return row.operation;
@@ -5723,6 +6451,8 @@ const KnotIntegration = (() => {
 
   async function cycle(binding, started, review) {
    const {store} = ui.get();
+   if(binding!==scope)return;
+   if(defaultWriter&&!canWrite())await authorize(binding);
    let rows = await rowsFor(binding);
    if (binding!==scope) return;
    let stagedTip;
@@ -5763,7 +6493,7 @@ const KnotIntegration = (() => {
        if (generation===started && binding===scope && !ui.editing()) ui.adopt(loaded);
        else { schedule(250);return; }
       }
-      queue.clear();tail=null;changed=false;durable=false;
+      queue.clear();tail=null;changed=false;durable=false;deviceFault=null;
      }
      onlineNote='';
      if(!changed&&history.heads.length===1&&plan===null){
@@ -5796,7 +6526,7 @@ const KnotIntegration = (() => {
      else queue.set(row.id,row);
     }
     const result=await KnotMerge.publishMerge(store.publication(),envelope);
-    if (result.status==='pending-index') throw Error('Drive is still indexing the merge. Retry sync.');
+    if (result.status==='pending-index') throw temporaryDriveError('Drive is still indexing the merge.');
     await finish(row,result.operation ?? row.id);
     if (result.status==='stale-heads') {
      if (review || previousPlan?.status==='review') notice('Drive changed during review. Review the latest versions.');
@@ -5814,37 +6544,44 @@ const KnotIntegration = (() => {
     }
     review=null;rows=await rowsFor(binding);
    }
-   throw Error('Drive is still receiving changes. Retry sync.');
+   throw temporaryDriveError('Drive is still receiving changes.');
+  }
+  function recordFailure(error) {
+   fault=error.message||'Sync failed.';
+   const delay=error.approvalBound?error.approvalRetry:error.transient&&retryCount<5?driveBackoff(retryCount++):0;
+   retryAt=delay?Date.now()+Math.max(delay,error.retryAfter||0):0;
+   if(error.status===401)ui.reconnectRequired();
   }
   function run(review) {
-   if (active || !scope || !navigator.onLine || !ui.get().ready) return active??Promise.resolve();
+   if (active || permissionCheck || !scope || !navigator.onLine || !ui.get().ready) return active??Promise.resolve();
+   if(retryAt>Date.now()){schedule(0);return Promise.resolve();}
    clearTimeout(timer);
    const binding=scope,started=generation;
-   fault=null;
    const execute=()=>cycle(binding,started,review);
    const lock='knot-drafts:'+JSON.stringify([binding.account,binding.workspace]);
    const job=navigator.locks ? navigator.locks.request(lock,execute) : execute();
-   let approvalRetry;
-   active=job.catch(error=>{
-    fault=error.message || 'Sync failed. Your edits are still available.';
-     approvalRetry=error.approvalRetry;
+   active=job.then(()=>{
+    if(binding===scope){retryCount=retryAt=0;fault=null;checkingHistory=false;}
+   },error=>{
+    if(binding===scope)recordFailure(error);
    }).finally(()=>{
     active=null;
-    if(binding===scope&&!fault)checkingHistory=false;
     if(defaultWriter)Workspace.render();else render();
-    if(approvalRetry&&binding===scope&&navigator.onLine){
-     clearTimeout(timer);timer=setTimeout(()=>run(),approvalRetry);
-    }else if(!fault)schedule(generation!==started?30:5000);
+    schedule(generation!==started||retryAt?30:5000);
    });
    render();return active;
   }
   function schedule(delay=5000) {
    clearTimeout(timer);
-   if (!scope || !navigator.onLine || document.hidden || active || fault) return;
-   timer=setTimeout(()=>run(),delay);
+   if (!scope || !navigator.onLine || (document.hidden&&!retryAt) || active || permissionCheck || (fault&&!retryAt)) return;
+   const wait=Math.max(delay,retryAt-Date.now());
+   timer=setTimeout(()=>run(),Math.min(2147483647,wait));
   }
-  function retry() {fault=null;return run();}
-  function online() {fault=null;render();schedule(0);}
+  function retry() {
+   if(retryAt>Date.now())return run();
+   retryCount=retryAt=0;fault=null;return run();
+  }
+  function online() {render();schedule(0);}
   function beforeUnload(event) {
    const uncommittedTitle=inlineTitle&&(inlineTitle.draft||inlineTitle.input.value.trim()!==inlineTitle.ticket.title);
    if ((changed&&!durable)||uncommittedTitle) {event.preventDefault();event.returnValue='';}
@@ -5984,7 +6721,8 @@ const KnotIntegration = (() => {
   renderBoard=function(){previousBoard();markCards();};
   const previousDetails=renderDetails;
   renderDetails=function(){previousDetails();markCards();};
-  $('drive-retry').onclick=retry;
+  // Before a workspace opens there is nothing to sync, so Retry restores the sign-in instead.
+  const reconnect=$('drive-retry').onclick;$('drive-retry').onclick=event=>ui.get().ready?retry():reconnect(event);
   return {activate,reset,schedule,retry,render,approve,beforeUnload,online,
    dirty:()=>changed,busy:()=>!!active,checkingHistory:()=>checkingHistory};
  }
@@ -6098,6 +6836,17 @@ const KnotDashboard=(()=>{
  "{n} recorded completions.": "達成の記録は{n}件です。",
  "Completion history is unavailable for this period.": "この期間の達成履歴は確認できません。",
  "Close": "閉じる",
+ "Complete {title}": "「{title}」を完了にする",
+ "Mark done": "完了にする",
+ "Change state": "状態を変更",
+ "Change state of {title}: {state}": "「{title}」の状態を変更（現在：{state}）",
+ "On hold ({n})": "保留中（{n}件）",
+ "Due {date}": "期限 {date}",
+ "Due": "期限",
+ "Starts": "開始",
+ "Tomorrow": "明日",
+ "Later ({n})": "それ以降（{n}件）",
+ "Nothing scheduled in the next 7 days.": "7日以内に始まる・期限が来るカードはありません。",
  "Task completed.": "タスクを完了しました。",
  "{n} tasks completed.": "{n}件のタスクを完了しました。"
 };
@@ -6113,14 +6862,25 @@ const KnotDashboard=(()=>{
  };
  const label=(start,end)=>start===end?formatted(start):formatted(start)+' – '+formatted(end);
  const q=(id)=>'#'+CSS.escape(id);
- function row(card,sub='',achievement=false){
+ // Opens the state step of the command bar for this card, so every state is one choice away.
+ function stateChip(card){
+  return '<button type="button" class="kd-state" data-kd-state="'+html(card.id)+'" aria-haspopup="dialog" aria-label="'+html(t('Change state of {title}: {state}',{title:card.title,state:card.state}))+'" title="'+t('Change state')+'"><span data-card-state="'+html(card.state)+'">'+html(card.state)+'</span></button>';
+ }
+ function row(card,sub='',achievement=false,editable=false){
   const earned=achievement||isDone(card);
   return '<li class="row'+(recent===card.id?' kd-recent':'')+'"><button type="button" data-kd-open="'+html(card.id)+'">'+
-   '<span class="check'+(earned?' earned':'')+'" aria-hidden="true">'+(earned?'✓':'')+'</span><span class="label"><strong>'+html(card.title)+'</strong><small>'+
-   html([projectNames[card.project]||card.project,sub].filter(Boolean).join(' · '))+'</small></span><span class="arrow" aria-hidden="true">›</span></button></li>';
+   (editable&&!earned?'':'<span class="check'+(earned?' earned':'')+'" aria-hidden="true">'+(earned?'✓':'')+'</span>')+'<span class="label"><strong>'+html(card.title)+'</strong><small>'+
+   html([projectNames[card.project]||card.project,sub].filter(Boolean).join(' · '))+'</small></span>'+(editable?'':'<span class="arrow" aria-hidden="true">›</span>')+'</button>'+(editable?stateChip(card):'')+'</li>';
  }
- function finishRow(record,dated=true){
-  return row(record.card,[dated?formatted(record.day):'',isDone(record.card)?'':t('Reopened')].filter(Boolean).join(' · '),true);
+ const untieLine=(hint,tag)=>hint?'<'+tag+' class="untie-line"><span class="untie-badge">'+storageLabel('ほどくと'+hint.count+'枚','Frees '+hint.count)+'</span> '+html(hint.text)+'</'+tag+'>':'';
+ function taskRow(card){
+  const hint=untieHint(card);
+  return '<li class="row"><button type="button" class="kd-tick" data-kd-done="'+html(card.id)+'" aria-label="'+html(t('Complete {title}',{title:card.title}))+'" title="'+t('Mark done')+'"><span class="check" aria-hidden="true">✓</span></button>'+
+   '<button type="button" data-kd-open="'+html(card.id)+'"><span class="label"><strong>'+html(card.title)+'</strong><small>'+html([projectNames[card.project]||card.project,readyDetail(card)].join(' · '))+'</small>'+
+   untieLine(hint,'small')+'</span></button>'+stateChip(card)+'</li>';
+ }
+ function finishRow(record,dated=true,editable=false){
+  return row(record.card,[dated?formatted(record.day):'',isDone(record.card)?'':t('Reopened')].filter(Boolean).join(' · '),true,editable);
  }
  const list=(markup)=>'<ul class="rows">'+markup.join('')+'</ul>';
  const details=(title,content,id='')=>'<details'+(id?' id="'+id+'"':'')+'><summary>'+title+'</summary>'+content+'</details>';
@@ -6143,23 +6903,41 @@ const KnotDashboard=(()=>{
    '</strong>'+t('planned')+'</span><span><strong>'+extra.length+'</strong>'+t('additional')+'</span></div><div class="ring" style="--level:'+pct+'%" '+
    (plan.length?'role="progressbar" aria-label="'+t('Plan completion')+'" aria-valuenow="'+pct+'"':'aria-label="'+t('No tasks scheduled today')+'"')+
    '><span><strong>'+ (plan.length?planDone.length+'/'+plan.length:'—') +'</strong><small>'+(plan.length?t('Plan complete'):t('No plan'))+'</small></span></div></div>';
-  const explanation=choice?'<p class="reason"><strong>'+t('Ready.')+'</strong> '+html(t(why))+'</p>':'';
+  const hint=choice&&untieHint(choice);
+  const explanation=choice?'<p class="reason"><strong>'+t('Ready.')+'</strong> '+html(t(why))+'</p>'+untieLine(hint,'p'):'';
   const suggestion=choice?'<div class="suggestion"><p>'+(override===choice.id?t('Your choice'):t('Suggested next'))+'</p><h3 class="title">'+html(choice.title)+'</h3><p>'+html((projectNames[choice.project]||choice.project)+' · '+planLabel(choice))+
-   '</p>'+explanation+'<footer><button type="button" class="primary" data-kd-open="'+html(choice.id)+'">'+t('Open card')+'</button>'+
+   '</p>'+explanation+'<footer><button type="button" class="primary" data-kd-open="'+html(choice.id)+'">'+t('Open card')+'</button><button type="button" data-kd-done="'+html(choice.id)+'">'+t('Mark done')+'</button>'+stateChip(choice)+
    (candidates.length>1?'<button type="button" data-kd-pick>'+t('Choose another')+'</button>':'')+'</footer></div>':
    '<p class="muted-small">'+t('No ready cards in this view.')+'</p>';
   const others=candidates.filter(c=>c.id!==choice?.id);
   const blocked=waiting.filter(c=>!readiness(c,day).ready);
-  const rows=list(others.slice(0,8).map(c=>row(c,readyDetail(c))));
-  const more=others.length>8?details(t('More ready cards ({n})',{n:others.length-8}),list(others.slice(8).map(c=>row(c,readyDetail(c)))),'kd-more'):'';
-  const hold=blocked.length?details(t('Scheduled today and waiting ({n})',{n:blocked.length}),list(blocked.map(c=>row(c,reasonFor(c)))),'kd-waiting'):'';
-  const bucket=(data,title)=>data.length?'<h3 class="list-label">'+title+'</h3>'+list(data.map(r=>finishRow(r,false))):'';
+  const rows=list(others.slice(0,8).map(taskRow));
+  const more=others.length>8?details(t('More ready cards ({n})',{n:others.length-8}),list(others.slice(8).map(taskRow)),'kd-more'):'';
+  const hold=blocked.length?details(t('Scheduled today and waiting ({n})',{n:blocked.length}),list(blocked.map(c=>row(c,reasonFor(c),false,true))),'kd-waiting'):'';
+  const paused=source.filter(c=>c.state==='保留'&&!blocked.includes(c));
+  const held=paused.length?details(t('On hold ({n})',{n:paused.length}),list(paused.map(c=>row(c,c.due?t('Due {date}',{date:formatted(c.due)}):'',false,true))),'kd-held'):'';
+  const bucket=(data,title)=>data.length?'<h3 class="list-label">'+title+'</h3>'+list(data.map(r=>finishRow(r,false,true))):'';
   const earlier=records.filter(r=>r.day<day);
   const history=(earlier.length||undated.length)?details(t('Earlier completions'),list(earlier.slice(0,12).map(r=>finishRow(r)).concat(undated.slice(0,12).map(c=>row(c,t('Date unavailable'),true))))+
    (earlier.length>12||undated.length>12?'<button type="button" data-kd-history>'+t('View full history')+'</button>':''),'kd-history'):'';
-  return summary+'<div class="cols"><section class="surface panel-box"><h2>'+t('Ready to work on')+'</h2>'+suggestion+rows+more+hold+
-   '</section><section class="surface panel-box"><h2>'+t('Today’s achievements')+'</h2>'+
-   (completed.length?bucket(planned,t('From today’s plan'))+bucket(extra,t('Additional achievements')):'<p class="muted-small">'+t('Recorded completions will appear here.')+'</p>')+history+'</section></div>';
+  return summary+'<div class="cols"><section class="surface panel-box"><h2>'+t('Ready to work on')+'</h2>'+suggestion+rows+more+hold+held+
+   '</section><div class="kd-side">'+upcoming(source)+'<section class="surface panel-box"><h2>'+t('Today’s achievements')+'</h2>'+
+   (completed.length?bucket(planned,t('From today’s plan'))+bucket(extra,t('Additional achievements')):'<p class="muted-small">'+t('Recorded completions will appear here.')+'</p>')+history+'</section></div></div>';
+ }
+ // Active cards that start or fall due after today: seven days by date, then everything later.
+ function upcoming(source){
+  const end=KnotCompletion.shift(day,7),days=new Map(),later=[];
+  for(const group of KnotCompletion.unique(source.filter(activeTask))){
+   const card=group[0],dates=[card.start,card.due].filter(d=>validDate(d)&&d>day).sort();if(!dates.length)continue;
+   const when=dates[0],kinds=[card.start===when?t('Starts'):'',card.due===when?t('Due'):''].filter(Boolean).join('・');
+   const note=[kinds,card.due&&card.due>when?t('Due {date}',{date:formatted(card.due)}):'',card.state!=='保留'&&readiness(card,when).ready?'':reasonFor(card)].filter(Boolean).join(' · ');
+   if(when<=end){if(!days.has(when))days.set(when,[]);days.get(when).push({card,note});}else later.push({card,when,note});
+  }
+  const weekday=d=>new Intl.DateTimeFormat(locale(),{weekday:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
+  const near=[...days.keys()].sort().map(d=>'<h3 class="list-label">'+(d===KnotCompletion.shift(day,1)?t('Tomorrow')+' · ':'')+formatted(d)+' ('+weekday(d)+')</h3>'+list(days.get(d).map(({card,note})=>row(card,note,false,true)))).join('');
+  later.sort((a,b)=>a.when<b.when?-1:a.when>b.when?1:0);
+  return '<section class="surface panel-box" id="kd-upcoming"><h2>'+t('Upcoming')+'</h2>'+(near||'<p class="muted-small">'+t('Nothing scheduled in the next 7 days.')+'</p>')+
+   (later.length?details(t('Later ({n})',{n:later.length}),list(later.map(({card,when,note})=>row(card,formatted(when)+' '+note,false,true))),'kd-later'):'')+'</section>';
  }
  function chart(buckets,cumulative){
   const key=cumulative?'cumulative':'total';
@@ -6259,6 +7037,7 @@ const KnotDashboard=(()=>{
   if(focused&&panel.contains(focused)===false){
    let target=focusID?panel.querySelector(q(focusID)):null;
    if(!target&&openCard)target=panel.querySelector('[data-kd-open="'+CSS.escape(openCard)+'"]');
+   if(!target&&focused.dataset.kdState)target=panel.querySelector('[data-kd-state="'+CSS.escape(focused.dataset.kdState)+'"]');
    target?.focus({preventScroll:true});
   }
   const heat=panel.querySelector('.heat-scroll');
@@ -6326,6 +7105,8 @@ const KnotDashboard=(()=>{
   function clicked(event){
    const control=event.target.closest('button');if(!control)return;
    if(control.id==='kd-close'){dialog.close();return;}
+   if(control.dataset.kdState){openCommandBar({ids:[control.dataset.kdState],step:'state'});return;}
+   if(control.dataset.kdDone){setDone(control.dataset.kdDone);return;}
    if(control.dataset.kdOpen){
     if(dialog.open&&alternate){override=control.dataset.kdOpen;alternate=false;dialog.close();draw();$('panel-today').querySelector('[data-kd-pick]')?.focus();return;}
     openCard(control.dataset.kdOpen);return;
