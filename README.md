@@ -8,7 +8,7 @@ A ticket planner with Board, Schedule, Today, and Momentum. Use a local folder o
 
 ## Download for offline use
 
-1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-auto-arrange-20261230/Knot.html).
+1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-markdown-viewer-20261230/Knot.html).
 2. Open the file in desktop Microsoft Edge or Chrome and choose a local folder. No Google sign-in is required.
 3. For an empty folder, confirm creation with the sample tickets. Existing Knot folders load their saved tickets.
 
@@ -17,6 +17,8 @@ No server, build step or installation is needed to run the application. The init
 The download and hosted app use [`hosted/site/index.html`](hosted/site/index.html) as their canonical source. The Worker and PWA assets are also in [`hosted/`](hosted/). [GitHub Pages](https://sflren6741.github.io/knot-ticket-tool/) links to both ways to open Knot.
 
 ## Features
+
+- Expand a card body to read Markdown with a table of contents, scrollable tables and code, alerts, and read-only checklists. View or copy the original text offline.
 
 - Arrange tasks as parent/child trees with curved hierarchy links and vertical workflow arrows.
 - Auto-arrange keeps each parent and its descendants together, stacks parallel cards vertically, and wraps long stacks into columns.

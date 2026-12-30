@@ -415,6 +415,59 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 [data-storage="local"] .state-badge[data-card-state="進行中"]{color:var(--state-active-ink);background:var(--state-active-bg)}
 [data-storage="local"] .state-badge[data-card-state="完了"]{color:var(--state-done-ink);background:var(--state-done-bg)}
 [data-storage="local"] .state-badge[data-card-state="保留"]{color:var(--state-paused-ink)}
+.ticket .read-body{flex:none;display:grid;place-items:center;width:32px;height:30px;min-height:0;padding:0;background:var(--wash);color:var(--accent-ink);border:0;border-radius:8px}
+.ticket .read-body:hover,.read-detail:hover{outline:1px solid var(--accent)}
+.read-detail{display:block;margin:0 0 4px auto;color:var(--accent-ink);background:var(--wash);padding:4px 10px}
+.body-reader{--danger:#ad342b;--danger-bg:#fff0ee}
+.body-reader [hidden]{display:none!important}
+.body-reader header{flex:none;flex-wrap:wrap;gap:6px}
+.body-reader header strong{flex:1;min-width:5em}
+.body-reader button{font:inherit;font-weight:600;border-radius:9px;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:6px 12px}
+.body-reader button:is(:hover,[aria-expanded=true]),.body-reader header button:last-child{background:var(--wash);color:var(--accent-ink)}
+.reader-pane{display:flex;flex:1;min-height:0;position:relative}
+.reader-pane nav{width:min(26%,300px);padding:20px 10px;border-right:1px solid var(--line);background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.reader-pane nav button{display:block;text-align:left;width:100%;overflow-wrap:anywhere;min-height:44px;border:0;background:transparent}
+.body-reader .reader-pane article,.body-reader .reader-source{margin:0;flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);padding:clamp(24px,4vw,64px) max(18px,calc((100% - 50rem - var(--index-width,0px))/2)) max(64px,env(safe-area-inset-bottom));font-size:clamp(16px,1.24vw,19px);line-height:1.85;user-select:text}
+.reader-pane nav:not([hidden]) + article{--index-width:min(26%,300px)}
+.body-reader article p{font:inherit;color:inherit;margin:0 0 1em}
+.body-reader .reader-source,.body-reader p{white-space:pre-wrap;overflow-wrap:anywhere}
+.body-reader article :is(h1,h2,h3,h4,h5,h6){color:var(--accent-ink);font-size:1.12em;line-height:1.45;margin:1.9em 0 .6em;scroll-margin-top:24px}
+.body-reader article h1{font-size:1.68em;letter-spacing:-.02em}
+.body-reader article h2{font-size:1.35em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
+.body-reader article>:first-child{margin-top:0}
+.body-reader article a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:.18em}
+.body-reader :is(ul,ol){padding-left:1.6em}
+.body-reader li{margin:.3em 0}
+.body-reader .task{list-style:none}
+.body-reader .task>span{display:inline-block;margin-left:-1.35em;width:1.35em;font-size:1.1em}
+.body-reader .checked{color:var(--muted)}
+.body-reader .checked>span,.body-reader .yes{color:var(--good)}
+.body-reader .maybe{color:var(--warn)}
+.body-reader .no{color:var(--danger)}
+.body-reader article blockquote{--edge:var(--muted);--fill:var(--bg);border-left:4px solid var(--edge);background:var(--fill);padding:.85em 1.15em;border-radius:0 10px 10px 0}
+.body-reader blockquote[data-alert]{--edge:var(--accent-ink);--fill:var(--wash)}
+.body-reader blockquote[data-alert=TIP]{--edge:var(--good);--fill:var(--good-bg)}
+.body-reader blockquote[data-alert=WARNING]{--edge:var(--warn);--fill:var(--warn-bg)}
+.body-reader blockquote[data-alert=CAUTION]{--edge:var(--danger);--fill:var(--danger-bg)}
+.reader-label{display:block;color:var(--edge)}
+.reader-table,.body-reader article pre{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:1.25em 0;overscroll-behavior-x:contain}
+.reader-table table{border-collapse:collapse;width:100%;text-align:left;font:inherit}
+.reader-table :is(td,th){padding:.65em 1em;text-align:left;border-bottom:1px solid var(--line);min-width:6em;width:auto;max-width:32em;white-space:normal;overflow-wrap:normal}
+.reader-table th{background:var(--wash);color:var(--accent-ink);white-space:nowrap}
+.reader-table tr:nth-child(even){background:var(--bg)}
+.body-reader code{font: .94em/1.65 Consolas,monospace;background:var(--subtle);border-radius:5px;padding:.12em .3em}
+.body-reader pre code{display:block;white-space:pre;padding:0}
+@media(max-width:800px){
+ .body-reader header{padding-inline:10px;gap:4px}
+ .body-reader header strong{flex-basis:100%}
+ .body-reader header button{flex:auto;padding:4px;font-size:14px}
+ .reader-pane nav:not([hidden]) + article{--index-width:0px}
+ .reader-pane nav{position:absolute;inset:0;width:100%;z-index:1}
+ .ticket .read-body{width:36px;height:36px}
+}
+@media(prefers-color-scheme:dark){
+ dialog.body-reader{color-scheme:dark;--paper:#171e29;--bg:#202a38;--subtle:#263143;--ink:#edf2fb;--muted:#b3c0d2;--line:#39485e;--accent-ink:#94c6ff;--wash:#203751;--good:#87dfb6;--good-bg:#183831;--warn:#ffd182;--warn-bg:#40321e;--danger:#ffafa4;--danger-bg:#432626}
+}
 </style>
 </head>
 <body>
@@ -1277,7 +1330,7 @@ let viewCardCover;
 function readinessIcon(t){return readiness(t).ready?'check':t.state==='保留'?'pause':validDate(t.start)&&t.start>todayISO()?'clock':directChildren(t.id).some(activeTask)?'board':'lock';}
 function cardHTML(t){
  const img=cardImage(t),g=groupFor(t.id),on=selected.has(t.id),children=directChildren(t.id),folded=collapsed.has(t.id),ready=readiness(t),memo=isMemo(t),untie=untieHint(t);
- return `<div role="button" tabindex="0" class="ticket${on?' selected':''}${memo?' memo':''}${focusClass(t)}" data-ticket="${t.id}"${t.cardColor?' data-card-color="'+t.cardColor+'"':''} style="left:${t.x}px;top:${t.y}px" aria-pressed="${on}" aria-label="${escapeHTML(t.title+' · '+t.state)}"><h3>${activeTask(t)?`<span class="readiness-mark${ready.ready?' ready':''}" role="img" aria-label="${escapeHTML((ready.ready?'着手可能：':'待機中：')+ready.reason)}" title="${escapeHTML(ready.reason)}">${svgIcon(readinessIcon(t))}</span>`:''}<span class="ticket-title" title="${escapeHTML(t.title)}">${escapeHTML(t.title)}</span><button type="button" class="card-title-edit" data-edit-title="${t.id}" aria-label="${escapeHTML(t.title)}のタイトルを編集" title="タイトルを編集"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></button><button type="button" class="card-menu-trigger" data-card-menu-trigger="${t.id}" aria-label="${escapeHTML(t.title)}のカード操作" title="カード操作" aria-haspopup="menu">⋯</button></h3>${memo?`<div class="memo-preview">${escapeHTML(t.description||'内容は右の詳細欄で編集できます。')}</div>`:''}${img?`<img draggable="false" class="card-image" ${driveAttachmentReference(cardCover(t)??{})?`data-knot-drive-asset="${cardCover(t).id}"`:''} src="${escapeHTML(img)}" alt="添付画像のサムネイル" title="画像をダブルクリックで開く">`:''}${t.assignee?`<div class="ticket-footer"><span class="assignee"><span class="avatar">${escapeHTML(t.assignee.slice(0,1))}</span>${escapeHTML(t.assignee)}</span></div>`:''}<div class="card-meta"><span class="state-badge">${escapeHTML(t.state)}</span>${activeTask(t)&&validDate(t.due)?`<span class="due-badge${remaining(t)<0?' overdue':soon(t)?' soon':''}" title="${escapeHTML(t.due)}">${dueLabel(t)}</span>`:''}${untie?`<span class="untie-badge" title="${escapeHTML(untie.text)}">${storageLabel('ほどくと'+untie.count+'枚','Frees '+untie.count)}</span>`:''}${colorLabelHtml(t.cardColor)}${t.sync?'<span class="link-count" title="Linked copies" aria-label="Linked copies">⇄</span>':''}${(t.links||[]).length?`<span class="link-count" title="関連リンク${t.links.length}件">🔗${t.links.length}</span>`:''}${g?`<span class="group-label" title="${escapeHTML(g.name)}">▣ ${escapeHTML(g.name)}</span>`:''}</div>${children.length?`<button class="collapse-button" data-collapse="${t.id}" aria-expanded="${!folded}" aria-label="${escapeHTML(t.title)}の子チケット${children.length}件を${folded?'開く':'折りたたむ'}" title="子チケット${children.length}件を${folded?'開く':'折りたたむ'}">${folded?'+':'−'}</button>`:''}</div>`;
+ return `<div role="button" tabindex="0" class="ticket${on?' selected':''}${memo?' memo':''}${focusClass(t)}" data-ticket="${t.id}"${t.cardColor?' data-card-color="'+t.cardColor+'"':''} style="left:${t.x}px;top:${t.y}px" aria-pressed="${on}" aria-label="${escapeHTML(t.title+' · '+t.state)}"><h3>${activeTask(t)?`<span class="readiness-mark${ready.ready?' ready':''}" role="img" aria-label="${escapeHTML((ready.ready?'着手可能：':'待機中：')+ready.reason)}" title="${escapeHTML(ready.reason)}">${svgIcon(readinessIcon(t))}</span>`:''}<span class="ticket-title" title="${escapeHTML(t.title)}">${escapeHTML(t.title)}</span>${t.description?.trim()?`<button type="button" class="read-body" data-read-body="${t.id}" aria-label="本文を読む" title="本文を読む"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 10h8m-8 4h6"/></svg></button>`:''}<button type="button" class="card-title-edit" data-edit-title="${t.id}" aria-label="${escapeHTML(t.title)}のタイトルを編集" title="タイトルを編集"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></button><button type="button" class="card-menu-trigger" data-card-menu-trigger="${t.id}" aria-label="${escapeHTML(t.title)}のカード操作" title="カード操作" aria-haspopup="menu">⋯</button></h3>${memo?`<div class="memo-preview">${escapeHTML(t.description||'内容は右の詳細欄で編集できます。')}</div>`:''}${img?`<img draggable="false" class="card-image" ${driveAttachmentReference(cardCover(t)??{})?`data-knot-drive-asset="${cardCover(t).id}"`:''} src="${escapeHTML(img)}" alt="添付画像のサムネイル" title="画像をダブルクリックで開く">`:''}${t.assignee?`<div class="ticket-footer"><span class="assignee"><span class="avatar">${escapeHTML(t.assignee.slice(0,1))}</span>${escapeHTML(t.assignee)}</span></div>`:''}<div class="card-meta"><span class="state-badge">${escapeHTML(t.state)}</span>${activeTask(t)&&validDate(t.due)?`<span class="due-badge${remaining(t)<0?' overdue':soon(t)?' soon':''}" title="${escapeHTML(t.due)}">${dueLabel(t)}</span>`:''}${untie?`<span class="untie-badge" title="${escapeHTML(untie.text)}">${storageLabel('ほどくと'+untie.count+'枚','Frees '+untie.count)}</span>`:''}${colorLabelHtml(t.cardColor)}${t.sync?'<span class="link-count" title="Linked copies" aria-label="Linked copies">⇄</span>':''}${(t.links||[]).length?`<span class="link-count" title="関連リンク${t.links.length}件">🔗${t.links.length}</span>`:''}${g?`<span class="group-label" title="${escapeHTML(g.name)}">▣ ${escapeHTML(g.name)}</span>`:''}</div>${children.length?`<button class="collapse-button" data-collapse="${t.id}" aria-expanded="${!folded}" aria-label="${escapeHTML(t.title)}の子チケット${children.length}件を${folded?'開く':'折りたたむ'}" title="子チケット${children.length}件を${folded?'開く':'折りたたむ'}">${folded?'+':'−'}</button>`:''}</div>`;
 }
 function toggleChildren(id){mutate(collapsed.has(id)?'子チケットを開きました':'子チケットを折りたたみました',()=>{if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);normalizeSelection();if(!selected.size){selected.add(id);selectedId=id;}});(activeTab==='schedule'?$('gantt-chart'):$('board')).querySelector(`[data-collapse="${id}"]`)?.focus({preventScroll:true});}
 const renderedCardMarkup=new WeakMap();
@@ -1616,7 +1669,7 @@ function renderDetails(){
  if(dateDraft&&dateDraft.id!==t.id)dateDraft=null;
  const draft=dateDraft;
  const esc=escapeHTML,attachments=t.attachments||[],img=cardCover(t)||t.image,links=t.links||[];
- $('details-body').innerHTML=`<div class="detail-id"><span>${t.id}</span></div><label class="field"><span>タイトル</span><input id="detail-title" maxlength="300" value="${esc(t.title)}"></label><label class="field"><span>担当者</span><input id="detail-assignee" maxlength="100" value="${esc(t.assignee)}"></label><label class="field"><span>状態</span><select id="detail-state">${stateOptions.map(s=>`<option ${s===t.state?'selected':''}>${s}</option>`).join('')}</select></label><div class="date-fields"><label class="field"><span>開始予定日（任意）</span><input type="date" id="detail-start" value="${draft?draft.start:(t.start||'')}"${draft?' aria-invalid="true"':''}></label><label class="field"><span>期日（任意）</span><input type="date" id="detail-due" value="${draft?draft.due:(t.due||'')}"${draft?' aria-invalid="true"':''}></label></div>${draft?`<p id="date-error" class="date-error" role="alert">${dateOrderMessage}</p>`:''}<label class="field"><span>内容</span><textarea id="detail-description">${esc(t.description)}</textarea></label><label class="field"><span>プロジェクト</span><select id="detail-project">${projectOptions(t.project)}</select></label><div class="detail-divider"></div><div class="section-title">画像・その他のファイル</div>${t.image?`<div class="attachment"><img src="${imageData}" alt="サンプル添付"><div>参考画面.svg<small>サンプル画像</small></div><button data-remove-sample aria-label="サンプル画像を削除">×</button></div>`:''}${attachments.map(a=>`<div class="attachment">${a.type.startsWith('image/')?`<img ${driveAttachmentReference(a)?`data-knot-drive-asset="${a.id}"`:''} src="${esc(attachmentImageUrl(t,a))}" alt="${esc(a.name)}">`:svgIcon('file')}<div class="attachment-name">${esc(a.name)}<small>${Math.ceil(a.size/1024)} KB</small></div><button data-download="${a.id}" aria-label="添付をダウンロード">↓</button><button data-remove-file="${a.id}" aria-label="添付を削除">×</button></div>`).join('')}<label class="attach-button file-picker">＋ ファイルを追加<input type="file" id="attachment-input" multiple hidden></label><small class="muted">1ファイル3 MBまで。保存容量はブラウザーによります。</small><label class="toggle-row"><span>カードに画像サムネイルを表示</span><input type="checkbox" id="thumbnail-toggle" ${!img?'disabled':''} ${t.thumbnail?'checked':''}></label>${attachments.some(a=>a.type.startsWith('image/'))?`<label class="field"><span>サムネイル画像</span><select id="cover-image"><option value="">最初の画像</option>${attachments.filter(a=>a.type.startsWith('image/')).map(a=>`<option value="${a.id}" ${t.cover===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>`:''}<div class="detail-divider"></div><div class="section-title">関連リンク（${links.length}）</div>${links.map((l,i)=>`<div class="attachment"><span class="link-icon" aria-hidden="true">${linkIcon(l)}</span><div class="attachment-name"><input class="link-title" data-link-title="${i}" maxlength="300" value="${esc(l.title)}" placeholder="${esc(linkLabel(l))}" aria-label="リンクの表示名"><small class="link-url${l.path!==undefined?' link-path':''}">${esc(l.path!==undefined?l.path:l.url)}</small></div>${l.path!==undefined?`<button data-copy-link="${i}" aria-label="パスをコピー">コピー</button>`:`<button data-open-link="${i}" aria-label="リンクを開く">開く</button>`}<button data-remove-link="${i}" aria-label="リンクを削除">×</button></div>`).join('')}<div class="link-form"><input id="link-url" type="text" autocomplete="off" placeholder="URL・パスを入力（https・mailto・ドライブ付きパス）" aria-label="追加する関連リンクのURLまたはパス"><button id="link-add">＋追加</button></div><small class="muted">URLやパスを貼り付け（Ctrl+V）、またはドラッグして追加できます。パスは引用符（"）付きでも貼り付けできます。</small><div class="detail-divider"></div><div class="section-title">チケットのつながり</div><label class="field"><span>親チケット</span><select id="parent-select"><option value="">なし</option>${(tickets.length>100?tickets.filter(x=>x.id===t.parent):tickets.filter(x=>x.id!==t.id)).map(x=>`<option value="${x.id}" ${x.id===t.parent?'selected':''}>${esc(x.id+' '+x.title)}</option>`).join('')}</select></label><div class="relations">${tickets.filter(x=>x.parent===t.id).map(c=>`<button class="relation-chip" data-ticket="${c.id}">子：${c.id}</button>`).join('')}${dependencies.filter(d=>d.includes(t.id)).map(([a,b])=>`<button class="relation-chip" data-unlink="${a},${b}" title="クリックで接続を解除">${a===t.id?'後工程：'+b:'前工程：'+a} ×</button>`).join('')}</div><button id="link-next" style="margin-top:10px">既存の後工程と接続</button> <button id="link-reference" style="margin-top:10px">参考リンクを接続</button><div class="relations">${references.filter(e=>e.includes(t.id)).map(([a,b])=>`<button class="relation-chip" data-unreference="${a},${b}" title="クリックで参考リンクを解除">参考：${esc(getTicket(a===t.id?b:a)?.title||'')} ×</button>`).join('')}</div>${syncDetails(t)}<p class="detail-note">選択フォルダーに自動保存。チケット本文はMarkdown、属性・つながり・配置はJSON、添付は実ファイルで管理します。</p>`;
+ $('details-body').innerHTML=`<div class="detail-id"><span>${t.id}</span></div><label class="field"><span>タイトル</span><input id="detail-title" maxlength="300" value="${esc(t.title)}"></label><label class="field"><span>担当者</span><input id="detail-assignee" maxlength="100" value="${esc(t.assignee)}"></label><label class="field"><span>状態</span><select id="detail-state">${stateOptions.map(s=>`<option ${s===t.state?'selected':''}>${s}</option>`).join('')}</select></label><div class="date-fields"><label class="field"><span>開始予定日（任意）</span><input type="date" id="detail-start" value="${draft?draft.start:(t.start||'')}"${draft?' aria-invalid="true"':''}></label><label class="field"><span>期日（任意）</span><input type="date" id="detail-due" value="${draft?draft.due:(t.due||'')}"${draft?' aria-invalid="true"':''}></label></div>${draft?`<p id="date-error" class="date-error" role="alert">${dateOrderMessage}</p>`:''}<button type="button" class="read-detail" data-read-body="${t.id}">本文を読む</button><label class="field"><span>内容</span><textarea id="detail-description">${esc(t.description)}</textarea></label><label class="field"><span>プロジェクト</span><select id="detail-project">${projectOptions(t.project)}</select></label><div class="detail-divider"></div><div class="section-title">画像・その他のファイル</div>${t.image?`<div class="attachment"><img src="${imageData}" alt="サンプル添付"><div>参考画面.svg<small>サンプル画像</small></div><button data-remove-sample aria-label="サンプル画像を削除">×</button></div>`:''}${attachments.map(a=>`<div class="attachment">${a.type.startsWith('image/')?`<img ${driveAttachmentReference(a)?`data-knot-drive-asset="${a.id}"`:''} src="${esc(attachmentImageUrl(t,a))}" alt="${esc(a.name)}">`:svgIcon('file')}<div class="attachment-name">${esc(a.name)}<small>${Math.ceil(a.size/1024)} KB</small></div><button data-download="${a.id}" aria-label="添付をダウンロード">↓</button><button data-remove-file="${a.id}" aria-label="添付を削除">×</button></div>`).join('')}<label class="attach-button file-picker">＋ ファイルを追加<input type="file" id="attachment-input" multiple hidden></label><small class="muted">1ファイル3 MBまで。保存容量はブラウザーによります。</small><label class="toggle-row"><span>カードに画像サムネイルを表示</span><input type="checkbox" id="thumbnail-toggle" ${!img?'disabled':''} ${t.thumbnail?'checked':''}></label>${attachments.some(a=>a.type.startsWith('image/'))?`<label class="field"><span>サムネイル画像</span><select id="cover-image"><option value="">最初の画像</option>${attachments.filter(a=>a.type.startsWith('image/')).map(a=>`<option value="${a.id}" ${t.cover===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>`:''}<div class="detail-divider"></div><div class="section-title">関連リンク（${links.length}）</div>${links.map((l,i)=>`<div class="attachment"><span class="link-icon" aria-hidden="true">${linkIcon(l)}</span><div class="attachment-name"><input class="link-title" data-link-title="${i}" maxlength="300" value="${esc(l.title)}" placeholder="${esc(linkLabel(l))}" aria-label="リンクの表示名"><small class="link-url${l.path!==undefined?' link-path':''}">${esc(l.path!==undefined?l.path:l.url)}</small></div>${l.path!==undefined?`<button data-copy-link="${i}" aria-label="パスをコピー">コピー</button>`:`<button data-open-link="${i}" aria-label="リンクを開く">開く</button>`}<button data-remove-link="${i}" aria-label="リンクを削除">×</button></div>`).join('')}<div class="link-form"><input id="link-url" type="text" autocomplete="off" placeholder="URL・パスを入力（https・mailto・ドライブ付きパス）" aria-label="追加する関連リンクのURLまたはパス"><button id="link-add">＋追加</button></div><small class="muted">URLやパスを貼り付け（Ctrl+V）、またはドラッグして追加できます。パスは引用符（"）付きでも貼り付けできます。</small><div class="detail-divider"></div><div class="section-title">チケットのつながり</div><label class="field"><span>親チケット</span><select id="parent-select"><option value="">なし</option>${(tickets.length>100?tickets.filter(x=>x.id===t.parent):tickets.filter(x=>x.id!==t.id)).map(x=>`<option value="${x.id}" ${x.id===t.parent?'selected':''}>${esc(x.id+' '+x.title)}</option>`).join('')}</select></label><div class="relations">${tickets.filter(x=>x.parent===t.id).map(c=>`<button class="relation-chip" data-ticket="${c.id}">子：${c.id}</button>`).join('')}${dependencies.filter(d=>d.includes(t.id)).map(([a,b])=>`<button class="relation-chip" data-unlink="${a},${b}" title="クリックで接続を解除">${a===t.id?'後工程：'+b:'前工程：'+a} ×</button>`).join('')}</div><button id="link-next" style="margin-top:10px">既存の後工程と接続</button> <button id="link-reference" style="margin-top:10px">参考リンクを接続</button><div class="relations">${references.filter(e=>e.includes(t.id)).map(([a,b])=>`<button class="relation-chip" data-unreference="${a},${b}" title="クリックで参考リンクを解除">参考：${esc(getTicket(a===t.id?b:a)?.title||'')} ×</button>`).join('')}</div>${syncDetails(t)}<p class="detail-note">選択フォルダーに自動保存。チケット本文はMarkdown、属性・つながり・配置はJSON、添付は実ファイルで管理します。</p>`;
 
  $('details-body').querySelectorAll('[data-sync-peer]').forEach(button=>button.onclick=()=>{
   const peer=getTicket(button.dataset.syncPeer);
@@ -2249,7 +2302,7 @@ function finishGesture(cancel=false){
  else if(g.mode==='pan'){selected.clear();selectedId=null;updateSelection();}
 }
 $('canvas-scroll').addEventListener('pointerdown',e=>{
- if(e.button!==0||pendingLink||e.target.closest('[data-collapse],[data-edit-title],[data-card-menu-trigger],.card-title-form')||document.querySelector('dialog[open]')){lastCardTap=null;return;}clearLongPress();ignoreCardClickUntil=0;closeContext();const card=e.target.closest('.ticket'),point=worldPoint(e.clientX,e.clientY);
+ if(e.button!==0||pendingLink||e.target.closest('[data-collapse],[data-edit-title],[data-read-body],[data-card-menu-trigger],.card-title-form')||document.querySelector('dialog[open]')){lastCardTap=null;return;}clearLongPress();ignoreCardClickUntil=0;closeContext();const card=e.target.closest('.ticket'),point=worldPoint(e.clientX,e.clientY);
  if(!card||e.shiftKey||e.ctrlKey||e.metaKey)lastCardTap=null;
   if(e.pointerType==='touch'){
    touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -2297,13 +2350,15 @@ function openCardAt(id,cover){
  }else{selectTicket(id);openMobileDetails();}
 }
 $('canvas-scroll').addEventListener('dblclick',e=>{
- if(gesture||pendingLink||document.querySelector('dialog[open]')||performance.now()<ignoreBoardDoubleClickUntil||e.shiftKey||e.ctrlKey||e.metaKey||e.target.closest('[data-collapse],[data-edit-title],[data-card-menu-trigger],.card-title-form'))return;
+ if(gesture||pendingLink||document.querySelector('dialog[open]')||performance.now()<ignoreBoardDoubleClickUntil||e.shiftKey||e.ctrlKey||e.metaKey||e.target.closest('[data-collapse],[data-edit-title],[data-read-body],[data-card-menu-trigger],.card-title-form'))return;
  const card=e.target.closest('.ticket');
  if(card){e.preventDefault();openCardAt(card.dataset.ticket,Boolean(e.target.closest('.card-image')));}
  else{e.preventDefault();newTicket(null,worldPoint(e.clientX,e.clientY));}
 });
 document.addEventListener('click',e=>{
  if(e.target.closest('.card-title-form'))return;
+ const read=e.target.closest('[data-read-body]');
+ if(read&&!pendingLink){const t=getTicket(read.dataset.readBody);if(t)openBodyReader(t,read);return;}
  const edit=e.target.closest('[data-edit-title]');if(edit){e.preventDefault();e.stopPropagation();startInlineTitle(edit.dataset.editTitle);return;}
  const cardMenuTrigger=e.target.closest('[data-card-menu-trigger]');
  if(cardMenuTrigger){const id=cardMenuTrigger.dataset.cardMenuTrigger,r=cardMenuTrigger.getBoundingClientRect();selectTicket(id);showContext({preventDefault(){},clientX:r.left,clientY:r.bottom},id);return;}
@@ -2315,7 +2370,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('#context-menu'))closeContext();
  if(e.target===$('canvas-scroll')||e.target===$('board')||e.target===$('board-frame')){selected.clear();selectedId=null;updateSelection();}
 },true);
-document.addEventListener('contextmenu',e=>{const card=e.target.closest('[data-ticket]'),p=e.target.closest('[data-project]');if(e.target.closest('.card-title-form,[data-edit-title],[data-card-menu-trigger]'))return;if(card){if(gesture?.touch)holdCard(e,card.dataset.ticket);else{finishGesture(true);showContext(e,card.dataset.ticket);}}else if(p)showProjectContext(e,p.dataset.project);else if(activeTab==='tickets'&&e.target.closest('#canvas-scroll'))showCanvasContext(e);});
+document.addEventListener('contextmenu',e=>{const card=e.target.closest('[data-ticket]'),p=e.target.closest('[data-project]');if(e.target.closest('.card-title-form,[data-edit-title],[data-read-body],[data-card-menu-trigger]'))return;if(card){if(gesture?.touch)holdCard(e,card.dataset.ticket);else{finishGesture(true);showContext(e,card.dataset.ticket);}}else if(p)showProjectContext(e,p.dataset.project);else if(activeTab==='tickets'&&e.target.closest('#canvas-scroll'))showCanvasContext(e);});
 document.addEventListener('keydown',e=>{const p=e.target.closest('[data-project]');if(p&&(e.key==='ContextMenu'||e.shiftKey&&e.key==='F10')){const r=p.getBoundingClientRect();showProjectContext({preventDefault:()=>e.preventDefault(),clientX:r.left,clientY:r.bottom},p.dataset.project);}});
 $('context-menu').addEventListener('click',e=>{const state=e.target.closest('[data-state]')?.dataset.state;if(state!==undefined){closeContext();if(stateOptions.includes(state))mutate('状態を変更しました',()=>{getTicket(selectedId).state=state;});return;}const action=e.target.closest('[data-action]')?.dataset.action;if(!action)return;closeContext();({title:()=>startInlineTitle(selectedId),details:openMobileDetails,'rename-project':()=>renameProject(contextProject),'move-project-group':()=>moveProjectToGroup(contextProject),'card-color':()=>cardColorDialog(selectedId),'delete-project':()=>deleteProject(contextProject),memo:()=>newMemo(selectedId),bulk:bulkDialog,group:groupDialog,ungroup,delete:deleteSelection,'remove-relations':()=>removeAllRelations(selectedId),child:()=>newTicket('child'),next:()=>newTicket('next'),'canvas-ticket':()=>newTicket(null,contextPoint),'canvas-memo':()=>newMemo(null,contextPoint),'canvas-select-all':selectAllBoard,'canvas-arrange':arrange,'canvas-fit':fitBoard,'canvas-undo':undo,'canvas-redo':redo,'sync-duplicate':syncDuplicateDialog,duplicate:()=>duplicateSelection(40)})[action]();});
 $('context-menu').addEventListener('keydown',e=>{const buttons=[...$('context-menu').querySelectorAll('button:not(:disabled)')],i=buttons.indexOf(document.activeElement);if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();}if(e.key==='Escape'){closeContext();$('board').querySelector(`[data-ticket="${selectedId}"]`)?.focus();}});
@@ -3451,6 +3506,183 @@ async function prepareKnotMigration(current,source){
  if(Object.keys(data.cardColorLabels||{}).length)next.cardColorLabels={...data.cardColorLabels,...next.cardColorLabels};
  next.collapsed=[...new Set([...(next.collapsed||[]),...(data.collapsed||[]).map(id=>ids.get(id))])];validateDocument(next,Workspace.handle?.kind==='shared');
  return {document:next,firstProject:projects.values().next().value,cards:added.length,projects:projects.size,attachments:added.reduce((n,t)=>n+(t.attachments||[]).length,0)};
+}
+
+// Read-only card snapshot. Never insert source as HTML or load embedded resources.
+function openBodyReader(ticket,trigger){
+ const source=ticket.description||'', dialog=document.createElement('dialog');
+ dialog.className='attachment-viewer body-reader';
+ dialog.setAttribute('aria-label',ticket.title+'の本文');
+ function add(parent,tag,text,cls){
+  const el=parent.appendChild(document.createElement(tag));
+  if(text!==undefined)el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+ }
+ function button(parent,label,action){
+  const b=add(parent,'button',label);b.type='button';b.onclick=action;return b;
+ }
+ const bar=add(dialog,'header');
+ add(bar,'strong',ticket.title);
+ const toc=button(bar,'目次',()=>toggleIndex(index.hidden));
+ const mode=button(bar,'原文',()=>showSource(raw.hidden));
+ const copy=button(bar,'原文コピー',async()=>{
+  try{await navigator.clipboard.writeText(source);copy.textContent='コピー済み';}
+  catch{
+   showSource(true);
+   const range=document.createRange();range.selectNodeContents(raw);
+   const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   copy.textContent='選択済み';
+   copy.title='選択した原文を手動でコピーしてください';
+  }
+  setTimeout(()=>copy.textContent='原文コピー',2200);
+ });
+ copy.setAttribute('aria-live','polite');
+ const close=button(bar,'閉じる',()=>dialog.close());
+ const pane=add(dialog,'div',undefined,'reader-pane'),index=add(pane,'nav'),article=add(pane,'article'),raw=add(pane,'pre',source,'reader-source');
+ index.setAttribute('aria-label','目次');article.tabIndex=raw.tabIndex=0;
+ raw.hidden=true;
+ const narrow=matchMedia('(max-width: 800px)');
+ function toggleIndex(open){
+  index.hidden=!open;toc.setAttribute('aria-expanded',String(open));
+  if(open&&narrow.matches)index.querySelector('button')?.focus();
+ }
+ function showSource(on){
+  raw.hidden=!on;article.hidden=on;mode.textContent=on?'閲覧':'原文';
+  toc.disabled=on;
+  if(on)toggleIndex(false);
+  else if(!narrow.matches&&!toc.hidden)toggleIndex(true);
+ }
+ function headingLink(h,depth){
+  h.tabIndex=-1;
+  const link=button(index,h.textContent,()=>{
+   if(narrow.matches)toggleIndex(false);
+   h.focus({preventScroll:true});h.scrollIntoView({block:'start'});
+  });
+  link.style.paddingInlineStart=(12+10*(depth-1))+'px';
+ }
+ if(source)renderCardMarkdown(article,source,add,headingLink);
+ else add(article,'p','本文はまだありません。');
+ toc.hidden=!index.childElementCount;
+ toggleIndex(!narrow.matches&&!toc.hidden);
+ const resize=()=>toggleIndex(!narrow.matches&&!toc.hidden&&raw.hidden);
+ narrow.addEventListener('change',resize);
+ dialog.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){
+   e.preventDefault();
+   if(narrow.matches&&!index.hidden){toggleIndex(false);toc.focus();}
+   else dialog.close();
+  }
+ });
+ dialog.addEventListener('close',()=>{
+  narrow.removeEventListener('change',resize);
+  dialog.remove();
+  if(trigger.isConnected)trigger.focus({preventScroll:true});
+ },{once:true});
+ document.body.append(dialog);dialog.showModal();close.focus({preventScroll:true});
+}
+
+function renderCardMarkdown(root,source,add,headingLink){
+ const lines=source.replace(/\r\n?/g,'\n').split('\n');
+ const alerts=new Map([['NOTE','ⓘ 補足'],['TIP','✧ ヒント'],['IMPORTANT','◆ 重要'],['WARNING','⚠ 注意'],['CAUTION','⛔ 警告']]);
+ function inline(parent,text){
+  const token=/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|\[([^\[\]]+)\]\(([^()\s]+(?:\([^()\s]*\)[^()\s]*)*)\)|https?:\/\/[^\s<>"「」。、]+/gi;
+  let at=0;
+  for(const m of text.matchAll(token)){
+   parent.append(text.slice(at,m.index));at=m.index+m[0].length;
+   if(m[1])add(parent,'code',m[1]);
+   else if(m[2]||m[3])add(parent,'strong',m[2]||m[3]);
+   else if(m[4])add(parent,'em',m[4]);
+   else{
+    const url=m[6]||m[0];
+    let target;
+    if(isLinkUrl(url)&&!/[\\\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(url)){
+     try{target=new URL(url);}catch{}
+    }
+    if(target&&!target.username&&!target.password&&['https:','http:','mailto:'].includes(target.protocol)){
+     const link=add(parent,'a',m[5]||url);
+     link.href=target.href;link.title=target.href;link.target='_blank';link.rel='noopener noreferrer';
+    }else parent.append(m[0]);
+   }
+  }
+  parent.append(text.slice(at));
+ }
+ const cells=line=>line.trim().replace(/^\||(?<!\\)\|$/g,'').split(/(?<!\\)\|/).map(s=>s.trim().replace(/\\\|/g,'|'));
+ const fence=/^ {0,3}(\x60{3,}|~{3,})/;
+ const item=/^(\s*)([-+*]|\d+[.)])\s+(.+)$/;
+ let paragraph=null,lists=[];
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],bullet=item.exec(line),heading=/^ {0,3}(#{1,6})\s+(.+)/.exec(line),start=fence.exec(line);
+  if(!bullet)lists=[];
+  if(!line.trim()){paragraph=null;continue;}
+  if(start){
+   const code=[],mark=start[1];
+   while(++i<lines.length){
+    const end=lines[i].trim();
+    if(end.startsWith(mark)&&!end.split('').some(c=>c!==mark[0]))break;
+    code.push(lines[i]);
+   }
+   const block=add(root,'pre');block.tabIndex=0;add(block,'code',code.join('\n'));
+  }else if(heading){
+   const depth=heading[1].length,h=add(root,'h'+depth);
+   inline(h,heading[2].replace(/\s+#+\s*$/,''));headingLink(h,depth);
+  }else if(/^ {0,3}>/.test(line)){
+   const quote=add(root,'blockquote');
+   do{
+    let part=lines[i].replace(/^ {0,3}> ?/,'');
+    const alert=!quote.childNodes.length&&/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i.exec(part);
+    if(alert){
+     quote.dataset.alert=alert[1].toUpperCase();
+     add(quote,'strong',alerts.get(quote.dataset.alert),'reader-label');
+     part=part.slice(alert[0].length);
+    }
+    if(part)inline(add(quote,'div'),part);
+    else if(!alert)add(quote,'br');
+       if(!/^ {0,3}>/.test(lines[i+1]||''))break;
+    i++;
+   }while(true);
+  }else if(bullet){
+   const level=bullet[1].length,tag=bullet[2].length>1?'ol':'ul';
+   while(lists.length&&lists.at(-1).level>level)lists.pop();
+   if(lists.at(-1)?.level===level&&lists.at(-1).el.localName!==tag)lists.pop();
+   if(lists.at(-1)?.level!==level){
+    const el=add(lists.at(-1)?.li||root,tag);
+    if(tag==='ol')el.start=parseInt(bullet[2],10);
+    lists.push({el,level});
+   }
+   const group=lists.at(-1),li=group.li=add(group.el,'li');
+   const task=/^\[([ xX])\]\s*/.exec(bullet[3]);
+   if(task){
+    const done=task[1]!==' ';
+    li.className=done?'checked task':'task';
+    const icon=add(li,'span',done?'☑':'☐');
+    icon.setAttribute('role','img');icon.setAttribute('aria-label',done?'完了':'未完了');
+   }
+   inline(li,bullet[3].slice(task?task[0].length:0));
+  }else if(line.includes('|')&&lines[i+1]?.includes('|')&&cells(lines[i+1]).every(s=>/^:?-{1,}:?$/.test(s))&&cells(line).length===cells(lines[i+1]).length){
+   const wrap=add(root,'div',undefined,'reader-table');wrap.tabIndex=0;
+   const table=add(wrap,'table'),head=add(table,'thead'),body=add(table,'tbody'),align=cells(lines[i+1]);
+   function row(section,values,tag){
+    const tr=add(section,'tr');
+    values.forEach((s,n)=>{
+     const cell=add(tr,tag),spec=align[n]||'';
+     if(spec.endsWith(':'))cell.style.textAlign=spec.startsWith(':')?'center':'right';
+     if(/^[○〇◯△×](?:\s|$)/.test(s)){
+      add(cell,'b',s[0],s[0]==='×'?'no':s[0]==='△'?'maybe':'yes');s=s.slice(1);
+     }
+     inline(cell,s);
+    });
+   }
+   row(head,cells(line),'th');i++;
+   while(lines[i+1]?.includes('|')&&!fence.test(lines[i+1]))row(body,cells(lines[++i]),'td');
+  }else if(/^ {0,3}(-{3,}|\*{3,}|_{3,})\s*$/.test(line))add(root,'hr');
+  else{
+   if(!paragraph)paragraph=add(root,'p');else add(paragraph,'br');
+   inline(paragraph,line);continue;
+  }
+  paragraph=null;
+ }
 }
 
 function renderAttachmentMarkdown(body,text){
