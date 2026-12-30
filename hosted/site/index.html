@@ -489,12 +489,12 @@ html:lang(ja) .kd-en,html:not(:lang(ja)) .kd-ja{display:none}
 <div id="context-menu" class="context-menu" role="menu" aria-label="チケット操作" hidden></div>
 <dialog id="search-dialog" aria-label="検索とコマンド"><div class="search-head"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><button id="command-back" type="button" hidden></button><input id="search-input" type="search" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" aria-label="検索とコマンド" autocomplete="off" maxlength="200" autofocus><button id="search-close" type="button" aria-label="検索を閉じる">×</button></div><div id="search-results" role="listbox" aria-label="候補"></div><div class="search-foot"><p id="search-status" role="status"></p><p class="search-keys" aria-hidden="true"><kbd>↑↓</kbd> 選ぶ <kbd>Enter</kbd> 実行 <kbd>Tab</kbd> 補完 <kbd>&gt;</kbd> コマンド一覧</p><button id="command-pin" type="button" aria-keyshortcuts="Alt+P" hidden>ピン留め</button></div></dialog>
 <dialog id="edit-dialog" aria-labelledby="edit-title"><form id="edit-form"><h2 id="edit-title"></h2><div id="edit-fields" style="margin-top:20px"></div><p id="edit-error" class="edit-error" role="alert"></p><div class="dialog-actions"><button id="edit-cancel" type="button">キャンセル</button><button id="edit-apply" type="submit" class="primary">適用</button></div></form></dialog>
-<dialog id="help-dialog" aria-labelledby="help-title"><p>焦点：未完了（未着手・進行中・保留。完了・非実施・メモを除く）/ 今取り組める / 納期まで1週間（今日〜7日後）/ 期限切れ。該当しないカードを薄く表示します。配置・倍率・選択は変えず、カードを非表示にしません。日付は端末の今日を使用し、メモ・非実施・完了は今取り組める・納期・期限切れの対象外です。保留、開始予定前、未完了の前工程（親の前工程も含む）があるカードは着手可能に含めません。子の作業が残る親も、自身の前工程が完了していれば着手可能です。完了扱いの前工程でも未完了の子が残るものは前工程待ちになります。非実施の前工程とメモは作業を妨げません。折りたたみは焦点の切り替えでも維持します。着手可否はアイコンで示し、カーソルを合わせると理由を確認できます。IDと状態は右の詳細欄で確認できます。</p><p>メモは内容をカードに直接表示し、全文は詳細欄で編集できます。参考リンクは着手判定に影響しません。プロジェクトは左の名前を右クリック（またはShift+F10）して変更・削除できます。削除してもカードは移動先に残ります。自動整列は前後関係の段ごとに並べ、同じ段の並列カードは左右に並べます。親の右に子を置きます。親のプロジェクトを変えると子孫も同じプロジェクトに変わります。すべてのプロジェクト表示では、別プロジェクトの子も親の右にまとめます。倍率と画面位置は変えません。全体に収めるときは全体表示を押します。1枚のカードを別のカードに重ねて放すと、子・後工程・間に挿入・並列を選べます。キャンセル時は配置も関係も変わりません。複数選択や一緒に動く子孫へのドロップは通常の移動です。</p><div class="dialog-head"><h2 id="help-title">操作ガイド</h2><button id="close-help">閉じる</button></div>
+<dialog id="help-dialog" aria-labelledby="help-title"><p>焦点：未完了（未着手・進行中・保留。完了・非実施・メモを除く）/ 今取り組める / 納期まで1週間（今日〜7日後）/ 期限切れ。該当しないカードを薄く表示します。配置・倍率・選択は変えず、カードを非表示にしません。日付は端末の今日を使用し、メモ・非実施・完了は今取り組める・納期・期限切れの対象外です。保留、開始予定前、未完了の前工程（親の前工程も含む）があるカードは着手可能に含めません。子の作業が残る親も、自身の前工程が完了していれば着手可能です。完了扱いの前工程でも未完了の子が残るものは前工程待ちになります。非実施の前工程とメモは作業を妨げません。折りたたみは焦点の切り替えでも維持します。着手可否はアイコンで示し、カーソルを合わせると理由を確認できます。IDと状態は右の詳細欄で確認できます。</p><p>メモは内容をカードに直接表示し、全文は詳細欄で編集できます。参考リンクは着手判定に影響しません。プロジェクトは左の名前を右クリック（またはShift+F10）して変更・削除できます。削除してもカードは移動先に残ります。自動整列は親の右に子を置き、親と子孫をひとまとまりで並べます。前後関係は上から下へ、並列カードは縦に積み、長くなると右の列へ折り返します。親のプロジェクトを変えると子孫も同じプロジェクトに変わります。すべてのプロジェクト表示では、別プロジェクトの子も親の右にまとめます。倍率と画面位置は変えません。全体に収めるときは全体表示を押します。1枚のカードを別のカードに重ねて放すと、子・後工程・間に挿入・並列を選べます。キャンセル時は配置も関係も変わりません。複数選択や一緒に動く子孫へのドロップは通常の移動です。</p><div class="dialog-head"><h2 id="help-title">操作ガイド</h2><button id="close-help">閉じる</button></div>
 <p>単体HTMLで動くチケット管理ツールです。初期データは架空のサンプルです。ローカルフォルダーを選んだ場合、Knot はクラウド同期を行いません。</p>
 <h3>スマートフォン</h3><p>左上のプロジェクト名から一覧を開きます。カードはドラッグで移動、タップで選択、ダブルタップで詳細を開きます。ガントチャートは1本指で移動、2本指のピンチで拡大縮小できます。＋／−でも倍率を変えられ、全体表示で期間全体、今日で今日の位置に戻ります。鉛筆でタイトルをその場で編集、長押しで状態変更や詳細などのメニューを開きます。背景のドラッグで画面を移動、2本指で拡大・縮小します。全体表示で配置を見渡せます。その横の自動整列でカードを整理します。「⋯」には新規カード・メモ・元に戻す・倍率・ガイド、タブの右には焦点の切り替えがあります。プロジェクトの名前変更・削除は一覧内の「⋯」から開けます。</p>
 <table><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody>
 <tr><td>背景を左ドラッグ / ホイール</td><td>画面移動</td></tr><tr><td>Ctrl＋ホイール</td><td>カーソル位置を中心に拡大・縮小</td></tr><tr><td>背景をダブルクリック</td><td>その位置に新規カード</td></tr><tr><td>カードをドラッグ</td><td>選択カードと子孫を一緒に移動（グループは動かさない）</td></tr><tr><td>Shift＋ドラッグ</td><td>範囲に重なるカードを複数選択</td></tr><tr><td>Shift / Ctrl＋クリック</td><td>選択の追加・解除</td></tr><tr><td>Ctrl＋Shift＋ドラッグ</td><td>現在の選択に範囲選択を追加</td></tr><tr><td>カードを右クリック</td><td>単体 / 複数選択に応じた操作メニュー（複製を含む）</td></tr><tr><td>Ctrl＋ドラッグ（カード上）</td><td>カードと子孫を複製し、ドラッグ先に置く（元のカードは残る）</td></tr><tr><td>複数選択中に右クリック → 複製</td><td>選択したカードと子孫を一括で複製（右下へずらして作成）</td></tr><tr><td>背景を右クリック</td><td>その位置に新規チケット / メモ、全て選択、自動整列、全体表示、元に戻す / やり直す</td></tr><tr><td>Ctrl＋K / Ctrl＋F / 「/」</td><td>検索とコマンドを開く。カード・プロジェクト・操作をまとめて探せます</td></tr><tr><td>「?」、または入力欄で「&gt;」</td><td>コマンド一覧</td></tr><tr><td>←</td><td>親カードへ</td></tr><tr><td>→</td><td>一番上の子カードへ（折りたたみ中なら開く）</td></tr><tr><td>↑ / ↓</td><td>前工程 / 後工程へ。なければ前後の並列カードへ</td></tr><tr><td>Shift＋↑ / ↓</td><td>前後工程より優先して並列カードへ</td></tr><tr><td>O / P</td><td>自動整列 / 全体表示</td></tr><tr><td>カード選択中 D</td><td>完了にする</td></tr><tr><td>N</td><td>新規カード</td></tr><tr><td>スケジュールの棒をドラッグ（マウス）</td><td>日程を移動。端をドラッグすると開始日・期日だけを変更（Escで中止）</td></tr><tr><td>カード選択中 Tab</td><td>子チケットを追加</td></tr><tr><td>Ctrl＋Enter</td><td>後工程を追加して接続</td></tr><tr><td>Ctrl＋G</td><td>複数選択をグループ化</td></tr><tr><td>Ctrl＋A（キャンバス内）</td><td>表示対象のカードをすべて選択</td></tr><tr><td>Delete（キャンバス内）</td><td>選択したカードを削除（Ctrl＋Zで復元）</td></tr><tr><td>Ctrl＋Z / Ctrl＋Y</td><td>元に戻す / やり直す（タイトル編集中も有効、直近60操作）</td></tr><tr><td>Esc</td><td>ドラッグ / 接続操作を中止</td></tr></tbody></table>
-<h3>つながりと一括変更</h3><p>親子は実線、工程順は矢印付き破線で表示します。親は詳細欄で変更できます。親を変更すると、そのカードと子孫のプロジェクトを新しい親に合わせます。親を外す場合は現在のプロジェクトを維持します。担当者・日付・状態は変更しません。この一連の変更は1回で元に戻せます。既存の後工程との接続はメニューから開始し、相手のカードをクリックします。BにすでにCなどの後工程がある場合、「間に挿入」はB → A → Cの順にし、Bの後工程はAの後ろへ移します。「後にする」はBの既存の後工程と並列のまま残します。接続の解除は詳細欄の工程チップをクリックします。循環する関係は作成できません。</p><p>グループは枠で囲んで見分けるためのまとまりです。移動には影響せず、親子関係も変えません。枠内に作ったカードや、グループのカードから作った子・後工程・関連メモは同じグループに入ります。グループ全体を動かすには全員を選択してください。一括変更は選択したカードだけに適用します。子孫を変更する場合は、それらも選択してください。プロジェクトによる絞り込み中も、ドラッグでは非表示の子孫も移動します。</p><h3>検索とコマンド</h3><p>条件は「状態:進行中」「プロジェクト:名前」「期限:今週」「期限:&lt;12/31」「開始:明日」「担当:名前」「色:赤」「着手:可」「ほどく:あり」のように書き、言葉と組み合わせられます。先頭に「-」を付けると除外します。候補はTabで補完します。言葉に「期限:明日」などを添えて「新しいカードにする」を選ぶと、その内容で作成します。カードを選んでいれば「期限 金曜」「状態 保留」「名前 新しい題名」「親 カード名」のように続けて書いて実行できます。</p><h3>ほどく</h3><p>「ほどくと2枚」は、そのカードを終えると2枚の待機中カードに取りかかれるという印です。前工程のつながりから自動で計算し、入力は要りません。残りの前工程がほかにもある場合や、開始予定日が先のカードは数えません。完了にすると、動き出したカードが光ります。</p><h3>表示位置</h3><p>プロジェクトごとに最後に見ていた位置と倍率をこのブラウザーに記憶します。全体を見直すときは「全体表示」を押します。</p><h3>整列と折りたたみ</h3><p>自動整列は親の右に子を置き、同じ親の下の工程は前後関係の順に上から並べます。同じ段の並列カードは左右に並べ、新しく作ったカードは既存の同段カードの右に入ります。カード右側の−で子孫を折りたたみ、＋で開きます。折りたたんだカードも削除されず、親と一緒に移動します。スケジュールには折りたたみに関係なくプロジェクトの全チケットを表示します。</p><h3>複製</h3><p>Ctrl＋ドラッグ、またはカードの右クリックから「複製」で、カードと子孫を複製します。複数選択中は選択したカードと子孫を一括で複製し、右下へずらして作ります。複製は元と同じ親の下に入ります。複製どうしの前後関係は引き継ぎ、外部のカードとの後工程・参考リンクは引き継ぎません。複製したグループは2件以上の場合に同じ名前で作られます。1回の操作で元に戻せます。</p>
+<h3>つながりと一括変更</h3><p>親子は実線、工程順は矢印付き破線で表示します。親は詳細欄で変更できます。親を変更すると、そのカードと子孫のプロジェクトを新しい親に合わせます。親を外す場合は現在のプロジェクトを維持します。担当者・日付・状態は変更しません。この一連の変更は1回で元に戻せます。既存の後工程との接続はメニューから開始し、相手のカードをクリックします。BにすでにCなどの後工程がある場合、「間に挿入」はB → A → Cの順にし、Bの後工程はAの後ろへ移します。「後にする」はBの既存の後工程と並列のまま残します。接続の解除は詳細欄の工程チップをクリックします。循環する関係は作成できません。</p><p>グループは枠で囲んで見分けるためのまとまりです。移動には影響せず、親子関係も変えません。枠内に作ったカードや、グループのカードから作った子・後工程・関連メモは同じグループに入ります。グループ全体を動かすには全員を選択してください。一括変更は選択したカードだけに適用します。子孫を変更する場合は、それらも選択してください。プロジェクトによる絞り込み中も、ドラッグでは非表示の子孫も移動します。</p><h3>検索とコマンド</h3><p>条件は「状態:進行中」「プロジェクト:名前」「期限:今週」「期限:&lt;12/31」「開始:明日」「担当:名前」「色:赤」「着手:可」「ほどく:あり」のように書き、言葉と組み合わせられます。先頭に「-」を付けると除外します。候補はTabで補完します。言葉に「期限:明日」などを添えて「新しいカードにする」を選ぶと、その内容で作成します。カードを選んでいれば「期限 金曜」「状態 保留」「名前 新しい題名」「親 カード名」のように続けて書いて実行できます。</p><h3>ほどく</h3><p>「ほどくと2枚」は、そのカードを終えると2枚の待機中カードに取りかかれるという印です。前工程のつながりから自動で計算し、入力は要りません。残りの前工程がほかにもある場合や、開始予定日が先のカードは数えません。完了にすると、動き出したカードが光ります。</p><h3>表示位置</h3><p>プロジェクトごとに最後に見ていた位置と倍率をこのブラウザーに記憶します。全体を見直すときは「全体表示」を押します。</p><h3>整列と折りたたみ</h3><p>自動整列は親の右に子を置き、同じ親の下の工程は前後関係の順に上から並べます。前後関係のない並列カードは縦に積み、長くなると右の列へ折り返します。矢印の途中で分かれる並列カードは左右に並べます。カード右側の−で子孫を折りたたみ、＋で開きます。折りたたんだカードも削除されず、親と一緒に移動します。スケジュールには折りたたみに関係なくプロジェクトの全チケットを表示します。</p><h3>複製</h3><p>Ctrl＋ドラッグ、またはカードの右クリックから「複製」で、カードと子孫を複製します。複数選択中は選択したカードと子孫を一括で複製し、右下へずらして作ります。複製は元と同じ親の下に入ります。複製どうしの前後関係は引き継ぎ、外部のカードとの後工程・参考リンクは引き継ぎません。複製したグループは2件以上の場合に同じ名前で作られます。1回の操作で元に戻せます。</p>
 <h3>ガントチャートの日程スケール</h3><p>右上の「日・週・月」で表示の粒度を切り替えます。日表示は日付、週表示は月曜日から日曜日、月表示は実際の暦の月です。チケットの開始日・期日・選択・焦点は変更しません。表への切り替えはありません。選んだスケールはこのブラウザーで次回も使います。長期間のデータではラベルを間引き、バーの位置は実日数に合わせて表示します。</p><p>ワークスペースの開く・開き直す・保存は上部のフォルダーメニュー、倍率は倍率メニュー、つながりの凡例はキャンバス右上の「?」から開けます。</p><h3>最新の通知</h3><p id="guide-status">通知はありません。</p><h3>ワークスペースと保存</h3><p>「フォルダーを開く」でワークスペースを選択します。空のフォルダーでは、現在のチケットから作成する確認が表示されます。既存のワークスペースはそのまま読み込みます。「開き直す」で前回のフォルダーを読み直せます。必要に応じてブラウザーが読み書きの許可を確認します。デスクトップ版Chrome・Edge向けです。</p><p>属性・プロジェクト・つながり・配置はworkspace.json、チケット本文はtickets内のMarkdown、添付はattachments内の実ファイルです。別のアプリでMarkdownを編集した後は、ワークスペースを開き直してください。外部変更を検出すると上書きを停止します。</p><p>上部の状態で「未保存」「保存中」「フォルダーに保存済み」を区別します。保存に失敗した場合は入力を保持し、自動再試行せず「保存」または「開き直す」から再開します。フォルダーを開くまで編集できません。以前のブラウザー下書きは、元のフォルダーを開いたときに復旧を確認します。フォルダーを丸ごとコピーしてバックアップできます。</p><p>ブラウザーにも復旧コピーを残しますが、ブラウザーのデータ消去ではこのコピーが消えます。ファイル削除はJSONの登録を解除するだけで、未参照のMarkdownや添付はフォルダーに残します。履歴はページを閉じるまで保持します。複数ファイルの保存は順次行い、JSONを最後に書き込みます。</p><div class="dialog-note">タイトル編集中もCtrl＋Zで元に戻せます。新規カードは「保存」で追加し、「取消」やEscで破棄します。サムネイルのダブルクリックで画像を開きます。日本語変換中はカード用ショートカットを発火させません。スケジュールの日程は棒のドラッグか、右側の詳細欄から編集できます。</div></dialog>
 <script>
 'use strict';
@@ -986,6 +986,11 @@ function readSnapshot({metadata,bodies}){
 function sameSnapshot(a,b){
  return a===b||Boolean(a&&b&&a.metadata===b.metadata&&a.bodies.length===b.bodies.length&&a.bodies.every((body,index)=>body===b.bodies[index]));
 }
+// Same document, whatever order its fields were stored in.
+function sameContent(a,b){
+ const plain=snapshot=>JSON.stringify(readSnapshot(snapshot),(key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).sort(([m],[n])=>m<n?-1:1)):value);
+ return sameSnapshot(a,b)||plain(a)===plain(b);
+}
 const clone=value=>readSnapshot(captureDocument(value));
 const documentState=()=>({version:2,tickets,dependencies,projects:projectNames,groups,references,collapsed:[...collapsed],
  ...(projectGroups.length ? {projectGroups} : {}),
@@ -1342,7 +1347,7 @@ function renderBoard(){
  if(gesture?.mode==='move'){gesture.connectionPreview=null;gesture.targets=null;}
  drawConnections();applyZoom();
 }
-function connectionPath(a,b,workflow,heightOf,runClear,hitsCard){
+function connectionPath(a,b,workflow,heightOf,runClear,hitsCard,gutterPath=()=>null){
  let path;
  if(workflow){const ax=a.x+112,ay=a.y+heightOf(a)+1,bx=b.x+112,by=b.y-2;
   if(by>ay+24){const bend=Math.max(32,(by-ay)*.5),pts=[[ax,ay],[ax,ay+bend],[bx,by-bend],[bx,by]];path=`M${ax},${ay} C${ax},${ay+bend} ${bx},${by-bend} ${bx},${by}`;
@@ -1354,7 +1359,7 @@ function connectionPath(a,b,workflow,heightOf,runClear,hitsCard){
   if(b.x<=a.x+224)path=`M${ax},${ay} C${Math.max(a.x,b.x)+310},${ay} ${Math.max(a.x,b.x)+310},${by} ${b.x+224},${by}`;
   else if(runClear(a,b,ay,by))path=`M${ax},${ay} C${ax+delta},${ay} ${bx-delta},${by} ${bx},${by}`;
   // A child that would pass behind a card leaves from the parent's right side and drops in from above.
-  else{const sx=a.x+224,sy=a.y+heightOf(a)/2,cx=b.x+112,ty=b.y-2,bend=Math.max(48,(cx-sx)*.5);path=`M${sx},${sy} C${sx+bend},${sy} ${cx},${sy} ${cx},${ty}`;}
+  else{const sx=a.x+224,sy=a.y+heightOf(a)/2,cx=b.x+112,ty=b.y-2,bend=Math.max(48,(cx-sx)*.5);path=hitsCard(a,b,[[sx,sy],[sx+bend,sy],[cx,sy],[cx,ty]])&&gutterPath(a,b)||`M${sx},${sy} C${sx+bend},${sy} ${cx},${sy} ${cx},${ty}`;}
  }
  return path;
 }
@@ -1393,6 +1398,22 @@ function drawConnections(moved=null){
   const nearby=items.filter(c=>c!==a&&c!==b&&c.x<right&&c.x+224>left&&c.y<bottom&&c.y+heightOf(c)>top);
   if(!nearby.length)return false;
   for(let s=1;s<40;s++){const t=s/40,u=1-t,x=u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],y=u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1];if(nearby.some(c=>x>c.x+m&&x<c.x+224-m&&y>c.y+m&&y<c.y+heightOf(c)-m))return true;}return false;};
+ // A child in a wrapped column is reached through the empty gutters: along the top of its row, then down beside it.
+ let siblings=null;
+ const gutterPath=(a,b)=>{
+  if(!siblings){siblings=new Map();for(const t of items)if(t.parent){if(!siblings.has(t.parent))siblings.set(t.parent,[]);siblings.get(t.parent).push(t);}}
+  const row=siblings.get(a.id)||[],x0=a.x+224,y0=a.y+heightOf(a)/2,x1=x0+48,x2=b.x-32,y2=b.y+heightOf(b)/2;
+  if(b.parent!==a.id||x2<=x1+24)return null;
+  for(const c of row){include(c.x-48,c.y-24);include(c.x+224,c.y+heightOf(c));}include(x0,y0);
+  const near=items.filter(c=>c!==a&&c!==b&&c.x<b.x&&c.x+224>x0);
+  const free=(l,t,r,d)=>!near.some(c=>c.x<r&&c.x+224>l&&c.y<d&&c.y+heightOf(c)>t);
+  for(const lane of [...new Set(row.filter(c=>c.y<=b.y).map(c=>c.y-14))].sort((m,n)=>n-m)){
+   if(!free(x0,y0,x1,y0)||!free(x1,Math.min(y0,lane),x1,Math.max(y0,lane))||!free(x1,lane,x2,lane)||!free(x2,lane,x2,y2)||!free(x2,y2,b.x,y2))continue;
+   const s=Math.sign(lane-y0)||1,r=Math.min(12,Math.abs(lane-y0)/2),q=Math.min(12,(y2-lane)/2);
+   return `M${x0},${y0} H${x1-r} Q${x1},${y0} ${x1},${y0+s*r} V${lane-s*r} Q${x1},${lane} ${x1+r},${lane} H${x2-q} Q${x2},${lane} ${x2},${lane+q} V${y2-q} Q${x2},${y2} ${x2+q},${y2} H${b.x}`;
+  }
+  return null;
+ };
  const edge=(a,b,kind)=>{
   const pair=kind+'/'+a.id+'/'+b.id,index=occurrences.get(pair)||0,key=pair+'/'+index;
   occurrences.set(pair,index+1);
@@ -1407,7 +1428,7 @@ function drawConnections(moved=null){
   if(!prior||changedIds.has(a.id)||changedIds.has(b.id)||
      changed.some(([l,t,r,d])=>l<=region[2]&&r>=region[0]&&t<=region[3]&&d>=region[1])){
    probe=[Infinity,Infinity,-Infinity,-Infinity];
-   path=connectionPath(a,b,workflow,heightOf,runClear,hitsCard);region=probe;
+   path=connectionPath(a,b,workflow,heightOf,runClear,hitsCard,kind==='branch'?gutterPath:undefined);region=probe;
   }
   // A cancelled drag can leave a preview path even when the cached route is still valid.
   if(node.getAttribute('d')!==path)node.setAttribute('d',path);
@@ -3952,20 +3973,90 @@ const KnotShuki = (() => {
 function installSharedEditorTools({canEdit,workspace,storageNote}){
  const nativeCard=cardHTML;
  cardHTML=t=>nativeCard(t).replace('class="state-badge"','class="state-badge" data-card-state="'+escapeHTML(t.state)+'"');
- // Independent streams remain stacked; branches of the same workflow share rows.
+ // A card and its descendants form one rectangular block, and blocks never interleave.
+ // Children sit right of their parent. Ordered steps run downward; independent siblings stack, then wrap into columns.
+ // Each block keeps several possible shapes; each project picks the combination that shows largest on a 16:10 screen.
  layoutTickets=function(items){
-  const heightOf=boardConnectionHeights();
-  let top=LAYOUT.top;const ids=new Set(items.map(t=>t.id));
-  for(const p of Object.keys(projectNames).filter(k=>k!=='all')){
-   const roots=items.filter(t=>t.project===p&&!ids.has(t.parent)),remaining=new Set(roots.map(t=>t.id));
-   for(const root of roots){
-    if(!remaining.has(root.id))continue;
-    const component=new Set([root.id]),todo=[root.id];remaining.delete(root.id);
-    while(todo.length){const id=todo.pop();for(const [from,to] of dependencies){const next=from===id?to:to===id?from:null;if(remaining.has(next)){remaining.delete(next);component.add(next);todo.push(next);}}}
-    const block=layoutSteps(roots.filter(t=>component.has(t.id)),items,0,heightOf);
-    block.places.forEach(({t,x,y})=>{t.x=LAYOUT.left+x;t.y=top+y;});top+=block.h+LAYOUT.rowGap;
+  const G={child:96,column:80,step:64,leaf:28,block:72},ASPECT=1.6,SHAPES=24,W=LAYOUT.cardW;
+  const heightOf=boardConnectionHeights(),byId=new Map(items.map(t=>[t.id,t])),order=new Map(items.map((t,i)=>[t.id,i]));
+  const parentOf=t=>byId.has(t.parent)?t.parent:null,kids=new Map();
+  for(const t of items){const p=parentOf(t)??'project:'+t.project;if(!kids.has(p))kids.set(p,[]);kids.get(p).push(t);}
+  // A link between two branches also orders the sibling blocks that contain its ends.
+  const direct=new Map(),lifted=new Map(),put=(map,key,edge)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(edge);};
+  const keyOf=t=>parentOf(t)??'project:'+t.project;
+  const path=t=>{const out=[t];while(parentOf(out[0]))out.unshift(byId.get(parentOf(out[0])));return out;};
+  for(const [from,to] of dependencies){
+   const a=byId.get(from),b=byId.get(to);if(!a||!b)continue;
+   if(keyOf(a)===keyOf(b)){put(direct,keyOf(a),[from,to]);continue;}
+   const pa=path(a),pb=path(b);let i=0;while(i<pa.length&&i<pb.length&&pa[i]===pb[i])i++;
+   if(i<pa.length&&i<pb.length&&keyOf(pa[i])===keyOf(pb[i]))put(lifted,keyOf(pa[i]),[pa[i].id,pb[i].id]);
+  }
+  const ranksOf=(list,edges)=>{
+   const before=new Map(list.map(t=>[t.id,[]])),ranks=new Map(),visiting=new Set();
+   for(const [a,b] of edges)before.get(b).push(a);
+   const rank=id=>{if(ranks.has(id))return ranks.get(id);if(visiting.has(id))return 0;visiting.add(id);let r=0;for(const a of before.get(id))r=Math.max(r,rank(a)+1);visiting.delete(id);ranks.set(id,r);return r;};
+   list.forEach(t=>rank(t.id));return ranks;
+  };
+  // A shape is {w,h,put(x,y)}. Keep only shapes that are not both wider and taller than another.
+  const front=shapes=>{
+   shapes.sort((a,b)=>a.w-b.w||a.h-b.h);const out=[];let low=Infinity;
+   for(const s of shapes)if(s.h<low){out.push(s);low=s.h;}
+   if(out.length<=SHAPES)return out;
+   return Array.from({length:SHAPES},(_,i)=>out[Math.round(i*(out.length-1)/(SHAPES-1))]);
+  };
+  const stack=(blocks,gapOf)=>{
+   let h=0,w=0;const at=blocks.map((b,i)=>{if(i)h+=gapOf(blocks[i-1],b);const y=h;h+=b.h;w=Math.max(w,b.w);return y;});
+   return {w,h,put:(x,y)=>blocks.forEach((b,i)=>b.put(x,y+at[i]))};
+  };
+  const pick=(shapes,cap)=>{let best=shapes[0];for(const s of shapes){if(s.w>cap)break;best=s;}return best;};
+  const near=(a,b)=>a.single&&b.single?G.leaf:G.block;
+  // Fill columns downward in the existing order, for every useful width and column count.
+  const columns=(fronts,least=1)=>{
+   if(fronts.length===1)return fronts[0];
+   const widths=[...new Set(fronts.flatMap(f=>f.map(s=>s.w)))].sort((a,b)=>a-b),caps=widths.length<=SHAPES?widths:Array.from({length:SHAPES},(_,i)=>widths[Math.round(i*(widths.length-1)/(SHAPES-1))]);
+   const plain=fronts.every(f=>f[0].single),most=Math.min(plain?Math.max(least,Math.ceil(fronts.length/pile)):fronts.length,12),out=[];
+   for(const cap of caps){
+    const blocks=fronts.map(f=>pick(f,cap)),tallest=Math.max(...blocks.map(b=>b.h));
+    const split=limit=>{const cols=[[]];let h=0;for(const b of blocks){const col=cols.at(-1),next=col.length?h+near(col.at(-1),b)+b.h:b.h;if(col.length&&next>limit){cols.push([b]);h=b.h;}else{col.push(b);h=next;}}return cols;};
+    for(let count=Math.min(least,most);count<=most;count++){
+     let lo=tallest,hi=blocks.reduce((s,b)=>s+b.h+G.block,0);
+     while(hi-lo>1){const mid=(lo+hi)/2;if(split(mid).length<=count)hi=mid;else lo=mid;}
+     const cols=split(split(lo).length<=count?lo:hi).map(c=>stack(c,near));
+     let w=0;const at=cols.map((c,i)=>{if(i)w+=G.column;const x=w;w+=c.w;return x;});
+     out.push({w,h:Math.max(...cols.map(c=>c.h)),put:(x,y)=>cols.forEach((c,i)=>c.put(x+at[i],y))});
+    }
    }
-   if(roots.length)top+=LAYOUT.sectionGap-LAYOUT.rowGap;
+   return front(out);
+  };
+  const group=(list,key)=>{
+   const own=direct.get(key)||[],all=own.concat(lifted.get(key)||[]);
+   let edges=all,ranks=ranksOf(list,all);
+   // Links between branches can contradict each other; the siblings' own order always wins.
+   if(own.some(([a,b])=>ranks.get(a)>=ranks.get(b))){edges=own;ranks=ranksOf(list,own);}
+   const root=new Map(list.map(t=>[t.id,t.id])),find=id=>{while(root.get(id)!==id)id=root.get(id);return id;};
+   for(const [a,b] of edges)root.set(find(b),find(a));
+   const streams=new Map();for(const t of list){const r=find(t.id);if(!streams.has(r))streams.set(r,[]);streams.get(r).push(t);}
+   return columns([...streams.values()].map(stream=>{
+    if(stream.length===1)return family(stream[0]);
+    const steps=[];for(const t of stream)(steps[ranks.get(t.id)]??=[]).push(t);
+    // Parallel cards between arrows stay side by side, so a downward run always means order.
+    const rows=steps.filter(Boolean).map(step=>columns(step.map(family),2)),caps=[...new Set(rows.flatMap(f=>f.map(s=>s.w)))];
+    return front(caps.map(cap=>stack(rows.map(f=>pick(f,cap)),()=>G.step)));
+   }));
+  };
+  const family=t=>{
+   const h=heightOf(t),children=kids.get(t.id),place=(x,y)=>{t.x=Math.round(x);t.y=Math.round(y);};
+   if(!children)return [{w:W,h,single:true,put:place}];
+   return front(group(children,t.id).map(s=>({w:W+G.child+s.w,h:Math.max(h,s.h),put:(x,y)=>{place(x,y);s.put(x+W+G.child,y);}})));
+  };
+  let top=LAYOUT.top,pile=3;
+  for(const p of Object.keys(projectNames)){
+   const roots=kids.get('project:'+p);if(p==='all'||!roots)continue;
+   const size=s=>Math.max(s.w/ASPECT,s.h,640);
+   // Among arrangements that show about equally large, take piles of three parallel cards first, then the narrowest.
+   const tries=[3,2,1].map(n=>{pile=n;return group(roots,'project:'+p);}),limit=1.12*Math.min(...tries.flat().map(size));
+   const best=tries.map(shapes=>shapes.find(s=>size(s)<=limit)).find(Boolean);
+   best.put(LAYOUT.left,top);top+=best.h+LAYOUT.sectionGap;
   }
  };
  const previewStyle=document.createElement('style');previewStyle.textContent=`
@@ -4533,13 +4624,15 @@ function installKnotDrive(){
  function adopt(state){const key=projectKey();openedHeads=state.heads??[];
   conflictStore=null;unfinished=!!state.unfinished;importProgress=null;
   const sameView=ready&&key===openedProjectKey&&activeTab==='tickets';
+  // Drive reloads the board after every confirmed save. Undo survives only when that reload changes nothing.
+  const shown=ready&&key===openedProjectKey?boardSnapshot():null;
   if(!sameView)rememberBoardView();
   if(key!==openedProjectKey||!ready){
    project='all';focusColor='';expandedProjectGroups.clear();
    if(key){try{const view=history.state?.knotProject;if(view?.key===key)project=view.value;}catch{}}
    openedProjectKey=key;
   }
-  editor.hidePasteNotice();refreshEpoch++;pollFailures=0;recoverRead=false;reviewQueuedBase=false;restore(state.document||empty());const member=projectGroupFor(project);if(member)expandedProjectGroups.add(member.id);base=state.id;saved=current=boardSnapshot();ready=true;failed=false;authRequired=false;Workspace.handle=Object.freeze({kind:'shared',id:store.folder,name:store.name,account:account.permissionId});undoStack=[];redoStack=[];Workspace.phase='saved';connection.open=false;picker.open=false;renderAll();if(!sameView||!boardTickets().length)openBoardView();status(unfinished?'Drive has attachments from an unfinished save. If you were importing, select the same export again to reuse verified files.':'Saved workspace loaded from Drive.');if($('projects-dialog').open)$('projects-dialog').close();if(account&&store)void integration.activate({account,store});}
+  editor.hidePasteNotice();refreshEpoch++;pollFailures=0;recoverRead=false;reviewQueuedBase=false;restore(state.document||empty());const member=projectGroupFor(project);if(member)expandedProjectGroups.add(member.id);base=state.id;saved=current=boardSnapshot();ready=true;failed=false;authRequired=false;Workspace.handle=Object.freeze({kind:'shared',id:store.folder,name:store.name,account:account.permissionId});if(!shown||!sameContent(shown,current)){undoStack=[];redoStack=[];}Workspace.phase='saved';connection.open=false;picker.open=false;renderAll();if(!sameView||!boardTickets().length)openBoardView();status(unfinished?'Drive has attachments from an unfinished save. If you were importing, select the same export again to reuse verified files.':'Saved workspace loaded from Drive.');if($('projects-dialog').open)$('projects-dialog').close();if(account&&store)void integration.activate({account,store});}
  function scheduleRefresh(delay=5000){
   if(integration){integration.schedule(delay);return;}
   clearTimeout(poll);

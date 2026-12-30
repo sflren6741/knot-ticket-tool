@@ -8,7 +8,7 @@ A ticket planner with Board, Schedule, Today, and Momentum. Use a local folder o
 
 ## Download for offline use
 
-1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-keyboard-first-rc2/Knot.html).
+1. [Download Knot.html](https://github.com/sflren6741/knot-ticket-tool/releases/download/knot-auto-arrange-20261230/Knot.html).
 2. Open the file in desktop Microsoft Edge or Chrome and choose a local folder. No Google sign-in is required.
 3. For an empty folder, confirm creation with the sample tickets. Existing Knot folders load their saved tickets.
 
@@ -19,6 +19,7 @@ The download and hosted app use [`hosted/site/index.html`](hosted/site/index.htm
 ## Features
 
 - Arrange tasks as parent/child trees with curved hierarchy links and vertical workflow arrows.
+- Auto-arrange keeps each parent and its descendants together, stacks parallel cards vertically, and wraps long stacks into columns.
 - Drag a card and its descendants together; select multiple cards with Shift-drag; group cards and edit selected fields in bulk.
 - Drop one card onto another to choose a child, successor or parallel relationship. Cyclic relationships are rejected.
 - Fold branches without deleting their descendants.
